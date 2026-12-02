@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="夜の星 - 开发者工具 / 日常开发便捷小工具集合">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#0a0a0b">
+
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="夜の星">
+        <meta property="og:locale" content="zh_CN">
+        <meta property="og:title" content="开发者工具 · 夜の星">
+        <meta property="og:description" content="日常开发便捷小工具集合，完全在浏览器端运行。">
+        <meta property="og:image" content="./static/img/avatar/avatar.png">
+        <meta property="og:image:alt" content="夜の星 头像">
+
+        <link rel="stylesheet" href="./static/css/common/loader.css">
+        <link rel="stylesheet" href="./static/css/common/init.css">
+        <link rel="stylesheet" href="./static/css/common/nav.css">
+        <link rel="stylesheet" href="./static/css/common/base.css">
+        <link rel="stylesheet" href="./static/css/tools/tools.css">
+
+        <link rel="icon" href="./static/img/avatar/avatar.png" type="image/png">
+        <title>开发者工具 · 夜の星</title>
+    </head>
+    <body data-page="tools">
+        <div class="page-loader" id="pageLoader">
+            <div class="skel">
+                <div class="skel-nav">
+                    <div class="sk sk-avatar"></div>
+                    <div class="sk sk-nav-text"></div>
+                    <div class="skel-nav-icons">
+                        <div class="sk sk-nav-icon"></div>
+                        <div class="sk sk-nav-icon"></div>
+                    </div>
+                </div>
+
+                <div class="skel-shell">
+                    <div class="skel-page-hero">
+                        <div class="sk sk-label"></div>
+                        <div class="sk sk-page-title"></div>
+                        <div class="sk sk-line-lead sk-line-mid"></div>
+                    </div>
+
+                    <div class="skel-block skel-block-single">
+                        <div class="skel-block-body">
+                            <div class="skel-categories">
+                                <div class="skel-category">
+                                    <div class="sk sk-category-label"></div>
+                                    <div class="skel-grid">
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skel-category">
+                                    <div class="sk sk-category-label"></div>
+                                    <div class="skel-grid">
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skel-category">
+                                    <div class="sk sk-category-label"></div>
+                                    <div class="skel-grid">
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skel-category">
+                                    <div class="sk sk-category-label"></div>
+                                    <div class="skel-grid">
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                        <div class="skel-card skel-card-compact">
+                                            <div class="sk sk-type"></div>
+                                            <div class="sk sk-name"></div>
+                                            <div class="sk sk-desc"></div>
+                                            <div class="sk-meta">
+                                                <div class="sk sk-meta-item"></div>
+                                                <div class="sk sk-meta-item sk-meta-item-short"></div>
+                                            </div>
+                                            <div class="sk-stack">
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                                <div class="sk sk-chip"></div>
+                                            </div>
+                                            <div class="sk sk-more"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="./static/js/common/loader.js"></script>
+
+        <nav class="site-nav">
+            <div class="nav-left-content">
+                <div class="avatar-container">
+                    <img src="./static/img/avatar/avatar.webp" alt="夜の星">
+                </div>
+
+                <p id="nav-title">万物皆可解析，万物皆有逻辑</p>
+            </div>
+
+            <div class="nav-right-content">
+                <button class="nav-icon-button" type="button" id="searchButton" aria-label="搜索工具" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.5-3.5"></path>
+                    </svg>
+                </button>
+
+                <button class="nav-icon-button nav-menu-button" type="button" id="menuButton" aria-label="打开菜单" aria-expanded="false">
+                    <span class="nav-menu-btn-bar"></span>
+                    <span class="nav-menu-btn-bar"></span>
+                    <span class="nav-menu-btn-bar"></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="tool-search-panel" id="searchPanel">
+            <span class="tool-search-prompt" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+            </span>
+
+            <input class="tool-search-input" id="searchInput" type="search" placeholder="搜索工具名称" autocomplete="off" aria-label="搜索工具名称">
+        </div>
+
+        <main id="top">
+            <!-- 首屏：进入工具面板时隐藏，返回工具列表时恢复 -->
+            <section class="page-hero" id="pageHero">
+                <div class="shell">
+                    <a class="tool-back page-hero-back" href="https://ykdx.us.ci/projects.html" aria-label="返回博客作品页">
+                        <span class="tool-back-arrow" aria-hidden="true">←</span>
+                        <span>返回博客</span>
+                    </a>
+
+                    <p class="label page-hero-label" id="pageLabel"></p>
+                    <h1 class="page-title" id="pageTitle"></h1>
+                    <p class="page-lead" id="pageLead"></p>
+                </div>
+            </section>
+
+            <section class="page-body tool-list-view" id="toolListView">
+                <div class="shell">
+                    <section class="page-block page-block-single">
+                        <div class="block-body">
+                            <div class="tool-categories" id="toolGrid"></div>
+
+                            <p class="tool-empty" id="toolEmpty">没有找到匹配的工具。</p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="page-body tool-panel-view" id="toolPanelView">
+                <div class="shell">
+                    <section class="page-block page-block-single">
+                        <div class="block-body">
+                            <a class="tool-back tool-panel-back" href="#toolGrid" data-tool-close>
+                                <span class="tool-back-arrow" aria-hidden="true">←</span>
+                                <span>返回工具列表</span>
+                            </a>
+
+                            <div class="tool-panel" id="panel-json" data-panel="json" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">02 / Format</p>
+                                    <h2 class="panel-title">JSON 格式化</h2>
+                                    <p class="panel-desc">粘贴 JSON 文本，格式化或压缩后复制结果。</p>
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-json-action="format">格式化</button>
+                                    <button class="panel-button" type="button" data-json-action="minify">压缩</button>
+                                    <button class="panel-button" type="button" data-json-action="copy">复制结果</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-json-action="clear">清空</button>
+                                </div>
+
+                                <div class="panel-split">
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="jsonInput">输入</label>
+                                        <textarea class="panel-textarea" id="jsonInput" spellcheck="false" placeholder="{ &quot;hello&quot;: &quot;world&quot; }"></textarea>
+                                    </div>
+
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="jsonOutput">输出</label>
+                                        <textarea class="panel-textarea" id="jsonOutput" spellcheck="false" readonly placeholder="格式化结果将显示在这里"></textarea>
+                                    </div>
+                                </div>
+
+                                <p class="panel-message" data-json-message></p>
+                            </div>
+
+                            <div class="tool-panel" id="panel-base64" data-panel="base64" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">03 / Encode</p>
+                                    <h2 class="panel-title">Base64 编解码</h2>
+                                    <p class="panel-desc">基于 UTF-8 的编解码，中文与 emoji 均不会乱码。</p>
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-base64-action="encode">编码</button>
+                                    <button class="panel-button" type="button" data-base64-action="decode">解码</button>
+                                    <button class="panel-button" type="button" data-base64-action="copy">复制结果</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-base64-action="clear">清空</button>
+                                </div>
+
+                                <div class="panel-split">
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="base64Input">输入</label>
+                                        <textarea class="panel-textarea" id="base64Input" spellcheck="false" placeholder="输入需要编码或解码的文本"></textarea>
+                                    </div>
+
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="base64Output">输出</label>
+                                        <textarea class="panel-textarea" id="base64Output" spellcheck="false" readonly placeholder="结果将显示在这里"></textarea>
+                                    </div>
+                                </div>
+
+                                <p class="panel-message" data-base64-message></p>
+                            </div>
+
+                            <div class="tool-panel" id="panel-jwt" data-panel="jwt" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">04 / Token</p>
+                                    <h2 class="panel-title">JWT 解析</h2>
+                                    <p class="panel-desc">仅在本机解码 Header 与 Payload，不上传任何数据。</p>
+                                </div>
+
+                                <div class="panel-field">
+                                    <label class="panel-field-label" for="jwtInput">Token</label>
+                                    <textarea class="panel-textarea panel-textarea-token" id="jwtInput" spellcheck="false" placeholder="粘贴 JWT，形如 xxxxx.yyyyy.zzzzz"></textarea>
+                                </div>
+
+                                <p class="panel-message" data-jwt-message></p>
+
+                                <div class="panel-split">
+                                    <div class="panel-field">
+                                        <p class="panel-field-label">Header</p>
+                                        <pre class="panel-pre" id="jwtHeader">等待解析</pre>
+                                    </div>
+
+                                    <div class="panel-field">
+                                        <p class="panel-field-label">Payload</p>
+                                        <pre class="panel-pre" id="jwtPayload">等待解析</pre>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tool-panel" id="panel-markdown" data-panel="markdown" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">01 / Editor</p>
+                                    <h2 class="panel-title">Markdown 编辑器</h2>
+                                    <p class="panel-desc">左侧输入 Markdown，右侧实时渲染，输出经 DOMPurify 净化。</p>
+                                </div>
+
+                                <div class="panel-split">
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="markdownInput">Markdown</label>
+                                        <textarea class="panel-textarea panel-textarea-editor" id="markdownInput" spellcheck="false" placeholder="# 标题"></textarea>
+                                    </div>
+
+                                    <div class="panel-field">
+                                        <p class="panel-field-label">预览</p>
+                                        <div class="panel-preview markdown-body" id="markdownPreview"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tool-panel" id="panel-qr" data-panel="qr" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">05 / Generate</p>
+                                    <h2 class="panel-title">二维码生成器</h2>
+                                    <p class="panel-desc">输入任意文本或网址，实时生成二维码并可下载 PNG。</p>
+                                </div>
+
+                                <div class="panel-field">
+                                    <label class="panel-field-label" for="qrInput">内容</label>
+                                    <textarea class="panel-textarea panel-textarea-qr" id="qrInput" spellcheck="false" placeholder="https://ykdx.us.ci"></textarea>
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-qr-action="download">下载 PNG</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-qr-action="clear">清空</button>
+                                </div>
+
+                                <p class="panel-message" data-qr-message></p>
+
+                                <div class="qr-stage">
+                                    <div class="qr-canvas-holder" id="qrCanvasHolder"></div>
+                                </div>
+                            </div>
+
+                            <div class="tool-panel" id="panel-image" data-panel="image" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">06 / Convert</p>
+                                    <h2 class="panel-title">图片格式转换</h2>
+                                    <p class="panel-desc">全程在本机完成解码、重绘与导出，图片不会离开浏览器。转换为 JPEG 时自动填充白底，避免透明区域变黑。</p>
+                                </div>
+
+                                <label class="panel-drop" id="imageDrop">
+                                    <input id="imageFile" type="file" accept="image/*" hidden>
+
+                                    <span class="panel-drop-title">拖拽图片到此处 / 点击选择</span>
+                                    <span class="panel-drop-hint">支持 PNG / JPEG / WebP / GIF，单张不超过 20 MB</span>
+                                </label>
+
+                                <div class="panel-controls">
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="imageFormat">目标格式</label>
+
+                                        <div class="panel-select-wrap">
+                                            <select class="panel-select" id="imageFormat">
+                                                <option value="image/png">PNG</option>
+                                                <option value="image/jpeg" selected>JPEG</option>
+                                                <option value="image/webp">WebP</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="panel-field">
+                                        <div class="panel-range-head">
+                                            <label class="panel-field-label" for="imageQuality">质量</label>
+                                            <span class="panel-range-value" id="imageQualityValue">0.85</span>
+                                        </div>
+
+                                        <input class="panel-range" id="imageQuality" type="range" min="0.1" max="1" step="0.01" value="0.85">
+                                    </div>
+                                </div>
+
+                                <div class="panel-compare">
+                                    <div class="panel-thumb">
+                                        <p class="panel-field-label">原图</p>
+
+                                        <div class="panel-thumb-stage" id="imageSourceStage">
+                                            <span class="panel-thumb-empty">等待上传</span>
+                                        </div>
+
+                                        <p class="panel-thumb-meta" id="imageSourceMeta"></p>
+                                    </div>
+
+                                    <div class="panel-thumb">
+                                        <p class="panel-field-label">转换后</p>
+
+                                        <div class="panel-thumb-stage" id="imageResultStage">
+                                            <span class="panel-thumb-empty">等待转换</span>
+                                        </div>
+
+                                        <p class="panel-thumb-meta" id="imageResultMeta"></p>
+                                    </div>
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-image-action="download" disabled>下载</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-image-action="reset">清空</button>
+                                </div>
+
+                                <p class="panel-message" data-image-message></p>
+                            </div>
+
+                            <div class="tool-panel" id="panel-hash" data-panel="hash" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">07 / Crypto</p>
+                                    <h2 class="panel-title">哈希计算</h2>
+                                    <p class="panel-desc">使用浏览器原生 Web Crypto 计算摘要，输入即算，内容不上传。</p>
+                                </div>
+
+                                <div class="panel-field panel-field-narrow">
+                                    <label class="panel-field-label" for="hashAlgorithm">算法</label>
+
+                                    <div class="panel-select-wrap">
+                                        <select class="panel-select" id="hashAlgorithm">
+                                            <option value="SHA-1">SHA-1</option>
+                                            <option value="SHA-256" selected>SHA-256</option>
+                                            <option value="SHA-512">SHA-512</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="panel-field">
+                                    <label class="panel-field-label" for="hashInput">输入</label>
+                                    <textarea class="panel-textarea panel-textarea-hash" id="hashInput" spellcheck="false" placeholder="输入需要计算摘要的文本，支持中文与 emoji"></textarea>
+                                </div>
+
+                                <div class="panel-field">
+                                    <p class="panel-field-label">结果</p>
+                                    <pre class="panel-pre panel-pre-hash" id="hashOutput">等待输入</pre>
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-hash-action="copy">复制结果</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-hash-action="clear">清空</button>
+                                </div>
+
+                                <p class="panel-message" data-hash-message></p>
+                            </div>
+
+                            <div class="tool-panel" id="panel-time" data-panel="time" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">08 / Time</p>
+                                    <h2 class="panel-title">时间戳转换</h2>
+                                    <p class="panel-desc">时间戳与日期互转，自动识别 10 位（秒）与 13 位（毫秒），统一输出 YYYY-MM-DD HH:mm:ss。</p>
+                                </div>
+
+                                <div class="panel-field">
+                                    <p class="panel-field-label">当前时间戳</p>
+                                    <p class="time-now" id="timeNow">—</p>
+                                    <p class="time-now-meta" id="timeNowMeta"></p>
+                                </div>
+
+                                <div class="time-grid">
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="timeStampInput">时间戳 → 日期</label>
+
+                                        <input class="panel-input" id="timeStampInput" type="text" inputmode="numeric" spellcheck="false" autocomplete="off" placeholder="例如 1735689600 或 1735689600000">
+
+                                        <p class="time-result" id="timeStampResult">等待输入</p>
+                                    </div>
+
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="timeDateInput">日期 → 时间戳</label>
+
+                                        <input class="panel-input" id="timeDateInput" type="text" spellcheck="false" autocomplete="off" placeholder="例如 2026-01-01 00:00:00">
+
+                                        <p class="time-result" id="timeDateResult">等待输入</p>
+                                    </div>
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-time-action="now">获取当前时间</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-time-action="clear">清空</button>
+                                </div>
+
+                                <p class="panel-message" data-time-message></p>
+                            </div>
+
+                            <div class="tool-panel" id="panel-diff" data-panel="diff" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">09 / Compare</p>
+                                    <h2 class="panel-title">文本差异对比</h2>
+                                    <p class="panel-desc">左右分别粘贴原文本与新文本，逐行比对差异。新增行标绿、删除行标红，全部在本地计算。</p>
+                                </div>
+
+                                <div class="panel-split">
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="diffOldInput">原文本</label>
+                                        <textarea class="panel-textarea panel-textarea-diff" id="diffOldInput" spellcheck="false" placeholder="粘贴修改前的文本"></textarea>
+                                    </div>
+
+                                    <div class="panel-field">
+                                        <label class="panel-field-label" for="diffNewInput">新文本</label>
+                                        <textarea class="panel-textarea panel-textarea-diff" id="diffNewInput" spellcheck="false" placeholder="粘贴修改后的文本"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-diff-action="compare">对比</button>
+                                    <button class="panel-button" type="button" data-diff-action="swap">交换</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-diff-action="clear">清空</button>
+                                </div>
+
+                                <p class="panel-message" data-diff-message></p>
+
+                                <div class="panel-field">
+                                    <p class="panel-field-label">对比结果</p>
+                                    <div class="diff-view" id="diffView">
+                                        <p class="diff-empty">等待对比</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tool-panel" id="panel-zip" data-panel="zip" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">10 / Archive</p>
+                                    <h2 class="panel-title">ZIP 压缩与解压</h2>
+                                    <p class="panel-desc">把多个文件打包成 ZIP，或解开已有 ZIP。压缩与解压均在本机完成，文件不会上传。</p>
+                                </div>
+
+                                <div class="panel-tabs" role="tablist">
+                                    <button class="panel-tab is-active" type="button" role="tab" aria-selected="true" data-zip-tab="pack">压缩</button>
+                                    <button class="panel-tab" type="button" role="tab" aria-selected="false" data-zip-tab="unpack">解压</button>
+                                </div>
+
+                                <label class="panel-drop" id="zipDrop">
+                                    <input id="zipFile" type="file" multiple hidden>
+
+                                    <span class="panel-drop-title">拖拽文件到此处 / 点击选择</span>
+                                    <span class="panel-drop-hint" id="zipDropHint">压缩模式：可多选任意文件，单个不超过 200 MB</span>
+                                </label>
+
+                                <div class="panel-field">
+                                    <div class="panel-range-head">
+                                        <p class="panel-field-label">文件列表</p>
+                                        <span class="panel-range-value" id="zipCount">0 个文件</span>
+                                    </div>
+
+                                    <div class="zip-list" id="zipList">
+                                        <p class="zip-empty">尚未选择文件</p>
+                                    </div>
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-zip-action="run" disabled>压缩为 ZIP</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-zip-action="clear">清空</button>
+                                </div>
+
+                                <p class="panel-message" data-zip-message></p>
+                            </div>
+
+                            <div class="tool-panel" id="panel-cron" data-panel="cron" hidden>
+                                <div class="panel-head">
+                                    <p class="panel-label">11 / Schedule</p>
+                                    <h2 class="panel-title">Cron 表达式解析</h2>
+                                    <p class="panel-desc">把 5 段式 Cron 表达式翻译成中文描述，支持常见的步长、范围与列表写法。</p>
+                                </div>
+
+                                <div class="panel-field">
+                                    <label class="panel-field-label" for="cronInput">Cron 表达式</label>
+                                    <input class="panel-input" id="cronInput" type="text" spellcheck="false" autocomplete="off" placeholder="例如 */5 * * * *">
+                                </div>
+
+                                <div class="panel-toolbar">
+                                    <button class="panel-button" type="button" data-cron-action="parse">解析</button>
+                                    <button class="panel-button panel-button-ghost" type="button" data-cron-action="clear">清空</button>
+                                </div>
+
+                                <p class="panel-message" data-cron-message></p>
+
+                                <div class="panel-field">
+                                    <p class="panel-field-label">人类可读描述</p>
+                                    <pre class="panel-pre panel-pre-cron" id="cronOutput">等待解析</pre>
+                                </div>
+
+                                <div class="cron-samples">
+                                    <button class="cron-sample" type="button" data-cron-sample="*/5 * * * *">*/5 * * * *</button>
+                                    <button class="cron-sample" type="button" data-cron-sample="0 9 * * 1-5">0 9 * * 1-5</button>
+                                    <button class="cron-sample" type="button" data-cron-sample="0 0 1 * *">0 0 1 * *</button>
+                                    <button class="cron-sample" type="button" data-cron-sample="30 2 * * 0">30 2 * * 0</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="shell footer-inner">
+                <div class="footer-brand">
+                    <p class="footer-mark" id="footerMark">YKDX Blog</p>
+
+                    <p class="footer-note" id="footerNote">技术·学习·生活 | 点滴札记</p>
+                </div>
+
+                <div class="footer-social">
+                    <div class="footer-social-head">
+                        <p class="label footer-social-label">Local time</p>
+                        <p class="footer-time" id="footerTime"></p>
+                    </div>
+
+                    <div class="footer-social-icons">
+                        <a href="https://github.com/EOZT-YKDX" target="_blank" rel="noopener" aria-label="GitHub">
+                            <img src="./static/img/icons/github.svg" alt="GitHub">
+                        </a>
+
+                        <a href="https://ykdx.us.ci/contact#wechat" aria-label="微信">
+                            <img src="./static/img/icons/wechat.svg" alt="微信">
+                        </a>
+
+                        <a href="https://ykdx.us.ci/contact#qq" aria-label="QQ">
+                            <img src="./static/img/icons/qq.svg" alt="QQ">
+                        </a>
+
+                        <a href="https://ykdx.us.ci/contact#mail" aria-label="邮箱">
+                            <img src="./static/img/icons/mail.svg" alt="邮箱">
+                        </a>
+
+                        <a href="https://v.douyin.com/YUWWQsardbY/" target="_blank" rel="noopener" aria-label="抖音">
+                            <img src="./static/img/icons/douyin.svg" alt="抖音">
+                        </a>
+
+                        <a href="https://space.bilibili.com/2020797745" target="_blank" rel="noopener" aria-label="B站">
+                            <img src="./static/img/icons/bilibili.svg" alt="B站">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shell footer-meta">
+                <p class="footer-copy" id="footerCopy">© 2026 夜の星</p>
+
+                <p class="footer-version" id="footerVersion">v3.0.0 CC BY-NC-SA 4.0</p>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/cronstrue@2.50.0/dist/cronstrue-i18n.min.js"></script>
+        <script src="./static/js/tools/tools-common.js"></script>
+        <script src="./static/js/tools/tools-json.js"></script>
+        <script src="./static/js/tools/tools-base64.js"></script>
+        <script src="./static/js/tools/tools-jwt.js"></script>
+        <script src="./static/js/tools/tools-markdown.js"></script>
+        <script src="./static/js/tools/tools-qr.js"></script>
+        <script src="./static/js/tools/tools-image.js"></script>
+        <script src="./static/js/tools/tools-hash.js"></script>
+        <script src="./static/js/tools/tools-time.js"></script>
+        <script src="./static/js/tools/tools-diff.js"></script>
+        <script src="./static/js/tools/tools-zip.js"></script>
+        <script src="./static/js/tools/tools-cron.js"></script>
+        <script src="./static/js/tools/tools.js"></script>
+        <script src="./static/js/common/page-common.js"></script>
+        <script src="./static/js/tools/page-tools.js"></script>
+        <script src="./static/js/tools/page.js"></script>
+    </body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="2048 - 滑动合并相同数字，从 2 一路叠到 2048">
+  <title>2048</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header id="hud">
+      <div class="hud-brand">
+        <p class="hud-title">2048</p>
+        <p class="hud-subtitle">合并相同数字</p>
+      </div>
+
+      <div class="hud-scores">
+        <div class="score-box">
+          <span class="score-label">分数</span>
+          <b class="score-value" id="score">0</b>
+        </div>
+
+        <div class="score-box score-box-best">
+          <span class="score-label">最高分</span>
+          <b class="score-value" id="best">0</b>
+        </div>
+
+        <button class="hud-button" id="newGameButton" type="button">新游戏</button>
+      </div>
+    </header>
+
+    <div id="board">
+      <div id="grid-container" aria-label="4x4 数字网格">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+      </div>
+
+      <div id="tile-container" aria-live="polite"></div>
+
+      <div id="overlay" class="overlay" aria-hidden="true">
+        <p class="overlay-label" id="overlayLabel">GAME OVER</p>
+        <h1 class="overlay-title" id="overlayTitle">游戏结束</h1>
+        <p class="overlay-score">本局得分 <b id="overlayScore">0</b></p>
+
+        <div class="overlay-actions">
+          <button class="overlay-button" id="restartButton" type="button">再来一局</button>
+          <button class="overlay-button overlay-button-ghost" id="keepGoingButton" type="button" hidden>继续挑战</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="tip">方向键 / WASD 滑动方块 &nbsp;·&nbsp; 相同数字合并</p>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
