@@ -1,0 +1,2498 @@
+{
+  "test": {
+    "label": "persona / 测试",
+    "title": "测一测你的情感人设",
+    "lead": "从题库中随机抽题，用于测试你的情感人设。全程本地计算，结果只留在你自己的浏览器里。",
+    "dimensions": [
+      {
+        "id": "gravity",
+        "name": "重力",
+        "tagline": "像地心引力般让人安心",
+        "desc": "你在关系中像一座沉稳的山，是大家公认的“定海神针”。你习惯用行动代替言语，把责任默默扛在肩上，当伴侣遇到麻烦时，你总是第一个站出来兜底的人。你的爱不善言辞，却沉甸甸的，让人觉得只要有你在，天塌下来也不怕。"
+      },
+      {
+        "id": "buoyancy",
+        "name": "浮力",
+        "tagline": "永远向上，轻快乐观",
+        "desc": "你是天生的乐天派，拥有把生活苦水酿成气泡酒的神奇能力。无论遇到多大的挫折，你总能找到自我消化和释怀的出口。和你在一起永远不缺乏笑声，你像一阵轻快的风，不仅自己向上飘，也能把周围人从阴霾里拽出来，让人觉得生活其实没那么糟。"
+      },
+      {
+        "id": "radio",
+        "name": "电波",
+        "tagline": "脑内频率独一无二",
+        "desc": "你的大脑仿佛连接着一个专属的异次元频道，总能在最普通的日常里发现奇奇怪怪的角度。你的冷幽默和跳脱思维常常让别人“CPU烧干”，但懂你的人会极其沉迷这种同频共振的快乐。你不在乎大众规则，因为在你看来，有趣和灵魂碰撞才是最高级的交流。"
+      },
+      {
+        "id": "deepsea",
+        "name": "深海",
+        "tagline": "深邃神秘，情绪不见底",
+        "desc": "你像一片深邃的海，表面总是风平浪静，甚至带点神秘的距离感，但内心深处却藏着丰富的情感和波涛汹涌的暗流。你不太习惯把喜怒哀乐挂在脸上，总是默默观察、深深感受。你的温柔和深情只留给极少数真正走进你内心的人，一旦被懂，便是毫无保留的深交。"
+      },
+      {
+        "id": "moonlight",
+        "name": "月光",
+        "tagline": "温柔清冷，安静治愈",
+        "desc": "你带着一种疏离的温柔感，就像深夜的月光，不刺眼、不张扬，却能在黑暗中给人最安静的陪伴。你不喜欢大吵大闹，比起强行介入别人的生活，你更倾向于做一个安静的倾听者。你的身上有一种天然的治疗力，别人靠近你时，连紧绷的神经都会不知不觉放松下来。"
+      },
+      {
+        "id": "landmine",
+        "name": "地雷",
+        "tagline": "爱得浓烈，一触即发",
+        "desc": "你是一个爱恨分明、情绪极其浓烈的人。平时可能看起来好好的，但一旦触碰了你的底线或感到被忽视，内心的雷区就会瞬间引爆。你的情绪来得快去得也快，爆发时让人害怕，但发泄完后只要你感受到了被在乎，又能立刻变得柔软。你痛恨冷暴力，更喜欢有话直说。"
+      },
+      {
+        "id": "melancoly",
+        "name": "郁娇",
+        "tagline": "忧郁敏感，需要被小心对待",
+        "desc": "你的心思极其细腻，能敏锐捕捉到别人忽略的微小细节，这也让你容易陷入胡思乱想和自我内耗中。在感情里你有些缺乏安全感，渴望被爱人捧在手心里小心呵护。那些“玻璃心”的时刻，其实并不是无理取闹，而是你在用别扭的方式呼喊：“请多关心关心我，好吗？”"
+      },
+      {
+        "id": "tsunsink",
+        "name": "傲沉",
+        "tagline": "嘴硬心软，别扭温柔",
+        "desc": "你是个典型的“死鸭子嘴硬”，嘴上说着“随便”、“无所谓”，心里其实在意得要命。你非常不擅长直接表达爱意和需求，总是用反话和别扭的态度掩饰内心的脆弱。但凡是懂你的人都知道，你生气时的高冷，只要对方厚着脸皮哄一哄，你立刻就会心软得一塌糊涂。"
+      },
+      {
+        "id": "sober",
+        "name": "清醒",
+        "tagline": "理性清醒，旁观者视角",
+        "desc": "你是一个绝对的理中客，习惯把情绪剥离，用上帝视角来审视一切。即使在热恋中，你也能保持极强的独立思考能力，不容易被花言巧语冲昏头脑。你注重边界感，讨厌被情绪勒索，遇到问题总是第一时间寻找解决方案。这种清醒有时显得冷漠，但绝对是最可靠的后盾。"
+      },
+      {
+        "id": "guardian",
+        "name": "守护",
+        "tagline": "习惯照顾，默默扛下",
+        "desc": "你仿佛生来就带着“照顾者”的剧本，总是习惯性地把别人的需求置于自己之上。你不忍心看到别人为难，所以总是默默把所有事情安排妥当，哪怕委屈自己也要成全大局。在亲密关系里，你是那个永远随时待命、替人遮风挡雨的角色。但请别忘了，你也需要被抱抱。"
+      },
+      {
+        "id": "dependent",
+        "name": "依赖",
+        "tagline": "黏人又怕孤单",
+        "desc": "你是重度“黏人精”，对你来说，陪伴就是最长情的告白。你很难忍受分离和忽视，对方稍微晚回一点消息，你的内心可能就开始上演没有安全感的独白。你希望能时刻渗透进对方的生活，什么事都想第一时间分享。你的依赖源于对亲密关系的极高渴望，你需要反复确认自己被爱着。"
+      },
+      {
+        "id": "frivolous",
+        "name": "轻浮",
+        "tagline": "玩世不恭，轻快飘忽",
+        "desc": "你讨厌一切沉重、束缚和患得患失的关系。你习惯用玩笑、打岔或转移注意力的方式来逃避严肃的情感交锋，让人觉得你游戏人间、难以捉摸。其实这往往是因为你内心极度渴望自由，害怕一旦交出真心就会受伤。比起“永远”这种沉重的词，你更喜欢“活在当下，开心就好”的轻松。"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "text": "你更像是朋友眼中的哪种存在？",
+        "options": [
+          {
+            "text": "靠得住的人，有事第一个想到你",
+            "scores": {
+              "gravity": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "开心果，有你在就热闹",
+            "scores": {
+              "buoyancy": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "脑洞担当，想法总是很跳",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "神秘的人，话不多但很有故事",
+            "scores": {
+              "deepsea": 3,
+              "moonlight": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "text": "深夜情绪上头时，你更可能？",
+        "options": [
+          {
+            "text": "安静地听歌或看月亮，慢慢平静",
+            "scores": {
+              "moonlight": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "越想越气，恨不得现在就说清楚",
+            "scores": {
+              "landmine": 3,
+              "frivolous": 1
+            }
+          },
+          {
+            "text": "突然想哭，觉得自己好孤单",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "明明难过，却嘴硬说“我没事”",
+            "scores": {
+              "tsunsink": 3,
+              "melancoly": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "text": "在一段关系里，你通常是？",
+        "options": [
+          {
+            "text": "保持理性，看清问题再决定",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "默默付出，习惯照顾对方",
+            "scores": {
+              "guardian": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "黏人，想时刻知道对方在哪",
+            "scores": {
+              "dependent": 3,
+              "landmine": 1
+            }
+          },
+          {
+            "text": "轻松随意，不喜欢太沉重",
+            "scores": {
+              "frivolous": 3,
+              "buoyancy": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "text": "压力大的时候，你会？",
+        "options": [
+          {
+            "text": "咬咬牙扛下来，不让别人担心",
+            "scores": {
+              "gravity": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "给自己找点乐子，笑着就过去了",
+            "scores": {
+              "buoyancy": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "陷入各种奇怪的脑内小剧场",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "一个人沉进去，谁也不想理",
+            "scores": {
+              "deepsea": 3,
+              "tsunsink": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "text": "别人夸你时，你会？",
+        "options": [
+          {
+            "text": "浅浅一笑，心里暖暖的",
+            "scores": {
+              "moonlight": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "表面开心，心里却怀疑是不是客套",
+            "scores": {
+              "melancoly": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "觉得对方只是随口说说，没那么当真",
+            "scores": {
+              "melancoly": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "别扭地说“哪有，就那样啦”",
+            "scores": {
+              "tsunsink": 3,
+              "frivolous": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "text": "朋友聚会结束时，你更可能？",
+        "options": [
+          {
+            "text": "复盘今天的局，理性评价一下",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "把喝多或喝伤的朋友都安顿好",
+            "scores": {
+              "guardian": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "舍不得散场，想再待一会儿",
+            "scores": {
+              "dependent": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "已经盘算下一场去哪玩了",
+            "scores": {
+              "frivolous": 3,
+              "buoyancy": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "text": "你更希望别人怎么评价你？",
+        "options": [
+          {
+            "text": "脑回路清奇，总让人猜不到下一步",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "温柔安静，让人想靠近又安心",
+            "scores": {
+              "moonlight": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "敢爱敢恨，性格很鲜明",
+            "scores": {
+              "landmine": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "清醒通透，说话一针见血",
+            "scores": {
+              "sober": 3,
+              "tsunsink": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "text": "感情里受了委屈，你会？",
+        "options": [
+          {
+            "text": "先冷静复盘，想清楚对方为什么这样",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "当场就炸，把不满全说出来",
+            "scores": {
+              "landmine": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "越想越委屈，躲起来掉眼泪",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "嘴上说没事，心里翻江倒海",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q9",
+        "text": "面对冲突，你的第一反应是？",
+        "options": [
+          {
+            "text": "先冷静分析谁对谁错",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "主动退一步，息事宁人",
+            "scores": {
+              "guardian": 3,
+              "moonlight": 1
+            }
+          },
+          {
+            "text": "害怕关系破裂，急着求和",
+            "scores": {
+              "dependent": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "用玩笑糊弄过去，不想认真",
+            "scores": {
+              "frivolous": 3,
+              "buoyancy": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "text": "你理想中的相处状态更接近？",
+        "options": [
+          {
+            "text": "各自有空间，又彼此惦记",
+            "scores": {
+              "moonlight": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "每天都有新鲜感，开开心心",
+            "scores": {
+              "buoyancy": 3,
+              "frivolous": 1
+            }
+          },
+          {
+            "text": "灵魂电波对得上，一个眼神就懂",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "稳稳当当，细水长流",
+            "scores": {
+              "gravity": 3,
+              "guardian": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "text": "你觉得自己最脆弱的时候是？",
+        "options": [
+          {
+            "text": "看到别人难过，自己先心软",
+            "scores": {
+              "moonlight": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "被最亲近的人误解时",
+            "scores": {
+              "landmine": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "深夜一个人，突然觉得没人懂我",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "明明需要帮助，却开不了口",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "text": "你更愿意成为哪种朋友？",
+        "options": [
+          {
+            "text": "关键时刻给出清醒建议的人",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "随叫随到、永远挺你的人",
+            "scores": {
+              "guardian": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "走到哪都黏在一起的人",
+            "scores": {
+              "dependent": 3,
+              "moonlight": 1
+            }
+          },
+          {
+            "text": "一起疯、一起闹、没心没肺的人",
+            "scores": {
+              "frivolous": 3,
+              "buoyancy": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "text": "遇到喜欢的人，你更可能？",
+        "options": [
+          {
+            "text": "用清奇的脑洞和段子吸引对方",
+            "scores": {
+              "radio": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "默默关心，把喜欢藏进细节里",
+            "scores": {
+              "guardian": 3,
+              "moonlight": 1
+            }
+          },
+          {
+            "text": "主动靠近，藏不住这份心动",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "远远观察，把喜欢藏进心里",
+            "scores": {
+              "deepsea": 3,
+              "tsunsink": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "text": "你的情绪更像？",
+        "options": [
+          {
+            "text": "温柔的潮汐，涨落都有规律",
+            "scores": {
+              "moonlight": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "雷阵雨，来得急去得也快",
+            "scores": {
+              "landmine": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "绵长的阴雨，湿答答的惆怅",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "表面平静，底下暗流涌动",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q15",
+        "text": "你更相信哪种爱情观？",
+        "options": [
+          {
+            "text": "势均力敌，彼此清醒独立",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "互相扶持，不离不弃",
+            "scores": {
+              "guardian": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "轰轰烈烈，爱得浓烈彻底",
+            "scores": {
+              "landmine": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "温柔安静，细水长流",
+            "scores": {
+              "moonlight": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "text": "你更擅长哪种表达？",
+        "options": [
+          {
+            "text": "说到做到，行动比语言有力",
+            "scores": {
+              "gravity": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "用清奇比喻和冷幽默把人逗笑",
+            "scores": {
+              "radio": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "用温柔和耐心慢慢讲",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "一针见血，直击要害",
+            "scores": {
+              "sober": 3,
+              "tsunsink": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "text": "你希望被怎样喜欢？",
+        "options": [
+          {
+            "text": "被温柔地懂，被安静地陪伴",
+            "scores": {
+              "moonlight": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "被热烈地爱，被明确地偏爱",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "被小心翼翼地呵护、哄着",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "被别扭地在意、嘴硬心软地宠",
+            "scores": {
+              "tsunsink": 3,
+              "landmine": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "text": "独处时，你更常？",
+        "options": [
+          {
+            "text": "放空发呆，等脑子自己重启",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "整理思绪，复盘今天的事",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "忍不住想东想西，越想越多",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "找点乐子，怎么开心怎么来",
+            "scores": {
+              "buoyancy": 3,
+              "sober": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q19",
+        "text": "你更像哪种天气或自然物？",
+        "options": [
+          {
+            "text": "沉稳的山，让人安心",
+            "scores": {
+              "gravity": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "跳脱的极光，神秘又不可预测",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "温柔的月光，安静治愈",
+            "scores": {
+              "moonlight": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "雷阵雨，来得快去得也快",
+            "scores": {
+              "landmine": 3,
+              "buoyancy": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q20",
+        "text": "面对离别，你会？",
+        "options": [
+          {
+            "text": "平静地告别，把回忆好好收藏",
+            "scores": {
+              "moonlight": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "又气又不舍，情绪一下子涌上来",
+            "scores": {
+              "landmine": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "忍不住哭，很久都缓不过来",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "假装洒脱，转身才偷偷难过",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q21",
+        "text": "你更吃哪种浪漫？",
+        "options": [
+          {
+            "text": "脑洞清奇的浪漫，把约会变成一场即兴演出",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "不喧哗的浪漫，一个眼神就懂",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "热烈张扬的浪漫，爱就要昭告天下",
+            "scores": {
+              "landmine": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "藏在细节里的浪漫，默默记住你所有喜好",
+            "scores": {
+              "guardian": 3,
+              "sober": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q22",
+        "text": "关于这段关系要不要公开，你更偏向？",
+        "options": [
+          {
+            "text": "低调相处，只让亲近的人知道",
+            "scores": {
+              "deepsea": 3,
+              "moonlight": 1
+            }
+          },
+          {
+            "text": "想昭告天下，藏不住这份喜欢",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "顺其自然，不刻意晒也不刻意躲",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "先看对方想不想公开，再决定",
+            "scores": {
+              "guardian": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q23",
+        "text": "面对“长期”这两个字，你的态度更接近？",
+        "options": [
+          {
+            "text": "认定了就认真往长久走",
+            "scores": {
+              "gravity": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "会先规划清楚，再决定走多远",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "想长久，又怕自己坚持不下去",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "开心就好，想太远反而累",
+            "scores": {
+              "frivolous": 3,
+              "buoyancy": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q24",
+        "text": "关于和异性的边界，你更偏向哪种？",
+        "options": [
+          {
+            "text": "主动给足安全感，重要的事会报备",
+            "scores": {
+              "guardian": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "心里在意，嘴上却说无所谓",
+            "scores": {
+              "tsunsink": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "会直接吃醋，情绪藏不住",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "希望对方大小事都和我分享",
+            "scores": {
+              "dependent": 3,
+              "landmine": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q25",
+        "text": "你理想中的陪伴密度更接近？",
+        "options": [
+          {
+            "text": "恨不得时刻黏在一起",
+            "scores": {
+              "dependent": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "需要时在就好，平时各自安好",
+            "scores": {
+              "moonlight": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "默默陪着，随叫随到",
+            "scores": {
+              "guardian": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "在一起就热热闹闹、开开心心",
+            "scores": {
+              "buoyancy": 3,
+              "guardian": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q26",
+        "text": "吃醋的时候，你更像哪种？",
+        "options": [
+          {
+            "text": "表面淡定，心里已经翻江倒海",
+            "scores": {
+              "deepsea": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "当场就炸，把不满摆上台面",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "阴阳怪气地暗示，就是不直说",
+            "scores": {
+              "tsunsink": 3,
+              "frivolous": 1
+            }
+          },
+          {
+            "text": "自己消化，不想显得小气",
+            "scores": {
+              "moonlight": 3,
+              "sober": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q27",
+        "text": "亲密和独处，你更想要哪种平衡？",
+        "options": [
+          {
+            "text": "随意切换，看当下心情",
+            "scores": {
+              "frivolous": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "独处是充电，越亲密越需要留白",
+            "scores": {
+              "deepsea": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "太黏会喘不过气，轻松点最好",
+            "scores": {
+              "frivolous": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "独处时会忍不住胡思乱想",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q28",
+        "text": "你更希望关系怎么被确认下来？",
+        "options": [
+          {
+            "text": "有明确的仪式感和名分",
+            "scores": {
+              "gravity": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "感觉对了就顺其自然在一起",
+            "scores": {
+              "buoyancy": 3,
+              "frivolous": 1
+            }
+          },
+          {
+            "text": "会反复确认对方到底喜不喜欢我",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "先理性想清楚合不合适",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q29",
+        "text": "你的分享欲更接近哪种？",
+        "options": [
+          {
+            "text": "大小事都想第一时间分享",
+            "scores": {
+              "dependent": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "想到好玩的梗马上甩过去",
+            "scores": {
+              "radio": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "习惯憋着，等对方主动问",
+            "scores": {
+              "deepsea": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "只分享轻松的，太沉重的自己留着",
+            "scores": {
+              "frivolous": 3,
+              "sober": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q30",
+        "text": "对方情绪低落时，你更习惯怎么做？",
+        "options": [
+          {
+            "text": "先接住情绪，再慢慢想办法",
+            "scores": {
+              "guardian": 3,
+              "moonlight": 1
+            }
+          },
+          {
+            "text": "帮 TA 理性分析怎么解决",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "带 TA 转移注意力，开心起来",
+            "scores": {
+              "buoyancy": 3,
+              "frivolous": 1
+            }
+          },
+          {
+            "text": "安静陪着，用温柔一点点哄",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q31",
+        "text": "你对“承诺”这件事怎么看？",
+        "options": [
+          {
+            "text": "说到做到，承诺很重",
+            "scores": {
+              "gravity": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "不敢轻易承诺，怕自己做不到",
+            "scores": {
+              "melancoly": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "嘴上答应，心里会先犹豫一下",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "先应下来，船到桥头自然直",
+            "scores": {
+              "frivolous": 3,
+              "buoyancy": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q32",
+        "text": "你的安全感主要来自哪里？",
+        "options": [
+          {
+            "text": "被需要、被黏着",
+            "scores": {
+              "dependent": 3,
+              "landmine": 1
+            }
+          },
+          {
+            "text": "和对方脑电波对得上",
+            "scores": {
+              "radio": 3,
+              "moonlight": 1
+            }
+          },
+          {
+            "text": "被温柔地懂，被稳稳地接住",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "被明确地偏爱、大声地喜欢",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q33",
+        "text": "吵架后轮到你道歉时，你更常怎么开口？",
+        "options": [
+          {
+            "text": "先把事情掰扯清楚，说明自己错在哪",
+            "scores": {
+              "gravity": 2,
+              "sober": 2
+            }
+          },
+          {
+            "text": "嘴上说“我错了”，心里其实还没顺过来",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "用行动补偿，做点小事把对方哄好",
+            "scores": {
+              "guardian": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "撒个娇卖个萌，先把气氛搞轻松",
+            "scores": {
+              "buoyancy": 2,
+              "frivolous": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q34",
+        "text": "发消息对方半天不回、态度也变淡时，你会？",
+        "options": [
+          {
+            "text": "冷静分析是不是哪里出了问题，不急着追问",
+            "scores": {
+              "sober": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "嘴上说没事，心里已经脑补一百种可能",
+            "scores": {
+              "tsunsink": 2,
+              "deepsea": 2
+            }
+          },
+          {
+            "text": "又委屈又不安，忍不住想一直确认",
+            "scores": {
+              "melancoly": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "越想越气，干脆也冷回去",
+            "scores": {
+              "landmine": 3,
+              "tsunsink": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q35",
+        "text": "对方对你示好时，你更可能怎么解读？",
+        "options": [
+          {
+            "text": "先观察求证，不轻易下结论",
+            "scores": {
+              "sober": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "心里开花，脑内已经排起未来日程",
+            "scores": {
+              "melancoly": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "不敢相信，总觉得是自己会错意",
+            "scores": {
+              "melancoly": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "装淡定，其实每条消息都翻来覆去看",
+            "scores": {
+              "tsunsink": 2,
+              "dependent": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q36",
+        "text": "对方答应你的事又忘了、放你鸽子，你会？",
+        "options": [
+          {
+            "text": "直接说清不满，不让情绪憋着",
+            "scores": {
+              "landmine": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "嘴上说没事，心里记了一笔",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "默默难过，觉得自己不被重视",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "算了，用别的开心事把它盖过去",
+            "scores": {
+              "frivolous": 2,
+              "buoyancy": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q37",
+        "text": "你的反差更接近哪种？",
+        "options": [
+          {
+            "text": "看着正经，开口全是冷笑话",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "温柔外壳下，藏着很多没说的话",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "平时好说话，踩到雷就翻脸",
+            "scores": {
+              "landmine": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "人前爱笑，一个人时总想很多",
+            "scores": {
+              "melancoly": 3,
+              "sober": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q38",
+        "text": "对方和异性朋友单独出去，你的第一反应？",
+        "options": [
+          {
+            "text": "先问清来龙去脉，再表达自己的感受",
+            "scores": {
+              "sober": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "嘴上说“去吧没事”，心里翻江倒海",
+            "scores": {
+              "tsunsink": 2,
+              "deepsea": 2
+            }
+          },
+          {
+            "text": "会明显吃醋，想被对方哄一下",
+            "scores": {
+              "landmine": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "完全信任，各人有各人的朋友",
+            "scores": {
+              "gravity": 2,
+              "buoyancy": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q39",
+        "text": "特别需要对方陪的时候，你更常怎么做？",
+        "options": [
+          {
+            "text": "直接说“我想你了，想见你”",
+            "scores": {
+              "dependent": 2,
+              "landmine": 2
+            }
+          },
+          {
+            "text": "绕弯子暗示，就是不肯明说",
+            "scores": {
+              "tsunsink": 2,
+              "deepsea": 2
+            }
+          },
+          {
+            "text": "憋着不打扰，怕显得太黏人",
+            "scores": {
+              "melancoly": 2,
+              "sober": 2
+            }
+          },
+          {
+            "text": "自己找点乐子，等对方忙完",
+            "scores": {
+              "buoyancy": 2,
+              "sober": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q40",
+        "text": "你更可能怎样表达在乎？",
+        "options": [
+          {
+            "text": "用冷笑话逗你，越喜欢越爱贫嘴",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "不说破，把温柔都藏进细节里",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "把你随口提的小事都记在心上",
+            "scores": {
+              "guardian": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "嘴上说无所谓，其实每条消息都秒回",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q41",
+        "text": "对方很想黏你，但你此刻想一个人待着，你会？",
+        "options": [
+          {
+            "text": "直接说清自己需要空间，也安抚对方",
+            "scores": {
+              "sober": 2,
+              "moonlight": 2
+            }
+          },
+          {
+            "text": "硬着头皮陪，把自己的需求放后面",
+            "scores": {
+              "guardian": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "觉得有压力，又怕拒绝会伤到对方",
+            "scores": {
+              "melancoly": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "打哈哈糊弄过去，先逃一会儿",
+            "scores": {
+              "frivolous": 2,
+              "deepsea": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q42",
+        "text": "你的理想周末更接近？",
+        "options": [
+          {
+            "text": "宅家刷剧打游戏，脑内疯狂开小剧场",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "约上喜欢的人，热热闹闹疯一天",
+            "scores": {
+              "landmine": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "睡到自然醒，怎么开心怎么来",
+            "scores": {
+              "buoyancy": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "把一周的事复盘一遍，安安静静收个尾",
+            "scores": {
+              "sober": 3,
+              "melancoly": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q43",
+        "text": "你更吃哪种惊喜？",
+        "options": [
+          {
+            "text": "脑洞清奇的小礼物，摸不着头脑又很戳",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "不张扬的小浪漫，只有你们俩懂",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "你随口提过的东西，被 TA 悄悄买下来",
+            "scores": {
+              "guardian": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "TA 笨拙地表达喜欢，反而让你心头一软",
+            "scores": {
+              "melancoly": 3,
+              "tsunsink": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q44",
+        "text": "对方心情不好、把情绪撒到你身上时，你会？",
+        "options": [
+          {
+            "text": "先接住情绪，等 TA 平静再沟通",
+            "scores": {
+              "moonlight": 2,
+              "guardian": 2
+            }
+          },
+          {
+            "text": "冷静点破，提醒 TA 别迁怒",
+            "scores": {
+              "sober": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "自己也委屈，觉得凭什么冲我",
+            "scores": {
+              "melancoly": 2,
+              "landmine": 2
+            }
+          },
+          {
+            "text": "用玩笑化解，让气氛先松下来",
+            "scores": {
+              "buoyancy": 2,
+              "frivolous": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q45",
+        "text": "什么情况下你最容易没安全感？",
+        "options": [
+          {
+            "text": "对方忽然冷淡、回消息变慢时",
+            "scores": {
+              "dependent": 2,
+              "melancoly": 2
+            }
+          },
+          {
+            "text": "猜不透对方心里在想什么时",
+            "scores": {
+              "deepsea": 2,
+              "tsunsink": 2
+            }
+          },
+          {
+            "text": "对方和别人走得太近时",
+            "scores": {
+              "landmine": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "说好的事被反复放鸽子时",
+            "scores": {
+              "gravity": 2,
+              "sober": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q46",
+        "text": "正在争执时，你的表达更接近？",
+        "options": [
+          {
+            "text": "一句话一句话讲道理、摆事实",
+            "scores": {
+              "sober": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "情绪上头，什么话都说得出",
+            "scores": {
+              "landmine": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "憋着不说，冷战赌气",
+            "scores": {
+              "deepsea": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "说着说着自己先红了眼眶",
+            "scores": {
+              "melancoly": 3,
+              "dependent": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q47",
+        "text": "在一段关系里，你会给自己留多少“后路”？",
+        "options": [
+          {
+            "text": "保持一定独立，不全押上去",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "全身心投入，爱了就毫无保留",
+            "scores": {
+              "landmine": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "想投入又怕受伤，反复纠结",
+            "scores": {
+              "melancoly": 2,
+              "tsunsink": 2
+            }
+          },
+          {
+            "text": "开心就好，从不想那么远",
+            "scores": {
+              "frivolous": 2,
+              "buoyancy": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q48",
+        "text": "关系里你更习惯当哪种角色？",
+        "options": [
+          {
+            "text": "主导节奏，主动安排约会和未来",
+            "scores": {
+              "gravity": 2,
+              "sober": 2
+            }
+          },
+          {
+            "text": "默默配合，对方开心我就开心",
+            "scores": {
+              "guardian": 3,
+              "moonlight": 1
+            }
+          },
+          {
+            "text": "跟着感觉走，谁主动都行",
+            "scores": {
+              "frivolous": 2,
+              "buoyancy": 2
+            }
+          },
+          {
+            "text": "想被带着走，又不甘心太被动",
+            "scores": {
+              "tsunsink": 2,
+              "dependent": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q49",
+        "text": "你最怕关系里出现哪种状态？",
+        "options": [
+          {
+            "text": "两个人没话讲，只剩尴尬的沉默",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "忽冷忽热，把我吊着不上不下",
+            "scores": {
+              "landmine": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "有话不说，各自憋着赌气",
+            "scores": {
+              "tsunsink": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "算不清的账，和越来越多的冷处理",
+            "scores": {
+              "sober": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q50",
+        "text": "关系走到“要不要分开”的边缘时，你更可能？",
+        "options": [
+          {
+            "text": "认真分析还有没有继续的必要",
+            "scores": {
+              "sober": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "想尽办法挽留，舍不得放手",
+            "scores": {
+              "dependent": 2,
+              "landmine": 2
+            }
+          },
+          {
+            "text": "嘴上说分就分，心里其实放不下",
+            "scores": {
+              "tsunsink": 2,
+              "melancoly": 2
+            }
+          },
+          {
+            "text": "坦然接受，好聚好散",
+            "scores": {
+              "moonlight": 2,
+              "buoyancy": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q51",
+        "text": "对方想看你的手机、追问私人空间，你会？",
+        "options": [
+          {
+            "text": "温和但坚定地守住自己的边界",
+            "scores": {
+              "moonlight": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "直接说“这是我的隐私”",
+            "scores": {
+              "sober": 2,
+              "landmine": 2
+            }
+          },
+          {
+            "text": "不舒服，但怕对方多想还是给了",
+            "scores": {
+              "guardian": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "无所谓，想看就看",
+            "scores": {
+              "frivolous": 2,
+              "buoyancy": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q52",
+        "text": "你更相信哪种缘分？",
+        "options": [
+          {
+            "text": "奇奇怪怪的巧合，偏偏就撞上了",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "不早不晚，刚好在对的时间出现",
+            "scores": {
+              "moonlight": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "日久生情，细水长流处出来的",
+            "scores": {
+              "guardian": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "嘴上说缘分不靠谱，心里早就信了",
+            "scores": {
+              "tsunsink": 3,
+              "frivolous": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q53",
+        "text": "对方说“我想一个人静静”，你的反应更接近？",
+        "options": [
+          {
+            "text": "给足空间，默默不打扰",
+            "scores": {
+              "moonlight": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "会担心是不是自己做错了什么",
+            "scores": {
+              "melancoly": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "想问清楚，又怕显得不懂事",
+            "scores": {
+              "tsunsink": 2,
+              "deepsea": 2
+            }
+          },
+          {
+            "text": "正好，我也去干自己的事",
+            "scores": {
+              "sober": 2,
+              "frivolous": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q54",
+        "text": "关于纪念日和仪式感，你更偏向？",
+        "options": [
+          {
+            "text": "认真记着，提前准备小惊喜",
+            "scores": {
+              "guardian": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "随性一点，在一起天天都是纪念日",
+            "scores": {
+              "buoyancy": 2,
+              "frivolous": 2
+            }
+          },
+          {
+            "text": "嘴上说不在意，其实偷偷期待",
+            "scores": {
+              "tsunsink": 2,
+              "melancoly": 2
+            }
+          },
+          {
+            "text": "容易忘，被提醒了会认真补上",
+            "scores": {
+              "frivolous": 1,
+              "guardian": 2,
+              "gravity": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q55",
+        "text": "对方明明难过却强撑着说没事，你会？",
+        "options": [
+          {
+            "text": "不戳破，安静陪着，等 TA 想说",
+            "scores": {
+              "moonlight": 2,
+              "guardian": 2
+            }
+          },
+          {
+            "text": "想办法逗 TA 开心，转移注意力",
+            "scores": {
+              "buoyancy": 2,
+              "radio": 2
+            }
+          },
+          {
+            "text": "一定要问出到底怎么了才安心",
+            "scores": {
+              "dependent": 2,
+              "guardian": 2
+            }
+          },
+          {
+            "text": "理性帮 TA 分析事情的来龙去脉",
+            "scores": {
+              "sober": 2,
+              "gravity": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q56",
+        "text": "你愿意向对方暴露多少心事？",
+        "options": [
+          {
+            "text": "大部分能说，最深的会留一点",
+            "scores": {
+              "deepsea": 2,
+              "sober": 2
+            }
+          },
+          {
+            "text": "毫无保留，好的坏的都想让对方知道",
+            "scores": {
+              "landmine": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "想说又不敢说，怕被看穿或嫌弃",
+            "scores": {
+              "melancoly": 2,
+              "tsunsink": 2
+            }
+          },
+          {
+            "text": "慢热，熟了才一点点打开",
+            "scores": {
+              "deepsea": 2,
+              "gravity": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q57",
+        "text": "聊天里，你更接近哪种风格？",
+        "options": [
+          {
+            "text": "秒回，一聊起来就停不下来",
+            "scores": {
+              "dependent": 2,
+              "buoyancy": 2
+            }
+          },
+          {
+            "text": "看到就回，忙起来会先说一声",
+            "scores": {
+              "gravity": 2,
+              "sober": 2
+            }
+          },
+          {
+            "text": "已读不回是常态，容易忘",
+            "scores": {
+              "frivolous": 2,
+              "deepsea": 2
+            }
+          },
+          {
+            "text": "心里想聊，又故意端着晚点回",
+            "scores": {
+              "tsunsink": 2,
+              "melancoly": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q58",
+        "text": "对方生病了，你更可能？",
+        "options": [
+          {
+            "text": "忙前忙后，把药和饭都安排好",
+            "scores": {
+              "guardian": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "嘴上嫌弃，行动上却特别上心",
+            "scores": {
+              "tsunsink": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "温柔陪在身边，安静照顾",
+            "scores": {
+              "moonlight": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "给 TA 讲段子逗乐，分散注意力",
+            "scores": {
+              "buoyancy": 2,
+              "radio": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q59",
+        "text": "朋友或家人不看好你们这段关系，你会？",
+        "options": [
+          {
+            "text": "认真听，但最终自己判断",
+            "scores": {
+              "sober": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "会受影响，开始怀疑自己",
+            "scores": {
+              "melancoly": 2,
+              "dependent": 2
+            }
+          },
+          {
+            "text": "直接反驳，护着对方",
+            "scores": {
+              "landmine": 2,
+              "guardian": 2
+            }
+          },
+          {
+            "text": "左耳进右耳出，不当回事",
+            "scores": {
+              "frivolous": 2,
+              "buoyancy": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q60",
+        "text": "确定心意后，推进关系这件事你更倾向？",
+        "options": [
+          {
+            "text": "主动出击，喜欢就大大方方追",
+            "scores": {
+              "buoyancy": 2,
+              "landmine": 2
+            }
+          },
+          {
+            "text": "等对方先表态，自己不敢先动",
+            "scores": {
+              "melancoly": 2,
+              "tsunsink": 2
+            }
+          },
+          {
+            "text": "用行动慢慢渗透，让关系自然升温",
+            "scores": {
+              "guardian": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "随缘，看缘分走到哪",
+            "scores": {
+              "frivolous": 2,
+              "sober": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q61",
+        "text": "你更可能怎样把自己哄好？",
+        "options": [
+          {
+            "text": "刷沙雕视频，笑着笑着就忘了",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "拉上朋友吐槽，骂完就痛快了",
+            "scores": {
+              "landmine": 3,
+              "tsunsink": 1
+            }
+          },
+          {
+            "text": "一个人听歌，慢慢把情绪消化掉",
+            "scores": {
+              "melancoly": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "什么都不做，一个人静静沉一会儿",
+            "scores": {
+              "deepsea": 3,
+              "melancoly": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q62",
+        "text": "聊天突然冷场时，你更可能？",
+        "options": [
+          {
+            "text": "抛个冷幽默或怪梗，把气氛救回来",
+            "scores": {
+              "radio": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "尴尬得不知道说啥，等对方先开口",
+            "scores": {
+              "melancoly": 2,
+              "deepsea": 2
+            }
+          },
+          {
+            "text": "自然切个话题，稳稳接住",
+            "scores": {
+              "gravity": 2,
+              "sober": 2
+            }
+          },
+          {
+            "text": "用夸张的表情动作逗对方",
+            "scores": {
+              "buoyancy": 2,
+              "radio": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q63",
+        "text": "对方生闷气不吭声，你的第一招更接近？",
+        "options": [
+          {
+            "text": "认真问清楚原因，慢慢沟通",
+            "scores": {
+              "gravity": 2,
+              "sober": 2
+            }
+          },
+          {
+            "text": "讲个冷幽默段子，先把 TA 逗笑",
+            "scores": {
+              "radio": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "温柔哄着，安静陪在旁边",
+            "scores": {
+              "moonlight": 2,
+              "guardian": 2
+            }
+          },
+          {
+            "text": "装没看见，让 TA 自己先缓缓",
+            "scores": {
+              "frivolous": 2,
+              "deepsea": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q64",
+        "text": "你更可能用哪种方式让对方知道你的喜欢？",
+        "options": [
+          {
+            "text": "做点实实在在的小事照顾对方",
+            "scores": {
+              "guardian": 2,
+              "gravity": 2
+            }
+          },
+          {
+            "text": "用清奇的比喻和冷幽默情话",
+            "scores": {
+              "radio": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "憋在心里，用行动和细节暗示",
+            "scores": {
+              "tsunsink": 2,
+              "deepsea": 2
+            }
+          },
+          {
+            "text": "直球表白，喜欢就大声说出来",
+            "scores": {
+              "landmine": 2,
+              "dependent": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "q65",
+        "text": "你更会被哪种人吸引？",
+        "options": [
+          {
+            "text": "脑子里全是奇奇怪怪的点子，聊天像开盲盒",
+            "scores": {
+              "radio": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "安安静静，但总能读懂我的情绪",
+            "scores": {
+              "moonlight": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "凡事有交代，让我特别安心",
+            "scores": {
+              "guardian": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "敢爱敢恨，情绪特别鲜活",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q66",
+        "text": "别人觉得你最难懂的地方是？",
+        "options": [
+          {
+            "text": "上一秒还在讲冷笑话，下一秒就神游外太空",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "明明很在意，却总是一副云淡风轻",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "看起来没心没肺，其实心里门儿清",
+            "scores": {
+              "buoyancy": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "嘴上说着随便，心里早就翻来覆去",
+            "scores": {
+              "tsunsink": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q67",
+        "text": "你更喜欢哪种被爱的方式？",
+        "options": [
+          {
+            "text": "被温柔地照顾，不用多解释",
+            "scores": {
+              "moonlight": 3,
+              "guardian": 1
+            }
+          },
+          {
+            "text": "被懂我的奇怪，还愿意陪我一起疯",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "被坚定地选择，稳稳的安全感",
+            "scores": {
+              "guardian": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "被热烈地偏爱，恨不得昭告天下",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q68",
+        "text": "深夜睡不着时，你更可能？",
+        "options": [
+          {
+            "text": "刷到好笑的段子，一个人乐出声",
+            "scores": {
+              "radio": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "听着歌，把今天的心情慢慢咀嚼",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "复盘白天的事，给明天列个计划",
+            "scores": {
+              "sober": 3,
+              "gravity": 1
+            }
+          },
+          {
+            "text": "想找个人聊天，又怕打扰对方",
+            "scores": {
+              "dependent": 3,
+              "deepsea": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q69",
+        "text": "你觉得自己最像哪种频率？",
+        "options": [
+          {
+            "text": "自带BGM，还经常串台",
+            "scores": {
+              "radio": 3,
+              "frivolous": 1
+            }
+          },
+          {
+            "text": "安静的白噪音，让人安心",
+            "scores": {
+              "moonlight": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "忽高忽低，像坐过山车",
+            "scores": {
+              "landmine": 3,
+              "buoyancy": 1
+            }
+          },
+          {
+            "text": "稳定的节拍，一板一眼",
+            "scores": {
+              "gravity": 3,
+              "guardian": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q70",
+        "text": "你的幽默感更接近哪种？",
+        "options": [
+          {
+            "text": "冷笑话和梗，越冷越上头",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "温温柔柔地自嘲，不伤人",
+            "scores": {
+              "moonlight": 3,
+              "sober": 1
+            }
+          },
+          {
+            "text": "毒舌吐槽，越熟越损",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "用憨憨的笨拙逗人笑",
+            "scores": {
+              "guardian": 3,
+              "buoyancy": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "q71",
+        "text": "你更可能因为什么突然心动？",
+        "options": [
+          {
+            "text": "TA 接住了我一个没人懂的冷梗",
+            "scores": {
+              "radio": 3,
+              "deepsea": 1
+            }
+          },
+          {
+            "text": "TA 安静地记住了我随口说的话",
+            "scores": {
+              "moonlight": 3,
+              "melancoly": 1
+            }
+          },
+          {
+            "text": "TA 大声说喜欢我，毫不含糊",
+            "scores": {
+              "landmine": 3,
+              "dependent": 1
+            }
+          },
+          {
+            "text": "TA 在我需要时，不声不响就出现了",
+            "scores": {
+              "guardian": 3,
+              "sober": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
