@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#05060f">
+  <meta name="description" content="霓虹打砖块 - 深空背景下的经典打砖块小游戏">
+  <title>霓虹打砖块</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header id="hud">
+      <div class="hud-item">
+        <span class="hud-label">分数</span>
+        <b class="hud-value" id="score">0</b>
+      </div>
+
+      <p class="hud-title">NEON BREAKOUT</p>
+
+      <div class="hud-item hud-item-end">
+        <span class="hud-label">生命值</span>
+        <b class="hud-value hud-value-life" id="lives">3</b>
+      </div>
+    </header>
+
+    <div id="stage">
+      <canvas id="gameCanvas" width="800" height="600">你的浏览器不支持 Canvas，请更换浏览器后重试。</canvas>
+
+      <div id="overlay" class="overlay" aria-hidden="true">
+        <p class="overlay-label">DEEP SPACE</p>
+        <h1 class="overlay-title" id="overlayTitle">霓虹打砖块</h1>
+        <p class="overlay-desc" id="overlayDesc">移动鼠标或在屏幕上滑动操控挡板，击碎全部砖块即可通关。</p>
+        <p class="overlay-score" id="overlayScore" hidden>本局得分 <b>0</b></p>
+        <button class="overlay-button" id="startButton" type="button">开始游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

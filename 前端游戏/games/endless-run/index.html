@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="description" content="无尽跑酷 - 3D 跑酷赛道，运算门、金币与陷阱">
+  <title>无尽跑酷</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-container">
+    <header id="hud">
+      <p class="hud-title">ENDLESS RUN</p>
+
+      <div class="hud-actions">
+        <button class="hud-button" id="restartButton" type="button">重新开始</button>
+      </div>
+    </header>
+
+    <div id="stage">
+      <canvas id="gameCanvas">你的浏览器不支持 Canvas，请更换浏览器后重试。</canvas>
+
+      <div id="ui">
+        <div class="ui-top">
+          <div class="ui-stats">
+            <div class="stat-chip">
+              <span class="stat-label">人数</span>
+              <b class="stat-value" id="countValue">0</b>
+            </div>
+
+            <div class="stat-chip stat-chip-coin">
+              <span class="stat-label">金币</span>
+              <b class="stat-value" id="coinValue">0</b>
+            </div>
+
+            <div class="stat-chip stat-chip-distance">
+              <span class="stat-label">距离</span>
+              <b class="stat-value" id="distanceValue">0 m</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="overlay overlay-start is-visible" id="startOverlay" aria-hidden="false">
+          <p class="overlay-label">ENDLESS RUN</p>
+          <h1 class="overlay-title">准备出发</h1>
+          <p class="overlay-score">穿过运算门增减人数 · 躲开尖刺 · 捡起金币</p>
+
+          <div class="overlay-actions">
+            <button class="overlay-button" id="startButton" type="button">开始游戏</button>
+          </div>
+        </div>
+
+        <div class="overlay overlay-pause" id="pauseOverlay" aria-hidden="true">
+          <p class="overlay-label">PAUSED</p>
+          <h1 class="overlay-title">已暂停</h1>
+          <p class="overlay-score pause-hint">按空格继续</p>
+        </div>
+
+        <div class="overlay" id="overlay" aria-hidden="true">
+          <p class="overlay-label" id="overlayLabel">GAME OVER</p>
+          <h1 class="overlay-title" id="overlayTitle">游戏结束</h1>
+          <p class="overlay-score">本局距离 <b id="overlayDistance">0</b> m</p>
+          <p class="overlay-score">累计金币 <b id="overlayCoin">0</b></p>
+
+          <div class="overlay-actions">
+            <button class="overlay-button" id="overlayRestartButton" type="button">再来一局</button>
+            <a class="overlay-button overlay-button-ghost" href="../../index.html" target="_top">返回首页</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# 夜の星 · 小游戏
+# 站点：https://games.ykdx.us.ci
+
+# 全站静态页面允许抓取
+User-agent: *
+Allow: /
+
+# 页面内容由前端 JS 渲染，data/ 下的 JSON 仅作数据源，无需单独出现在搜索结果
+Disallow: /data/
+
+# 各游戏的源码目录只服务于运行，不作为页面索引
+Disallow: /games/*/js/
+Disallow: /games/*/css/
+
+Sitemap: https://games.ykdx.us.ci/sitemap.xml
