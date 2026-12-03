@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="夜の星 - 性格测试：情感人设、MBTI 人格等多类型测试，全程本地计算">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#0a0a0b">
+
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="夜の星">
+        <meta property="og:locale" content="zh_CN">
+        <meta property="og:title" content="性格测试 · 夜の星">
+        <meta property="og:description" content="情感人设、MBTI 人格等多类型性格测试，随机抽题，结果只留在本地浏览器。">
+        <meta property="og:image" content="./static/img/avatar/avatar.png">
+        <meta property="og:image:alt" content="夜の星 头像">
+
+        <link rel="stylesheet" href="./static/css/common/loader.css">
+        <link rel="stylesheet" href="./static/css/common/init.css">
+        <link rel="stylesheet" href="./static/css/common/nav.css">
+        <link rel="stylesheet" href="./static/css/common/base.css">
+        <link rel="stylesheet" href="./static/css/test/test.css">
+
+        <link rel="icon" href="./static/img/avatar/avatar.png" type="image/png">
+        <title>性格测试 · 夜の星</title>
+    </head>
+    <body data-page="test">
+        <div class="page-loader" id="pageLoader">
+            <div class="skel">
+                <div class="skel-nav">
+                    <div class="sk sk-avatar"></div>
+                    <div class="sk sk-nav-text"></div>
+                    <div class="skel-nav-icons">
+                        <div class="sk sk-nav-icon"></div>
+                    </div>
+                </div>
+
+                <div class="skel-shell">
+                    <div class="skel-page-hero">
+                        <div class="sk sk-label"></div>
+                        <div class="sk sk-page-title"></div>
+                        <div class="sk sk-line-lead sk-line-mid"></div>
+                    </div>
+
+                    <div class="skel-block skel-block-single">
+                        <div class="skel-block-body">
+                            <div class="skel-card">
+                                <div class="sk sk-type"></div>
+                                <div class="sk sk-name"></div>
+                                <div class="sk sk-desc"></div>
+                                <div class="sk sk-desc sk-desc-short"></div>
+                                <div class="sk sk-more"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="./static/js/common/loader.js"></script>
+
+        <nav class="site-nav">
+            <div class="nav-left-content">
+                <div class="avatar-container">
+                    <img src="./static/img/avatar/avatar.webp" alt="夜の星">
+                </div>
+
+                <p id="nav-title">测一测你的情感人设</p>
+            </div>
+        </nav>
+
+        <main id="top">
+            <section class="page-hero" id="pageHero">
+                <div class="shell">
+                    <a class="test-back page-hero-back" href="https://ykdx.us.ci/projects.html" aria-label="返回博客作品页">
+                        <span class="test-back-arrow" aria-hidden="true">←</span>
+                        <span>返回博客</span>
+                    </a>
+
+                    <p class="label page-hero-label" id="pageLabel"></p>
+                    <h1 class="page-title" id="pageTitle"></h1>
+                    <p class="page-lead" id="pageLead"></p>
+                </div>
+            </section>
+
+            <section class="page-body" id="testView">
+                <div class="shell">
+                    <section class="page-block page-block-single">
+                        <div class="block-body">
+                            <!-- 开场：主标题静态、说明文案随题数模式动态变化，雷达图由 page-test.js 生成 -->
+                            <article class="test-card test-card-intro" id="testIntro">
+                                <div class="test-intro-main">
+                                    <!-- 测试类型切换：情感人设 / MBTI -->
+                                    <div class="test-type-switch" id="testTypeSwitch" role="tablist" aria-label="选择测试类型">
+                                        <span class="test-type-slider" aria-hidden="true"></span>
+                                        <button class="test-type-btn is-active" type="button" data-type="persona" role="tab" aria-selected="true">情感人设</button>
+                                        <button class="test-type-btn" type="button" data-type="mbti" role="tab" aria-selected="false">MBTI</button>
+                                    </div>
+
+                                    <p class="test-kicker" id="testIntroKicker">persona / 测试</p>
+                                    <h2 class="test-intro-title" id="testIntroTitle">12 个维度，全面分析你的情感人设</h2>
+                                    <!-- 说明文案：主行随题数模式变化，小字为固定补充说明 -->
+                                    <div class="test-intro-desc-group">
+                                        <p class="test-intro-desc" id="testIntroDesc">随机抽取情景题，安全私密。</p>
+                                        <p class="test-intro-desc-sub" id="testIntroDescSub">全程本地计算，探索你的真实情感底色。</p>
+                                    </div>
+
+                                    <!-- 初始操作：开始测试 + 继续上次进度（有未完成答题时显示，非移动端位于开始测试右侧、移动端换行到下方）+ 历史记录 -->
+                                    <div class="test-actions" id="testStartActions">
+                                        <button class="test-button" type="button" id="testStart">开始测试</button>
+                                        <button class="test-button test-button-primary" type="button" id="testResume" hidden>继续上次进度</button>
+                                        <button class="test-button test-button-ghost" type="button" id="testIntroHistory">历史记录</button>
+                                    </div>
+
+                                    <!-- 模式选择：选择题数后开始，初始隐藏 -->
+                                    <div class="test-modes" id="testModes" hidden>
+                                        <div class="test-modes-row">
+                                            <div class="test-actions">
+                                                <button class="test-button" type="button" data-count="20">20 道题</button>
+                                                <button class="test-button" type="button" data-count="40">40 道题</button>
+                                                <button class="test-button" type="button" data-count="60">60 道题</button>
+                                            </div>
+                                            <button class="test-link" type="button" id="testModesBack">返回</button>
+                                        </div>
+                                        <p class="test-modes-hint">回答的题数越多测试越准确</p>
+                                    </div>
+                                </div>
+
+                                <!-- 右侧装饰：12 维雷达图骨架 + 随机数据多边形，坐标与动画由 page-test.js 生成 -->
+                                <div class="radar-wrapper" aria-hidden="true">
+                                    <svg class="radar" viewBox="0 0 240 240" role="presentation" focusable="false"></svg>
+                                </div>
+                            </article>
+
+                            <!-- 答题：题目与选项由 test.js 动态渲染 -->
+                            <article class="test-card" id="testQuiz" hidden>
+                                <div class="test-quiz-head">
+                                    <div class="test-quiz-top">
+                                        <div class="test-progress">
+                                            <div class="test-progress-track">
+                                                <div class="test-progress-fill" id="testProgressFill"></div>
+                                            </div>
+                                            <p class="test-progress-text" id="testProgressText">1 / 20</p>
+                                        </div>
+                                        <button class="test-link test-quiz-exit" type="button" id="testExit">退出</button>
+                                    </div>
+
+                                    <p class="test-kicker" id="testQuestionNum">Q01</p>
+                                </div>
+
+                                <h2 class="test-question-text" id="testQuestionText"></h2>
+                                <div class="test-options" id="testOptions"></div>
+
+                                <div class="test-actions test-actions-between">
+                                    <button class="test-button test-button-ghost" type="button" id="testPrev">上一题</button>
+                                    <button class="test-button" type="button" id="testNext">下一题</button>
+                                </div>
+                            </article>
+
+                            <!-- 结果：主导人设与十二维占比由 test.js 渲染 -->
+                            <article class="test-card" id="testResult" hidden>
+                                <p class="test-kicker">result / 结果</p>
+
+                                <!-- 主维度卡片：名称 + 百分比 + Tagline + 详细解释 -->
+                                <section class="test-result-main">
+                                    <div class="test-result-main-head">
+                                        <div class="test-result-main-id">
+                                            <h2 class="test-result-persona" id="testResultPersona"></h2>
+                                            <p class="test-result-tagline" id="testResultTagline"></p>
+                                        </div>
+                                        <div class="test-result-main-meta">
+                                            <p class="test-result-main-value" id="testResultValue"></p>
+                                            <p class="test-result-duration" id="testResultDuration"></p>
+                                        </div>
+                                    </div>
+                                    <p class="test-result-desc" id="testResultDesc"></p>
+                                </section>
+
+                                <!-- 作答质量提示：检测到异常作答时由 test.js 显示 -->
+                                <p class="test-quality-warning" id="testQualityWarning" hidden></p>
+
+                                <!-- 内容分析：次要维度折叠面板，由 test.js 渲染 -->
+                                <div class="test-analysis" id="testAnalysis"></div>
+
+                                <!-- 十二维占比雷达图：样式与开场雷达图一致，数据按真实结果绘制 -->
+                                <div class="test-radar" id="testResultRadar">
+                                    <svg class="radar" viewBox="0 0 240 240" role="img" aria-label="十二维占比雷达图"></svg>
+                                </div>
+
+                                <div class="test-actions">
+                                    <button class="test-button" type="button" id="testRestart">回到主页</button>
+                                    <button class="test-button test-button-ghost" type="button" id="testResultHistory">历史记录</button>
+                                </div>
+                            </article>
+
+                            <!-- 历史：记录来自 localStorage，最多保留 10 条 -->
+                            <article class="test-card" id="testHistory" hidden>
+                                <div class="test-history-head">
+                                    <h2 class="test-history-title">历史记录</h2>
+
+                                    <div class="test-actions">
+                                        <button class="test-button test-button-ghost" type="button" id="testHistoryClear">清空</button>
+                                        <button class="test-button" type="button" id="testHistoryBack">返回</button>
+                                    </div>
+                                </div>
+
+                                <ul class="test-history-list" id="testHistoryList"></ul>
+                            </article>
+
+                            <p class="test-empty" id="testEmpty">内容加载失败，请刷新重试</p>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="shell footer-inner">
+                <div class="footer-brand">
+                    <p class="footer-mark" id="footerMark">YKDX Blog</p>
+
+                    <p class="footer-note" id="footerNote">技术·学习·生活 | 点滴札记</p>
+                </div>
+
+                <div class="footer-social">
+                    <div class="footer-social-head">
+                        <p class="label footer-social-label">Local time</p>
+                        <p class="footer-time" id="footerTime"></p>
+                    </div>
+
+                    <div class="footer-social-icons">
+                        <a href="https://github.com/EOZT-YKDX" target="_blank" rel="noopener" aria-label="GitHub">
+                            <img src="./static/img/icons/github.svg" alt="GitHub">
+                        </a>
+
+                        <a href="https://ykdx.us.ci/contact#wechat" aria-label="微信">
+                            <img src="./static/img/icons/wechat.svg" alt="微信">
+                        </a>
+
+                        <a href="https://ykdx.us.ci/contact#qq" aria-label="QQ">
+                            <img src="./static/img/icons/qq.svg" alt="QQ">
+                        </a>
+
+                        <a href="https://ykdx.us.ci/contact#mail" aria-label="邮箱">
+                            <img src="./static/img/icons/mail.svg" alt="邮箱">
+                        </a>
+
+                        <a href="https://v.douyin.com/YUWWQsardbY/" target="_blank" rel="noopener" aria-label="抖音">
+                            <img src="./static/img/icons/douyin.svg" alt="抖音">
+                        </a>
+
+                        <a href="https://space.bilibili.com/2020797745" target="_blank" rel="noopener" aria-label="B站">
+                            <img src="./static/img/icons/bilibili.svg" alt="B站">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shell footer-meta">
+                <p class="footer-copy" id="footerCopy">© 2026 夜の星</p>
+
+                <p class="footer-version" id="footerVersion">v3.0.0 CC BY-NC-SA 4.0</p>
+            </div>
+        </footer>
+
+        <script src="./static/js/common/test-common.js"></script>
+        <script src="./static/js/test/test.js"></script>
+        <script src="./static/js/test/page-test.js"></script>
+        <script src="./static/js/test/page.js"></script>
+    </body>
+</html>

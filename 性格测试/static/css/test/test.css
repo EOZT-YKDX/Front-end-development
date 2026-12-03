@@ -1,0 +1,1965 @@
+/* ========== 顶部右侧：单个返回入口 ========== */
+/* 单页测试没有搜索与抽屉菜单，右侧只保留一个「返回博客」链接 */
+.nav-right-content {
+    /* 布局：单个链接靠右，不再预留多链接宽度 */
+    justify-content: flex-end;
+
+    /* 大小 */
+    min-width: auto;
+
+    /* 间距 */
+    gap: var(--space-16);
+}
+
+/* ========== 测试页返回入口 ========== */
+/* 与工具页 / 游戏页的返回按钮同一套语言，仅把类名换成 test */
+.test-back {
+    /* 布局 */
+    display: inline-flex;
+    align-items: center;
+
+    /* 布局：父级为纵向 flex，默认 stretch 会把胶囊拉满整行，这里改为按内容收缩 */
+    align-self: flex-start;
+
+    /* 间距 */
+    gap: var(--space-8);
+
+    /* 边距：预留按钮内边距，并用负外边距抵消，文字仍与下方标签对齐 */
+    margin-bottom: var(--space-24);
+    margin-left: calc(-1 * var(--space-16));
+    padding: var(--space-8) var(--space-16);
+
+    /* 装饰：边框常驻但透明，悬停时只换颜色，避免出现尺寸跳动 */
+    border: var(--hairline) solid transparent;
+    border-radius: var(--radius-pill);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-muted);
+    text-decoration: none;
+
+    /* 动画 */
+    transition: color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.test-back:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+    color: var(--color-signal);
+}
+
+.test-back:focus-visible {
+    /* 装饰：键盘聚焦时与悬停保持一致的反馈 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+.test-back-arrow {
+    /* 装饰 */
+    color: var(--color-text-dim);
+
+    /* 动画 */
+    transition: transform var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.test-back:hover .test-back-arrow {
+    /* 装饰 */
+    color: var(--color-signal);
+
+    /* 动画：箭头向左轻移，强化返回方向 */
+    transform: translateX(-3px);
+}
+
+/* ========== 内页首屏：标签 / 标题 / 引言 ========== */
+/* 与工具页 / 游戏页完全一致：顶部避让固定导航，底部留白供正文衔接 */
+.page-hero {
+    /* 边距 */
+    padding: calc(var(--nav-height) + var(--hero-padding-y)) 0 var(--space-40);
+}
+
+/* 首屏返回入口：位于标签上方，点击回到博客作品页 */
+.page-hero-back {
+    /* 布局：改为块级独占一行；宽度按内容收缩，避免撑满整行 */
+    display: flex;
+    width: fit-content;
+}
+
+.page-hero-label {
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+.page-title {
+    /* 边距 */
+    margin-top: var(--space-24);
+
+    /* 文本 */
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 400;
+    letter-spacing: var(--tracking-title);
+    line-height: var(--leading-title);
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+.page-lead {
+    /* 边距 */
+    margin-top: var(--space-32);
+
+    /* 大小 */
+    max-width: 720px;
+
+    /* 文本 */
+    font-size: var(--text-lead);
+    font-weight: 400;
+    line-height: var(--leading-lead);
+
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+/* ========== 内页主体容器 ========== */
+.page-body {
+    /* 边距 */
+    padding-bottom: 0;
+}
+
+/* 通用区块：仅发丝分隔，与作品页同一骨架 */
+.page-block {
+    /* 布局 */
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: var(--space-40);
+
+    /* 边距 */
+    padding: var(--space-56) 0;
+
+    /* 装饰 */
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+/* 无侧栏区块：内容独占一行 */
+.page-block-single {
+    /* 布局 */
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.block-body {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-20);
+
+    /* 大小 */
+    min-width: 0;
+}
+
+/* ========== 空状态 / 加载失败提示 ========== */
+.test-empty {
+    /* 布局 */
+    display: none;
+
+    /* 边距 */
+    padding: var(--space-56) 0;
+
+    /* 文本 */
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.9;
+
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+.test-empty.active {
+    /* 布局 */
+    display: block;
+}
+
+/* ========== 测试卡片 ========== */
+/* 每个阶段（开场 / 答题 / 结果 / 历史）共用一张卡片，视觉语言与工具卡片一致 */
+.test-card {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    /* 边距：测试内容需要更宽松的呼吸感，比工具卡片大两档 */
+    padding: var(--space-32);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease),
+                transform var(--duration) var(--ease);
+}
+
+.test-card:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+    background-color: var(--color-surface-lift);
+}
+
+/* hidden 属性优先：卡片是 flex 容器，不显式覆盖会被 flex 布局压回来 */
+.test-card[hidden] {
+    /* 布局 */
+    display: none;
+}
+
+/* ========== 测试类型切换：情感人设 / MBTI ========== */
+/* 胶囊式分段控件，位于开场文案区顶部，作为单页内两种测试的入口切换 */
+.test-type-switch {
+    /* 布局：按内容收缩，按钮组横向排布；作为滑动指示块的定位参照 */
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-4);
+    padding: var(--space-4);
+
+    /* 边距：与下方阶段小标题拉开间距 */
+    margin-bottom: var(--space-24);
+
+    /* 装饰：凹陷底板，让两个按钮像落在同一根胶囊轨道上 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-canvas);
+}
+
+/* 滑动指示块：绝对定位在按钮背后，随选中项平滑平移并伸缩到目标按钮宽度 */
+.test-type-slider {
+    /* 布局：由 JS 写入 width 与 translate，这里只给定初始位置与高度 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 34px;
+
+    /* 装饰：与选中按钮外观一致，充当可移动的胶囊背景 */
+    border: var(--hairline) solid var(--color-hairline-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface-lift);
+
+    /* 交互：纯装饰，不拦截点击 */
+    pointer-events: none;
+
+    /* 动画：位置与宽度同步过渡，形成平滑滑动 */
+    transition: transform var(--duration) var(--ease),
+                width var(--duration) var(--ease);
+    will-change: transform, width;
+}
+
+.test-type-btn {
+    /* 布局：固定高度，文字垂直居中；置于滑动指示块之上 */
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+
+    /* 边距 */
+    padding: 0 var(--space-20);
+
+    /* 装饰：透明底 + 透明边框占位，切换选中态时不产生尺寸跳动 */
+    border: var(--hairline) solid transparent;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    color: var(--color-text-dim);
+    cursor: pointer;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+
+    /* 动画 */
+    transition: color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.test-type-btn:hover {
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+.test-type-btn:focus-visible {
+    /* 装饰：键盘聚焦时与悬停保持一致，并给出清晰描边 */
+    outline: none;
+    border-color: var(--color-signal);
+    color: var(--color-text);
+}
+
+.test-type-btn.is-active {
+    /* 装饰：选中项仅文字高亮，背景与描边由滑动指示块提供，避免双重边框 */
+    color: var(--color-signal);
+}
+
+/* 阶段小标题：等宽小号大写，与工具卡片的类型标签同一套语言 */
+.test-kicker {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 开场文案区：整体字号比通用层级放大一档，提升首屏可读性 */
+.test-card-intro .test-kicker {
+    /* 文本 */
+    font-size: var(--text-window);
+}
+
+.test-intro-title {
+    /* 边距：与阶段小标题拉开间距 */
+    margin-top: var(--space-24);
+
+    /* 文本 */
+    font-size: clamp(26px, 2.6vw, 38px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+/* 说明文案容器：主行与小字纵向排列，作为整体与主标题拉开间距 */
+.test-intro-desc-group {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距：主行与小字之间留出紧凑的一档 */
+    gap: var(--space-8);
+
+    /* 边距：与主标题拉开间距 */
+    margin-top: var(--space-32);
+}
+
+.test-intro-desc {
+    /* 大小：限制最大宽度，强制文案在两行内均匀折行，避免末行只剩一两个字 */
+    max-width: 450px;
+
+    /* 文本 */
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.6;
+
+    /* 装饰：柔和的浅灰，不与主标题争抢注意力 */
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* 说明小字：补充信息，字号与对比度都比主行更轻 */
+.test-intro-desc-sub {
+    /* 大小 */
+    max-width: 450px;
+
+    /* 文本 */
+    font-size: var(--text-row);
+    font-weight: 400;
+    line-height: 1.6;
+
+    /* 装饰 */
+    color: rgba(255, 255, 255, 0.42);
+}
+
+/* 切换测试类型时的文案过渡：小标题 / 主标题 / 说明依次淡入上滑，避免文字生硬跳变 */
+.test-intro-main.is-switching .test-kicker,
+.test-intro-main.is-switching .test-intro-title,
+.test-intro-main.is-switching .test-intro-desc-group {
+    animation: test-intro-text-in var(--duration) var(--ease) both;
+}
+
+.test-intro-main.is-switching .test-intro-title {
+    animation-delay: 40ms;
+}
+
+.test-intro-main.is-switching .test-intro-desc-group {
+    animation-delay: 80ms;
+}
+
+@keyframes test-intro-text-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 操作按钮组 */
+.test-actions {
+    /* 布局 */
+    display: flex;
+    flex-wrap: wrap;
+
+    /* 间距：按钮之间保持 12px，换行时纵向同样成立 */
+    gap: var(--space-12);
+
+    /* 边距 */
+    margin-top: var(--space-24);
+}
+
+/* hidden 属性优先：按钮组是 flex 容器，需显式覆盖才能被 hidden 收起 */
+.test-actions[hidden] {
+    /* 布局 */
+    display: none;
+}
+
+/* 题数模式选择：初始隐藏，点击「开始测试」后显示 */
+.test-modes {
+    /* 大小 */
+    width: 100%;
+
+    /* 边距：与上方描述文字保持与开场按钮组一致的间距 */
+    margin-top: 48px;
+}
+
+.test-modes[hidden] {
+    /* 布局 */
+    display: none;
+}
+
+/* 题数模式下方的小字提示 */
+.test-modes-hint {
+    /* 边距 */
+    margin-top: var(--space-20);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* 题数模式：题数按钮与「返回」文字链接同行排列，放不下时自动换行 */
+.test-modes-row {
+    /* 布局 */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    /* 间距：题数按钮组与「返回」之间留出明显间隔 */
+    gap: var(--space-20);
+}
+
+/* 题数模式下的题数按钮组：位于行容器内，去掉开场按钮组的顶部间距 */
+.test-intro-main .test-modes .test-actions {
+    /* 边距：行内排列，不需要顶部间距 */
+    margin-top: 0;
+}
+
+/* 返回：带边框但视觉更轻，用虚线描边与三个实线题数按钮区分开 */
+.test-link {
+    /* 布局 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 边距：与按钮同高，保证基线对齐 */
+    height: 44px;
+    padding: 0 var(--space-16);
+
+    /* 装饰：虚线边框 + 透明底，与实线实底的题数按钮形成层级差异 */
+    border: var(--hairline) dashed var(--color-hairline-strong);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-text-dim);
+    cursor: pointer;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.test-link:hover {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+.test-link:focus-visible {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+    outline: none;
+}
+
+/* ========== 开场：左侧文案 + 右侧雷达图骨架 ========== */
+.test-card-intro {
+    /* 布局：左右两栏，雷达图在右侧占位，左侧内容垂直居中 */
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    /* 间距 */
+    gap: var(--space-48);
+
+    /* 边距：放大整体内边距，内容四周留有呼吸感 */
+    padding: 60px 48px;
+}
+
+.test-intro-main {
+    /* 布局：纵向排列并垂直居中，内容块在卡片高度内居中 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    align-self: stretch;
+
+    /* 大小 */
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* 开场文案区按钮组：与描述文字拉开明显距离 */
+.test-intro-main .test-actions {
+    /* 边距 */
+    margin-top: 48px;
+}
+
+/* 开场按钮：统一 44px 高度、文字垂直居中，与放大后的文案保持同一视觉量级 */
+.test-intro-main .test-button {
+    /* 布局：固定高度 + 水平内边距，文字靠 flex 垂直居中 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+
+    /* 边距 */
+    padding: 0 var(--space-32);
+
+    /* 文本 */
+    font-size: var(--text-window);
+    letter-spacing: 0.1em;
+}
+
+/* 开场题数提示：随文案整体放大，避免小字在放大后显得突兀 */
+.test-intro-main .test-modes-hint {
+    /* 文本 */
+    font-size: var(--text-caption);
+}
+
+/* 雷达图骨架：纯装饰，不承载数据，读屏与键盘均忽略 */
+.radar-wrapper {
+    /* 布局 */
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 大小：维度名称下方新增百分比，需要更多外圈留白 */
+    width: clamp(220px, 40%, 440px);
+    aspect-ratio: 1 / 1;
+
+    /* 装饰 */
+    color: rgba(139, 92, 246, 0.9);
+}
+
+/* 外圈氛围光 */
+.radar-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.10), rgba(139, 92, 246, 0) 65%);
+    pointer-events: none;
+}
+
+.radar {
+    /* 布局 */
+    position: relative;
+    display: block;
+
+    /* 大小 */
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+
+    /* 装饰：整体微光，悬停增强 */
+    filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.16));
+    transition: filter var(--duration) var(--ease);
+}
+
+.radar-wrapper:hover .radar {
+    filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.38));
+}
+
+/* 同心网格：极细描边，不抢主标题 */
+.radar-grid {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 0.75;
+    vector-effect: non-scaling-stroke;
+}
+
+/* 辐射辅助线 */
+.radar-axis {
+    stroke: rgba(139, 92, 246, 0.18);
+    stroke-width: 0.5;
+    vector-effect: non-scaling-stroke;
+}
+
+/* 随机数据多边形：半透明填充，顶点由 JS 逐帧更新 */
+.radar-data {
+    fill: rgba(139, 92, 246, 0.16);
+    stroke: rgba(139, 92, 246, 0.85);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* 顶点圆点：呼吸灯闪烁，错峰 */
+.radar-dot {
+    fill: rgba(139, 92, 246, 0.85);
+    animation: radar-breathe 3.2s ease-in-out infinite;
+}
+
+/* 维度小字：置于最外圈外侧，浅白保证深色背景下清晰可读 */
+.radar-label {
+    fill: rgba(255, 255, 255, 0.8);
+    font-family: var(--font-sans);
+    font-size: 7px;
+    letter-spacing: 0.06em;
+}
+
+/* 结果雷达图维度占比：紧随维度名称下方，用信号色突出数值 */
+.radar-label-value {
+    fill: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: 6px;
+    letter-spacing: 0.02em;
+}
+
+/* 网格骨架：外圈与网格线完全静止，仅数据多边形缓慢变形（动画由 page-test.js 控制） */
+.radar-wrapper .radar-rings {
+    /* 布局 */
+    transform-box: view-box;
+    transform-origin: center;
+}
+
+@keyframes radar-breathe {
+    0%, 100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* 移动端：开场卡片改为上下排列，雷达图移到文案下方完整显示 */
+@media (max-width: 768px) {
+    .test-card-intro {
+        /* 布局：左右两栏改为上下堆叠 */
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        /* 间距：文案与雷达图之间留出呼吸区 */
+        gap: var(--space-40);
+    }
+
+    .test-intro-main {
+        /* 布局：文案区回到自然高度，不被纵向布局拉伸 */
+        flex: none;
+    }
+
+    .radar-wrapper {
+        /* 布局：雷达图在文案下方水平居中 */
+        align-self: center;
+
+        /* 大小：窄屏下按可用宽度铺开，保证维度名称与百分比可读 */
+        width: min(100%, 340px);
+    }
+
+    /* 小屏：按钮水平内边距收紧，三个题数按钮更易排进一行 */
+    .test-intro-main .test-button {
+        /* 边距 */
+        padding: 0 var(--space-20);
+    }
+
+    /* 小屏：开场按钮组重排为「开始测试 + 历史记录」同行，「继续上次进度」独占下方一行 */
+    #testStartActions #testStart {
+        /* 布局 */
+        order: 1;
+    }
+
+    #testStartActions #testIntroHistory {
+        /* 布局 */
+        order: 2;
+    }
+
+    #testStartActions #testResume {
+        /* 布局：排在最后并占满整行，强制换行到「开始测试 / 历史记录」下方 */
+        order: 3;
+        flex: 0 0 100%;
+    }
+
+    /* 小屏：题数行改为三列网格，「返回」可精确对齐第三列按钮 */
+    .test-modes-row {
+        /* 布局 */
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        /* 间距 */
+        gap: var(--space-12);
+    }
+
+    /* 小屏：题数按钮组横跨三列，三个按钮强制同一行等宽排列 */
+    .test-modes-row .test-actions {
+        /* 布局 */
+        grid-column: 1 / -1;
+        flex-wrap: nowrap;
+
+        /* 大小 */
+        min-width: 0;
+    }
+
+    /* 小屏：三个题数按钮等宽平分整行，内边距收紧保证文字不溢出 */
+    .test-modes-row .test-actions .test-button {
+        /* 布局 */
+        flex: 1 1 0;
+
+        /* 大小 */
+        min-width: 0;
+
+        /* 边距 */
+        padding: 0 var(--space-8);
+    }
+
+    /* 小屏：返回改为纯文字链接，去掉边框并对齐第三列按钮 */
+    #testModesBack {
+        /* 布局：落在第三列，右边缘与「60 道题」按钮右边缘对齐 */
+        grid-column: 3;
+        justify-self: end;
+
+        /* 边距：在行间距基础上再下移一段，与题数按钮拉开距离 */
+        margin-top: var(--space-8);
+
+        /* 大小：改为文字高度，去掉按钮式内边距 */
+        height: auto;
+        padding: 0;
+
+        /* 装饰：去掉边框与底色，只保留文字 */
+        border: none;
+        background-color: transparent;
+
+        /* 文本：隐藏原始「返回」文字，由 ::before 提供移动端文案 */
+        font-size: 0;
+        white-space: nowrap;
+    }
+
+    /* 小屏返回文案：箭头 + 完整文字 */
+    #testModesBack::before {
+        content: "← 返回上一步";
+
+        /* 文本 */
+        font-size: var(--text-caption);
+    }
+
+    /* 小屏：答题头部改为可换行布局，进度行独占一行，题目序号与退出按钮同行 */
+    #testQuiz .test-quiz-head {
+        /* 布局：换行排列，行与行之间保留与桌面一致的间距 */
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        row-gap: var(--space-32);
+    }
+
+    /* 小屏：进度行不再单独占用一行容器，其子元素直接参与头部换行 */
+    #testQuiz .test-quiz-head .test-quiz-top {
+        /* 布局 */
+        display: contents;
+    }
+
+    /* 小屏：进度条强制独占第一行 */
+    #testQuiz .test-quiz-head .test-quiz-top .test-progress {
+        /* 布局：占满整行，使其后元素自动换到第二行 */
+        flex: 0 0 100%;
+        order: 1;
+
+        /* 边距：行间距由头部 row-gap 统一提供 */
+        margin-bottom: 0;
+    }
+
+    /* 小屏：题目序号排在第二行最左 */
+    #testQuiz .test-quiz-head .test-kicker {
+        /* 布局 */
+        order: 2;
+    }
+
+    /* 小屏：退出按钮压缩为轻量文字链接，与题目序号同一行两端对齐 */
+    #testQuiz .test-quiz-head .test-quiz-exit {
+        /* 布局：由父级 space-between 推到最右 */
+        flex: none;
+        order: 3;
+
+        /* 大小：改为文字高度，去掉按钮式内边距 */
+        height: auto;
+        padding: 0;
+
+        /* 装饰：去掉边框与底色，只保留文字 */
+        border: none;
+        background-color: transparent;
+
+        /* 文本 */
+        font-size: var(--text-caption);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .radar-dot {
+        animation: none;
+    }
+
+    /* 折叠面板：关闭过渡动画，直接切换展开 / 收起 */
+    .test-analysis-item,
+    .test-analysis-chevron,
+    .test-analysis-collapse {
+        transition: none;
+    }
+}
+
+/* 答题阶段：上一题 / 下一题两端对齐 */
+.test-actions-between {
+    /* 布局 */
+    width: 100%;
+    justify-content: space-between;
+}
+
+/* 按钮：与工具面板按钮同一套语言，等宽小号大写、描边常驻、悬停只换颜色 */
+.test-button {
+    /* 布局 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 边距：移动端易点按，内边距比面板按钮再松一档 */
+    padding: var(--space-12) var(--space-24);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text-soft);
+    cursor: pointer;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.test-button:hover {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+.test-button:focus-visible {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+    outline: none;
+}
+
+.test-button:disabled {
+    /* 装饰 */
+    border-color: var(--color-hairline);
+    color: var(--color-text-dim);
+    cursor: default;
+}
+
+.test-button:disabled:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline);
+    color: var(--color-text-dim);
+}
+
+/* hidden 属性优先：按钮是 inline-flex，需显式覆盖才能被 hidden 收起（如「继续上次进度」） */
+.test-button[hidden] {
+    /* 布局 */
+    display: none;
+}
+
+/* 次要按钮：历史记录、清空等低破坏性操作默认更安静 */
+.test-button-ghost {
+    /* 装饰 */
+    background-color: transparent;
+    color: var(--color-text-dim);
+}
+
+.test-button-ghost:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+    color: var(--color-text);
+}
+
+/* 主要按钮：继续上次进度等需要抢占注意力的操作，用信号色描边突出 */
+.test-button-primary {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+.test-button-primary:hover {
+    /* 装饰 */
+    background-color: var(--color-signal);
+    color: var(--color-canvas);
+}
+
+/* ========== 答题阶段 ========== */
+/* 答题头部容器：包住「进度行」与「题目序号」，桌面端保持原有上下堆叠 */
+.test-quiz-head {
+    /* 布局：普通块级容器，子元素按原有顺序上下排列 */
+    display: block;
+
+    /* 大小：撑满卡片宽度，与原来的进度行一致 */
+    width: 100%;
+}
+
+/* 答题顶栏：进度条 + 退出入口同行，退出放最右 */
+.test-quiz-top {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-16);
+
+    /* 大小 */
+    width: 100%;
+
+    /* 边距：下方与题目拉开距离 */
+    margin-bottom: var(--space-32);
+}
+
+/* 顶栏内的进度条：占满剩余空间，自身不再留底部间距 */
+.test-quiz-top .test-progress {
+    /* 布局 */
+    flex: 1;
+
+    /* 大小 */
+    width: auto;
+
+    /* 边距 */
+    margin-bottom: 0;
+}
+
+/* 退出入口：压缩成紧凑的轻量链接，避免撑高顶栏 */
+.test-quiz-exit {
+    /* 布局 */
+    flex: none;
+    height: auto;
+
+    /* 边距：与进度文字同层级，行高收紧 */
+    padding: var(--space-8) var(--space-12);
+    line-height: 1;
+}
+
+/* 进度条：顶栏下方第一行，与问题内容共用一张卡片 */
+.test-progress {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-12);
+
+    /* 大小 */
+    width: 100%;
+
+    /* 边距：下方与题目拉开距离 */
+    margin-bottom: var(--space-32);
+}
+
+.test-progress-track {
+    /* 布局 */
+    flex: 1;
+
+    /* 大小 */
+    height: var(--space-8);
+
+    /* 装饰 */
+    overflow: hidden;
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-canvas);
+}
+
+.test-progress-fill {
+    /* 大小 */
+    height: 100%;
+
+    /* 装饰：进度条使用正文灰，避免抢占题目的视觉重量 */
+    border-radius: var(--radius-pill);
+    background-color: var(--color-text-muted);
+
+    /* 动画 */
+    transition: width var(--duration) var(--ease);
+}
+
+.test-progress-text {
+    /* 布局 */
+    flex: none;
+
+    /* 大小 */
+    min-width: 56px;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+    text-align: right;
+}
+
+/* 题目序号：与进度条分离，单独一行等宽小字 */
+#testQuestionNum {
+    /* 装饰 */
+    color: var(--color-signal);
+}
+
+/* 题干：字号比开场标题小一档，保持一屏内舒适阅读 */
+.test-question-text {
+    /* 边距 */
+    margin-top: var(--space-16);
+
+    /* 文本 */
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+/* 选项列表：纵向排列，点击区域整行可点 */
+.test-options {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-16);
+
+    /* 边距 */
+    margin-top: var(--space-24);
+
+    /* 大小 */
+    width: 100%;
+}
+
+/* 单个选项：键盘可访问的按钮，画布底色与卡片表面形成层次 */
+.test-option {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-12);
+
+    /* 边距 */
+    padding: var(--space-24) var(--space-16);
+
+    /* 大小 */
+    width: 100%;
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+    color: var(--color-text-soft);
+    cursor: pointer;
+    text-align: left;
+
+    /* 文本 */
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.6;
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.test-option:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+    color: var(--color-text);
+}
+
+.test-option:focus-visible {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-text);
+    outline: none;
+}
+
+/* 已选中的选项：信号色描边常驻，底色抬高一档 */
+.test-option.is-selected {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    background-color: var(--color-surface-lift);
+    color: var(--color-text);
+}
+
+/* 选项序号：A / B / C / D，等宽小字固定宽度 */
+.test-option-key {
+    /* 布局 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 布局 */
+    flex: none;
+
+    /* 大小 */
+    width: var(--space-24);
+    height: var(--space-24);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.test-option.is-selected .test-option-key {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+/* 选项文字：占据剩余宽度，窄屏下正常折行 */
+.test-option-label {
+    /* 布局 */
+    flex: 1;
+
+    /* 大小 */
+    min-width: 0;
+}
+
+/* ========== 结果阶段 ========== */
+/* 主维度卡片：名称 + 百分比 + Tagline + 详细解释 */
+.test-result-main {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 边距 */
+    margin-top: var(--space-24);
+    padding: var(--space-32);
+
+    /* 大小 */
+    width: 100%;
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-lift);
+}
+
+/* 主维度头部：左侧名称 + Tagline，右侧大号百分比 */
+.test-result-main-head {
+    /* 布局 */
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    /* 间距 */
+    gap: var(--space-24);
+}
+
+.test-result-main-id {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    /* 大小 */
+    min-width: 0;
+}
+
+.test-result-persona {
+    /* 文本 */
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    letter-spacing: var(--tracking-title);
+    line-height: var(--leading-title);
+
+    /* 装饰 */
+    color: var(--color-signal);
+}
+
+.test-result-tagline {
+    /* 边距 */
+    margin-top: var(--space-12);
+
+    /* 文本 */
+    font-size: var(--text-lead);
+    font-weight: 400;
+    line-height: var(--leading-lead);
+    overflow-wrap: break-word;
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+/* 右侧数值区：百分比与累计用时上下排列，统一靠右 */
+.test-result-main-meta {
+    /* 布局 */
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    /* 间距 */
+    gap: var(--space-8);
+}
+
+.test-result-main-value {
+    /* 布局 */
+    flex: none;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+
+    /* 装饰 */
+    color: var(--color-signal);
+}
+
+/* 累计用时：从开始答题到结束答题的总时长，弱于百分比一档 */
+.test-result-duration {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+    white-space: nowrap;
+}
+
+/* 主维度详细解释：适配 80—100 字长段落 */
+.test-result-desc {
+    /* 边距 */
+    margin-top: var(--space-24);
+    padding-top: var(--space-24);
+
+    /* 装饰 */
+    border-top: var(--hairline) solid var(--color-hairline);
+
+    /* 文本 */
+    font-size: var(--text-body); /* 15px */
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+
+    /* 装饰 */
+    color: var(--color-text-muted); /* #a3a3a8，浅灰 */
+}
+
+/* 作答质量提示：异常作答时的结果有效性提醒，弱于正文但足够醒目 */
+.test-quality-warning {
+    /* 边距 */
+    margin-top: var(--space-16);
+    padding: var(--space-12) var(--space-16);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-warning, #d99a3d);
+    border-radius: var(--radius-md, 10px);
+    background-color: var(--color-warning-soft, rgba(217, 154, 61, 0.1));
+
+    /* 文本 */
+    font-size: var(--text-caption);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+
+    /* 装饰 */
+    color: var(--color-warning-text, #a56c1e);
+}
+
+/* 十二维占比条 */
+.test-bars {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-16);
+
+    /* 边距 */
+    margin-top: var(--space-32);
+
+    /* 大小 */
+    width: 100%;
+}
+
+/* 单条维度：名称 / 进度 / 数值三列 */
+.test-bar {
+    /* 布局 */
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 48px;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-12);
+}
+
+.test-bar-name {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+
+    /* 换行：窄屏下允许折行，避免挤压进度条 */
+    white-space: normal;
+}
+
+.test-bar-track {
+    /* 大小 */
+    height: var(--space-8);
+
+    /* 装饰 */
+    overflow: hidden;
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-canvas);
+}
+
+.test-bar-fill {
+    /* 大小：初始为 0，渲染完成后由 JS 写入目标宽度并过渡 */
+    height: 100%;
+    width: 0;
+
+    /* 装饰 */
+    border-radius: var(--radius-pill);
+    background-color: var(--color-text-muted);
+
+    /* 动画 */
+    transition: width var(--duration-slow) var(--ease);
+}
+
+.test-bar-value {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+    text-align: right;
+}
+
+/* 主导维度：名称与进度条点亮强调色 */
+.test-bar.is-top .test-bar-name {
+    /* 装饰 */
+    color: var(--color-signal);
+}
+
+.test-bar.is-top .test-bar-fill {
+    /* 装饰 */
+    background-color: var(--color-signal);
+}
+
+.test-bar.is-top .test-bar-value {
+    /* 装饰 */
+    color: var(--color-signal);
+}
+
+/* ========== 结果阶段：内容分析（次要维度折叠面板） ========== */
+/* 次要维度文字较长，默认收起 desc，点击卡片平滑展开 */
+.test-analysis {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-12);
+
+    /* 边距 */
+    margin-top: var(--space-32);
+
+    /* 大小 */
+    width: 100%;
+}
+
+.test-analysis-title {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 单个折叠卡片 */
+.test-analysis-item {
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.test-analysis-item:hover,
+.test-analysis-item.is-open {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+    background-color: var(--color-surface);
+}
+
+/* 折叠开关：整张卡片可点，始终展示名称、百分比与 Tagline */
+.test-analysis-toggle {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-8);
+
+    /* 边距 */
+    padding: var(--space-16);
+
+    /* 大小 */
+    width: 100%;
+
+    /* 重置按钮默认外观 */
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+}
+
+.test-analysis-toggle:focus-visible {
+    /* 装饰 */
+    outline: var(--hairline) solid var(--color-signal);
+    outline-offset: -1px;
+}
+
+.test-analysis-head {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-12);
+}
+
+.test-analysis-name {
+    /* 布局 */
+    flex: 1 1 auto;
+    min-width: 0;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    overflow-wrap: break-word;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+.test-analysis-value {
+    /* 布局 */
+    flex: none;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-signal);
+}
+
+/* 展开箭头：收起时指向下，展开后旋转朝上 */
+.test-analysis-chevron {
+    /* 布局 */
+    flex: none;
+    width: 8px;
+    height: 8px;
+
+    /* 装饰 */
+    border-right: 1.5px solid var(--color-text-dim);
+    border-bottom: 1.5px solid var(--color-text-dim);
+    transform: rotate(45deg);
+
+    /* 动画 */
+    transition: transform var(--duration) var(--ease);
+}
+
+.test-analysis-item.is-open .test-analysis-chevron {
+    /* 布局 */
+    transform: rotate(225deg);
+}
+
+.test-analysis-tagline {
+    /* 文本 */
+    font-size: var(--text-row);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+/* 折叠容器：grid-rows 0fr ↔ 1fr 实现平滑展开 */
+.test-analysis-collapse {
+    /* 布局 */
+    display: grid;
+    grid-template-rows: 0fr;
+
+    /* 动画 */
+    transition: grid-template-rows var(--duration) var(--ease);
+}
+
+.test-analysis-item.is-open .test-analysis-collapse {
+    /* 布局 */
+    grid-template-rows: 1fr;
+}
+
+.test-analysis-collapse-inner {
+    /* 布局 */
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* 次要维度详细解释：与主维度描述一致的长文本样式 */
+.test-analysis-desc {
+    /* 边距 */
+    padding: var(--space-4) var(--space-16) var(--space-16);
+
+    /* 文本 */
+    font-size: var(--text-body); /* 15px */
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+
+    /* 装饰 */
+    color: var(--color-text-muted); /* #a3a3a8，浅灰 */
+}
+
+/* ========== 结果阶段：十二维占比雷达图（样式与开场雷达图完全一致） ========== */
+.test-radar {
+    /* 布局 */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 大小：比开场骨架略大，给维度名称与占比留出足够空间 */
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 1 / 1;
+
+    /* 边距：水平居中，与上方分析区拉开距离 */
+    margin: var(--space-40) auto 0;
+
+    /* 装饰 */
+    color: rgba(139, 92, 246, 0.9);
+}
+
+/* 外圈氛围光：与开场雷达图保持一致 */
+.test-radar::before {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.10), rgba(139, 92, 246, 0) 65%);
+    pointer-events: none;
+}
+
+/* ========== 历史阶段 ========== */
+.test-history-head {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    /* 间距 */
+    gap: var(--space-16);
+
+    /* 大小 */
+    width: 100%;
+}
+
+.test-history-title {
+    /* 文本 */
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+/* 头部内的操作组：去掉通用按钮组的上边距，与标题垂直对齐 */
+.test-history-head .test-actions {
+    /* 边距 */
+    margin-top: 0;
+}
+
+.test-history-list {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: 0;
+
+    /* 边距 */
+    margin-top: var(--space-24);
+
+    /* 大小 */
+    width: 100%;
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+
+    /* 交互 */
+    overflow: hidden;
+}
+
+/* 单条记录：主导人设占主位，时间靠右，整条可点击查看详情 */
+/* 三列网格：结果列自适应、时间列按内容、角标列固定宽度。
+   角标列固定占位后，累计时长与时间的列位置不再随角标有无而偏移，逐行绝对对齐 */
+.test-history-item {
+    /* 布局 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 14px;
+    grid-template-areas: "left time flag";
+    align-items: center;
+
+    /* 间距 */
+    column-gap: var(--space-12);
+
+    /* 边距 */
+    padding: var(--space-16);
+
+    /* 装饰 */
+    border-bottom: var(--hairline) solid var(--color-hairline);
+
+    /* 交互 */
+    cursor: pointer;
+
+    /* 动画 */
+    transition: background-color var(--duration) var(--ease);
+}
+
+.test-history-item:last-child {
+    /* 装饰 */
+    border-bottom: none;
+}
+
+.test-history-item:hover {
+    /* 装饰 */
+    background-color: var(--color-surface-lift);
+}
+
+.test-history-item:focus-visible {
+    /* 装饰 */
+    outline: var(--hairline) solid var(--color-signal);
+    outline-offset: calc(-1 * var(--hairline));
+}
+
+.test-history-persona {
+    /* 布局 */
+    flex: 1;
+
+    /* 大小 */
+    min-width: 0;
+
+    /* 文本 */
+    font-size: var(--text-body);
+    font-weight: 400;
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+.test-history-time {
+    /* 布局：固定落在时间列，列宽由内容决定，各行位置一致 */
+    grid-area: time;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 历史记录左侧：测试类型 + 测试结果 + 累计时长横向排列，累计时长靠右并与结果拉开间距 */
+.test-history-left {
+    /* 布局 */
+    grid-area: left;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-12);
+}
+
+/* 测试类型：等宽小字标签，与结果拉开视觉层级 */
+.test-history-type {
+    /* 布局 */
+    flex: none;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+.test-history-left .test-history-persona {
+    /* 布局：按内容收缩，空间不足时省略，避免把累计时长挤出 */
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 累计时长：推到左侧区域最右，与测试结果之间保留额外间距 */
+.test-history-duration {
+    /* 布局 */
+    flex: none;
+    margin-left: auto;
+    padding-left: var(--space-16);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 作答质量警示角标：异常作答的历史记录在时间右侧显示 */
+.test-history-flag {
+    /* 布局：固定角标列，无角标时该列留空，保证其他列位置不偏移 */
+    grid-area: flag;
+    justify-self: center;
+
+    /* 文本 */
+    font-size: var(--text-caption);
+    line-height: 1;
+
+    /* 装饰 */
+    color: var(--color-warning, #d99a3d);
+}
+
+.test-history-empty {
+    /* 边距 */
+    padding: var(--space-24) var(--space-16);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* ========== 响应式 ========== */
+@media screen and (max-width: 1024px) {
+    /* 中等屏：区块改为上下堆叠，与工具页 page-block 一致 */
+    .page-block {
+        /* 布局 */
+        grid-template-columns: minmax(0, 1fr);
+
+        /* 间距 */
+        gap: var(--space-20);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    /* 小屏：首屏收紧纵向留白 */
+    .page-hero {
+        /* 边距 */
+        padding: calc(var(--nav-height) + var(--space-56)) 0 0;
+    }
+
+    .page-lead {
+        /* 文本 */
+        font-size: var(--text-body);
+    }
+
+    /* 小屏：测试卡片收紧内边距，给移动端留出更多可用宽度 */
+    .test-card {
+        /* 边距 */
+        padding: var(--space-20);
+    }
+
+    /* 小屏：开场卡片上下排列后内容自然撑高，保留更大的上下留白 */
+    .test-card-intro {
+        /* 边距：覆盖通用卡片内边距，上下各留 40px */
+        padding-top: var(--space-40);
+        padding-bottom: var(--space-40);
+    }
+
+    /* 小屏：主维度卡片收紧内边距，长文本自动换行 */
+    .test-result-main {
+        /* 边距 */
+        padding: var(--space-20);
+    }
+
+    /* 小屏：主维度头部改为上下堆叠，避免长 Tagline 挤压大号百分比 */
+    .test-result-main-head {
+        /* 布局 */
+        flex-direction: column;
+
+        /* 间距 */
+        gap: var(--space-16);
+    }
+
+    /* 小屏：百分比回落到更克制的字号 */
+    .test-result-main-value {
+        /* 文本 */
+        font-size: 32px;
+    }
+
+    /* 小屏：头部改为纵向堆叠后，数值区跟随左对齐，避免百分比孤零零贴右边 */
+    .test-result-main-meta {
+        /* 布局 */
+        align-items: flex-start;
+    }
+
+    /* 小屏：折叠卡片内边距随卡片同步收紧 */
+    .test-analysis-toggle {
+        /* 边距 */
+        padding: var(--space-12) var(--space-16);
+    }
+
+    .test-analysis-desc {
+        /* 边距 */
+        padding: var(--space-4) var(--space-16) var(--space-16);
+    }
+
+    /* 小屏：收紧正文容器左右留白，让测试卡片更宽、更协调 */
+    .page-body .shell {
+        /* 边距 */
+        padding-left: var(--space-12);
+        padding-right: var(--space-12);
+    }
+
+    /* 小屏：维度占比条名称与数值收窄，进度条保持可读 */
+    .test-bar {
+        /* 布局 */
+        grid-template-columns: 72px minmax(0, 1fr) 44px;
+
+        /* 间距 */
+        gap: var(--space-8);
+    }
+
+    /* 小屏：历史头部允许换行，避免清空按钮把标题挤变形 */
+    .test-history-head {
+        /* 布局 */
+        flex-wrap: wrap;
+    }
+
+    /* 小屏：历史条目改为两行网格，累计时长随结果行，时间与警示角标落到下一行，避免与时间文字重叠 */
+    .test-history-item {
+        /* 布局 */
+        grid-template-columns: minmax(0, 1fr) 14px;
+        grid-template-areas:
+            "left left"
+            "time flag";
+
+        /* 间距 */
+        row-gap: var(--space-4);
+    }
+
+    .test-history-flag {
+        /* 布局：换行后靠右对齐 */
+        justify-self: end;
+    }
+}
