@@ -35,14 +35,14 @@
                 "link": "https://games.ykdx.us.ci"
             },
             {
-                "id": "character",
+                "id": "personality",
                 "type": "04 / App",
-                "title": "情感人设百分比测试",
-                "desc": "12 个维度、纯前端人设测试，所有计算均在本地完成，不上传任何个人信息。",
+                "title": "性格测试",
+                "desc": "情感人设、MBTI 人格等多类型性格测试，纯前端实现，所有计算均在本地完成，不上传任何个人信息。",
                 "year": "2026",
                 "status": "已上线",
                 "stack": ["HTML", "CSS", "JavaScript"],
-                "link": "https://character.ykdx.us.ci"
+                "link": "https://personality.ykdx.us.ci"
             }
         ]
     }
