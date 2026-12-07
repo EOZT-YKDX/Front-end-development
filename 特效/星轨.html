@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>星轨 → 圣诞树 🎄</title>
+<style>
+*{margin:0;padding:0}
+body{background:#000;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden}
+canvas{display:block}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+let W, H, centerX, centerY;
+
+function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    centerX = W / 2;
+    centerY = H / 2;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// ========== 工具函数 ==========
+function lerp(a, b, t){ return a + (b - a) * t; }
+function easeInOut(t){ return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
+function rand(min, max){ return Math.random() * (max - min) + min; }
+function randInt(min, max){ return Math.floor(rand(min, max)); }
+
+// ========== 配置 ==========
+const PARTICLE_COUNT = 260;          // 增加粒子数量，树更饱满
+const STAR_TRAIL_DURATION = 3000;    // 星轨 3 秒
+const TRANSITION_DURATION = 2500;    // 过渡 2.5 秒
+const TREE_DURATION = 6000;          // 圣诞树 6 秒
+const TOTAL_DURATION = STAR_TRAIL_DURATION + TRANSITION_DURATION + TREE_DURATION;
+
+// ========== 粒子类 ==========
+class Particle {
+    constructor(index) {
+        this.index = index;
+        
+        // ===== 星轨参数 =====
+        this.orbitRadius = rand(20, 300);
+        this.orbitAngle = rand(0, Math.PI * 2);
+        this.orbitSpeed = rand(0.003, 0.012);
+        
+        // ===== 圣诞树参数 =====
+        this.treeLayer = randInt(0, 14);           // 层数增加
+        this.treeAngleOffset = rand(0, Math.PI * 2);
+        this.isLight = Math.random() < 0.12;
+        this.lightColor = ['#ff4444','#ffdd44','#44aaff','#ffffff'][randInt(0,4)];
+        this.lightBlink = rand(0, Math.PI * 2);
+        
+        // ===== 当前显示位置 =====
+        this.x = 0;
+        this.y = 0;
+        this.color = `rgb(255,255,${randInt(200,255)})`;
+        
+        // ===== 拖尾 =====
+        this.trail = [];
+        this.maxTrail = 40;
+        
+        this.updateTreePosition(0);
+    }
+    
+    getStarTrailPos() {
+        const x = centerX + this.orbitRadius * Math.cos(this.orbitAngle);
+        const y = centerY + this.orbitRadius * Math.sin(this.orbitAngle);
+        return { x, y };
+    }
+    
+    // 更新圣诞树位置 —— 体积放大
+    updateTreePosition(time) {
+        const layerRatio = this.treeLayer / 14;
+        
+        // 放大：半径从 30~200（原来 20~120）
+        const baseRadius = 30 + layerRatio * 170;
+        
+        // 放大：高度范围从 -0.38H ~ +0.22H（原来 -0.3H ~ +0.2H）
+        const height = -H * 0.38 + layerRatio * H * 0.6;
+        
+        const rotSpeed = 0.0008;
+        const angle = this.treeAngleOffset + time * rotSpeed;
+        
+        const x3d = baseRadius * Math.cos(angle);
+        const z3d = baseRadius * Math.sin(angle);
+        
+        const perspective = 600 / (600 + z3d);
+        
+        this.treeX = centerX + x3d * perspective;
+        this.treeY = centerY + height * perspective;
+        this.treeScale = perspective;
+    }
+    
+    updateStarTrail() {
+        this.orbitAngle += this.orbitSpeed;
+    }
+    
+    update(phase, progress, time) {
+        if (phase === 'starTrail') {
+            this.updateStarTrail();
+            const pos = this.getStarTrailPos();
+            this.x = pos.x;
+            this.y = pos.y;
+            this.color = `rgb(255,255,${randInt(200,255)})`;
+        } else if (phase === 'transition') {
+            this.updateStarTrail();
+            this.updateTreePosition(time);
+            const starPos = this.getStarTrailPos();
+            const easedProgress = easeInOut(progress);
+            this.x = lerp(starPos.x, this.treeX, easedProgress);
+            this.y = lerp(starPos.y, this.treeY, easedProgress);
+            if (this.isLight) {
+                this.color = this.lightColor;
+            } else {
+                const green = Math.floor(lerp(255, 100, easedProgress));
+                const blue = Math.floor(lerp(255, 50, easedProgress));
+                this.color = `rgb(50,${green},${blue})`;
+            }
+        } else if (phase === 'tree') {
+            this.updateTreePosition(time);
+            this.x = this.treeX;
+            this.y = this.treeY;
+            if (this.isLight) {
+                const blink = Math.sin(time * 0.005 + this.lightBlink);
+                this.color = blink > 0 ? this.lightColor : '#333';
+            } else {
+                this.color = `rgb(50,${150 + Math.floor(this.treeScale * 50)},50)`;
+            }
+        }
+        
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > this.maxTrail) {
+            this.trail.shift();
+        }
+    }
+    
+    draw(phase) {
+        if (this.trail.length < 2) return;
+        
+        ctx.beginPath();
+        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+        for (let i = 1; i < this.trail.length; i++) {
+            ctx.lineTo(this.trail[i].x, this.trail[i].y);
+        }
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = phase === 'tree' ? 1.5 : 1;
+        ctx.globalAlpha = phase === 'tree' ? 0.6 : 0.8;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        
+        const last = this.trail[this.trail.length - 1];
+        const size = phase === 'tree' ? 2.5 * (this.treeScale || 1) : 2;
+        
+        ctx.beginPath();
+        ctx.arc(last.x, last.y, size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        
+        if (phase === 'tree' && this.isLight) {
+            ctx.beginPath();
+            ctx.arc(last.x, last.y, size * 3, 0, Math.PI * 2);
+            const gradient = ctx.createRadialGradient(last.x, last.y, 0, last.x, last.y, size * 3);
+            gradient.addColorStop(0, this.color);
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+        }
+    }
+}
+
+// ========== 雪花类 ==========
+class Snowflake {
+    constructor() {
+        this.reset();
+    }
+    reset() {
+        this.x = rand(0, W);
+        this.y = rand(-H, 0);
+        this.size = rand(1, 3.5);
+        this.speed = rand(0.8, 2.5);
+        this.drift = rand(-0.5, 0.5);
+        this.opacity = rand(0.4, 0.9);
+    }
+    update() {
+        this.y += this.speed;
+        this.x += this.drift;
+        if (this.y > H) this.reset();
+    }
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${this.opacity})`;
+        ctx.fill();
+    }
+}
+
+// ========== 初始化 ==========
+let particles = [];
+let snowflakes = [];
+let startTime = 0;
+let animationId = null;
+
+function init() {
+    particles = Array.from({ length: PARTICLE_COUNT }, (_, i) => new Particle(i));
+    snowflakes = Array.from({ length: 150 }, () => new Snowflake()); // 雪花增多
+    startTime = performance.now();
+}
+
+// ========== 绘制圣诞树装饰 ==========
+function drawTreeDecorations(time) {
+    // 顶部星星（跟随放大后的树顶）
+    const starY = centerY - H * 0.4;
+    const starSize = 18 + Math.sin(time * 0.003) * 4;
+    
+    ctx.save();
+    ctx.translate(centerX, starY);
+    ctx.rotate(time * 0.001);
+    
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+        const angle = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+        const x = Math.cos(angle) * starSize;
+        const y = Math.sin(angle) * starSize;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#ffdd44';
+    ctx.shadowColor = '#ffdd44';
+    ctx.shadowBlur = 25;
+    ctx.fill();
+    ctx.restore();
+    
+    // 树干（放大，跟随树底位置）
+    const trunkWidth = 45;
+    const trunkHeight = 55;
+    const trunkY = centerY + H * 0.24;
+    
+    ctx.fillStyle = '#8B4513';
+    ctx.shadowColor = '#8B4513';
+    ctx.shadowBlur = 10;
+    ctx.fillRect(centerX - trunkWidth/2, trunkY, trunkWidth, trunkHeight);
+    ctx.shadowBlur = 0;
+    
+    // 祝福语（去掉白色背景/描边，仅字体加粗）
+    const textOpacity = 0.95 + Math.sin(time * 0.002) * 0.05;
+    ctx.font = 'bold 30px "Microsoft YaHei", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = `rgba(255,255,255,${textOpacity})`;
+    ctx.fillText('🎄 圣诞快乐 · Merry Christmas 🎄', centerX, centerY + H * 0.38);
+}
+
+// ========== 主动画循环 ==========
+function animate(now) {
+    const elapsed = now - startTime;
+    const time = now;
+    
+    ctx.fillStyle = 'rgba(0,0,0,0.04)';
+    ctx.fillRect(0, 0, W, H);
+    
+    let phase, progress;
+    
+    if (elapsed < STAR_TRAIL_DURATION) {
+        phase = 'starTrail';
+        progress = 0;
+    } else if (elapsed < STAR_TRAIL_DURATION + TRANSITION_DURATION) {
+        phase = 'transition';
+        progress = (elapsed - STAR_TRAIL_DURATION) / TRANSITION_DURATION;
+    } else if (elapsed < TOTAL_DURATION) {
+        phase = 'tree';
+        progress = 1;
+    } else {
+        startTime = now;
+        phase = 'starTrail';
+        progress = 0;
+    }
+    
+    particles.forEach(p => {
+        p.update(phase, progress, time);
+        p.draw(phase);
+    });
+    
+    if (phase === 'tree') {
+        drawTreeDecorations(time);
+        snowflakes.forEach(s => {
+            s.update();
+            s.draw();
+        });
+    }
+    
+    if (phase === 'transition' && progress > 0.5) {
+        const snowOpacity = (progress - 0.5) * 2;
+        ctx.globalAlpha = snowOpacity;
+        snowflakes.forEach(s => {
+            s.update();
+            s.draw();
+        });
+        ctx.globalAlpha = 1;
+    }
+    
+    animationId = requestAnimationFrame(animate);
+}
+
+// ========== 启动 ==========
+init();
+animate(performance.now());
+</script>
+</body>
+</html>

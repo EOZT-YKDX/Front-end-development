@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>满屏爱心弹窗 - 完美修复版</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* 防止弹窗超出屏幕产生滚动条 */
+            background-color: #000000; /* 纯黑色背景 */
+            font-family: "微软雅黑", sans-serif;
+        }
+
+        /* 弹窗基础样式 */
+        .popup {
+            position: fixed;
+            width: 140px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 8px;
+            /* 彻底移除 box-shadow，防止重叠产生虚影 */
+            box-shadow: none; 
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none; /* 防止弹窗阻挡鼠标操作 */
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // 定义变量
+        const tips = ["学业有成", "好好爱自己", "好好吃饭", "保持好心情",
+                      "身体健康", "顺顺利利", "别熬夜", "天凉了多穿衣服"];
+        const colors = ["pink", "lightblue", "lightgreen", "lemonchiffon",
+                        "hotpink", "skyblue"];
+        
+        let activePopups = []; // 存储当前所有弹窗的 DOM 元素
+        
+        // 弹窗的固定宽高（需与 CSS 中保持一致，用于精准计算边界）
+        const POPUP_W = 140;
+        const POPUP_H = 50;
+
+        /**
+         * 生成心形曲线上的 n 个屏幕坐标点
+         * 修复了偏移问题，加入了屏幕自适应缩放
+         */
+        function heartPoints(n, screenW, screenH) {
+            let points = [];
+            
+            // 根据屏幕大小自动计算缩放比例，保证心形在任何屏幕上都完整且美观
+            const scale = Math.min(screenW / 45, screenH / 40);
+            const centerX = screenW / 2;
+            const centerY = screenH / 2;
+
+            for (let i = 0; i < n; i++) {
+                let t = i / n * 2 * Math.PI;
+                let x = 16 * Math.pow(Math.sin(t), 3);
+                let y = (13 * Math.cos(t) - 5 * Math.cos(2 * t)
+                         - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                
+                // 完美的坐标转换：居中 + 缩放 + 屏幕Y轴反转
+                // 减去 POPUP_W/2 和 POPUP_H/2 是为了让弹窗的中心点对准心形曲线，而不是左上角对准
+                let sx = centerX + (x * scale) - (POPUP_W / 2);
+                let sy = centerY - (y * scale) - (POPUP_H / 2);
+                
+                // 精准的边界限制，防止弹窗超出屏幕
+                sx = Math.max(0, Math.min(sx, screenW - POPUP_W));
+                sy = Math.max(0, Math.min(sy, screenH - POPUP_H));
+                
+                points.push({x: Math.floor(sx), y: Math.floor(sy)});
+            }
+            return points;
+        }
+
+        /**
+         * 在指定位置创建一个弹窗
+         */
+        function createPopup(x, y, tip = null) {
+            const win = document.createElement('div');
+            win.className = 'popup';
+            
+            const text = tip || tips[Math.floor(Math.random() * tips.length)];
+            const bg = colors[Math.floor(Math.random() * colors.length)];
+            
+            win.style.left = `${x}px`;
+            win.style.top = `${y}px`;
+            win.style.backgroundColor = bg;
+            
+            // 针对不同的背景色，自动匹配最清晰的文字颜色
+            win.style.color = (bg === 'hotpink' || bg === 'lightblue' || bg === 'skyblue') ? '#ffffff' : '#222222';
+            win.innerText = text;
+            
+            document.body.appendChild(win);
+            activePopups.push(win);
+            
+            // 触发淡入效果
+            setTimeout(() => { win.style.opacity = '1'; }, 10);
+            
+            return win;
+        }
+
+        /**
+         * 主函数，整个程序从这里开始运行
+         */
+        async function main() {
+            const sw = window.innerWidth;
+            const sh = window.innerHeight;
+
+            // ---- 阶段一：爱心绽放 ----
+            const points = heartPoints(100, sw, sh);
+            for (let i = 0; i < points.length; i++) {
+                const tip = (i === points.length - 1) ? "我喜欢你" : null;
+                createPopup(points[i].x, points[i].y, tip);
+                await new Promise(r => setTimeout(r, 30)); // 对应 time.sleep(0.03)
+            }
+
+            await new Promise(r => setTimeout(r, 1500)); // 爱心绽放后停留 1.5 秒
+
+            // 关闭爱心弹窗
+            activePopups.forEach(win => win.remove());
+            activePopups = [];
+
+            // ---- 阶段二：满屏暴击 ----
+            // 计算屏幕大概能放下多少个弹窗，限制最大数量防止浏览器卡死
+            let count = Math.floor(sw / POPUP_W) * Math.floor(sh / POPUP_H) + 50;
+            count = Math.min(count, 300); // 性能保护上限
+
+            for (let i = 0; i < count; i++) {
+                const x = Math.floor(Math.random() * (sw - POPUP_W));
+                const y = Math.floor(Math.random() * (sh - POPUP_H));
+                createPopup(x, y);
+                await new Promise(r => setTimeout(r, 5)); // 极快速度弹出
+            }
+
+            await new Promise(r => setTimeout(r, 10000)); // 生成后停留十秒
+
+            // ---- 阶段三：优雅关闭 ----
+            if (activePopups.length > 0) {
+                const interval = 1000 / activePopups.length; // 计算关闭每个窗口的延迟时间
+                for (let win of activePopups) {
+                    if (document.body.contains(win)) {
+                        win.style.opacity = '0'; // 淡出
+                        await new Promise(r => setTimeout(r, interval));
+                        win.remove();
+                    }
+                }
+                activePopups = [];
+            }
+        }
+
+        // 页面加载完成后自动执行主函数
+        window.onload = main;
+    </script>
+</body>
+</html>

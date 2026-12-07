@@ -1,5 +1,5 @@
 # 夜の星 · 性格测试
-# 站点：https://character.ykdx.us.ci
+# 站点：https://personality.ykdx.us.ci
 
 # 全站静态页面允许抓取
 User-agent: *
@@ -8,4 +8,4 @@ Allow: /
 # 页面内容由前端 JS 渲染，data/ 下的 JSON 仅作数据源，无需单独出现在搜索结果
 Disallow: /data/
 
-Sitemap: https://character.ykdx.us.ci/sitemap.xml
+Sitemap: https://personality.ykdx.us.ci/sitemap.xml

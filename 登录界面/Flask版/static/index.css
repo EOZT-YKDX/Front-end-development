@@ -1,0 +1,108 @@
+
+#welcome_title {
+    /* 布局 */
+    width: 100%; /* 宽度 */
+    text-align: center; /* 文本居中 */
+    margin-bottom: 5px; /* 下外边距 */
+
+    /* 装饰 */
+    color: #F5F0FF; /* 字体颜色 */
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /* 文字阴影 */
+}
+
+#welcome_description {
+    /* 布局 */
+    width: 100%; /* 宽度 */
+    margin-top: 5px; /* 上外边距 */
+    text-align: center; /* 文本居中 */
+    margin-bottom: 25px; /* 下外边距 */
+
+    /* 装饰 */
+    color: #E8E0F0; /* 字体颜色 */
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); /* 文字阴影 */
+}
+
+#attachment {
+    /* 布局 */
+    width: 85%; /* 宽度 */
+    height: 25px; /* 高度 */
+    margin: auto; /* 居中对齐 */
+    display: flex; /* 弹性布局 */
+    margin-top: 10px; /* 上外边距 */
+    margin-bottom: 12px; /* 下外边距 */
+    align-items: center; /* 垂直居中 */
+    justify-content: space-between; /* 两端对齐 */
+
+    /* 装饰 */
+    font-size: 13px; /* 字体大小 */
+}
+
+#remember_me {
+    /* 布局 */
+    display: flex; /* 弹性布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: flex-start; /* 左对齐 */
+}
+
+#remember_me_checkbox {
+    /* 装饰 */
+    cursor: pointer; /* 鼠标指针 */
+    border-radius: 16px; /* 圆角 */
+    accent-color: #C9A8E8; /* 复选框选中颜色 */
+}
+
+#remember_me_label {
+    /* 装饰 */
+    cursor: pointer; /* 鼠标指针 */
+    color: #C9A8E8; /* 字体颜色 */
+}
+
+#forget_password_link {
+    /* 装饰 */
+    color: #C9A8E8; /* 字体颜色 */
+    text-decoration: none; /* 去除下划线 */
+}
+
+#forget_password_link:hover {
+    /* 装饰 */
+    color: #E0C8F5; /* 字体颜色 */
+    text-shadow: 0 0 8px rgba(201, 168, 232, 0.4); /* 阴影效果 */
+}
+
+#register_button_container {
+    /* 布局 */
+    width: 85%; /* 宽度 */
+    height: 20px; /* 高度 */
+    margin: auto; /* 居中对齐 */
+    display: flex; /* 弹性布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+
+    /* 装饰 */
+    font-size: 13px; /* 字体大小 */
+}
+
+#user_register_text {
+    /* 布局 */
+    width: 100%; /* 宽度 */
+    text-align: center; /* 文本居中 */
+
+    /* 装饰 */
+    color: rgba(232, 224, 240, 0.8); /* 字体颜色 */
+}
+
+#register_link {
+    /* 布局 */
+    width: 100%; /* 宽度 */
+    text-align: center; /* 文本居中 */
+
+    /* 装饰 */
+    color: #C9A8E8; /* 字体颜色 */
+    text-decoration: none; /* 去除下划线 */
+}
+
+#register_link:hover {
+    /* 装饰 */
+    color: #E0C8F5; /* 字体颜色 */
+    text-shadow: 0 0 8px rgba(201, 168, 232, 0.4); /* 阴影效果 */
+}

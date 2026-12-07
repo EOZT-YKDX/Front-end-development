@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星空圣诞树</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #080c24; }
+  canvas { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+(function () {
+  'use strict';
+
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d', { alpha: false });
+
+  const TIERS = 7;
+  const NC = 26;
+
+  const STOPS = [
+    [0.00, [255, 84, 200]],
+    [0.10, [255, 112, 210]],
+    [0.20, [255, 150, 224]],
+    [0.30, [250, 196, 238]],
+    [0.38, [214, 234, 250]],
+    [0.46, [156, 244, 236]],
+    [0.55, [112, 232, 214]],
+    [0.64, [88, 220, 196]],
+    [0.73, [70, 196, 188]],
+    [0.83, [60, 166, 206]],
+    [0.92, [54, 138, 212]],
+    [1.00, [46, 108, 200]]
+  ];
+
+  let W = 0, H = 0, DPR = 1;
+  let cx = 0, topY = 0, botY = 0, treeH = 0, baseR = 0;
+  let heartCX = 0, heartCY = 0, heartS = 0;
+  let groundY = 0, gRX = 0, gRY = 0;
+  let bg = null;
+
+  let tree = [], trunk = [], heart = [], stars = [], dust = [], mist = [], fall = [];
+  let tierR = [], tierTopY = [], tierBotY = [], tierExTopY = [];
+  let sprBody = [], sprTrunk = [], sprWhite = [], sprHeart = [], sprSpark = [], sprStar = [], sprMist = [];
+
+  function rnd(a, b) { return a + (b - a) * Math.random(); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  function colorAt(t) {
+    if (t < 0) t = 0; else if (t > 1) t = 1;
+    for (let i = 1; i < STOPS.length; i++) {
+      if (t <= STOPS[i][0]) {
+        const p = STOPS[i - 1], q = STOPS[i];
+        const span = (q[0] - p[0]) || 1;
+        const k = (t - p[0]) / span;
+        return [
+          Math.round(p[1][0] + (q[1][0] - p[1][0]) * k),
+          Math.round(p[1][1] + (q[1][1] - p[1][1]) * k),
+          Math.round(p[1][2] + (q[1][2] - p[1][2]) * k)
+        ];
+      }
+    }
+    return STOPS[STOPS.length - 1][1];
+  }
+
+  function makeDot(rgb, core, S) {
+    S = S || 30;
+    const c = document.createElement('canvas');
+    c.width = c.height = S;
+    const g = c.getContext('2d');
+    const R = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',';
+    const grd = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    grd.addColorStop(0, 'rgba(255,255,255,' + core * 0.06 + ')');
+    grd.addColorStop(0.035, R + '1)');
+    grd.addColorStop(0.20, R + '0.86)');
+    grd.addColorStop(0.50, R + '0.24)');
+    grd.addColorStop(1, R + '0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, S, S);
+    return c;
+  }
+
+  function makeSpark(rgb, S) {
+    S = S || 58;
+    const c = document.createElement('canvas');
+    c.width = c.height = S;
+    const g = c.getContext('2d');
+    const R = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',';
+    const grd = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.10, R + '0.82)');
+    grd.addColorStop(0.30, R + '0.20)');
+    grd.addColorStop(1, R + '0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, S, S);
+
+    g.globalCompositeOperation = 'lighter';
+    g.translate(S / 2, S / 2);
+    for (let k = 0; k < 2; k++) {
+      const len = k === 0 ? S * 0.48 : S * 0.32;
+      const wid = k === 0 ? S * 0.030 : S * 0.020;
+      const lg = g.createLinearGradient(-len, 0, len, 0);
+      lg.addColorStop(0, R + '0)');
+      lg.addColorStop(0.5, 'rgba(255,255,255,0.95)');
+      lg.addColorStop(1, R + '0)');
+      g.fillStyle = lg;
+      g.beginPath();
+      g.moveTo(-len, 0);
+      g.lineTo(0, -wid);
+      g.lineTo(len, 0);
+      g.lineTo(0, wid);
+      g.closePath();
+      g.fill();
+      g.rotate(Math.PI / 2);
+    }
+    return c;
+  }
+
+  function buildSprites() {
+    sprBody = [];
+    for (let i = 0; i < NC; i++) sprBody.push(makeDot(colorAt(i / (NC - 1)), 0.95));
+
+    sprHeart = [
+      makeDot([255, 255, 255], 1),
+      makeDot([255, 226, 246], 1),
+      makeDot([228, 220, 255], 1)
+    ];
+
+    sprSpark = [
+      makeSpark([220, 246, 255]),
+      makeSpark([240, 255, 255]),
+      makeSpark([255, 226, 248])
+    ];
+
+    sprStar = [
+      makeDot([214, 232, 255], 0.88),
+      makeDot([252, 238, 250], 0.88)
+    ];
+
+    sprTrunk = [
+      makeDot([214, 186, 148], 0.30),
+      makeDot([182, 162, 132], 0.34),
+      makeDot([160, 170, 196], 0.28)
+    ];
+
+    sprWhite = [
+      makeDot([248, 250, 255], 0.75),
+      makeDot([236, 244, 255], 0.75)
+    ];
+
+    sprMist = [
+      makeDot([110, 236, 214], 0.05, 76),
+      makeDot([132, 190, 255], 0.05, 76),
+      makeDot([206, 158, 255], 0.05, 76)
+    ];
+  }
+
+  function layout() {
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = Math.floor(W * DPR);
+    cv.height = Math.floor(H * DPR);
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    cx = W * 0.5;
+    topY = H * 0.168;
+    botY = H * 0.792;
+    treeH = botY - topY;
+    baseR = Math.min(W * 0.300, treeH * 0.545);
+
+    heartCX = cx;
+    heartCY = H * 0.100;
+    heartS = Math.min(baseR * 0.205, H * 0.088);
+
+    groundY = botY + treeH * 0.115;
+    gRX = Math.min(W * 0.520, baseR * 1.92);
+    gRY = baseR * 0.345;
+  }
+
+  function buildTiers() {
+    tierR = [];
+    tierTopY = [];
+    tierBotY = [];
+    tierExTopY = [];
+
+    const hs = [];
+    let hsum = 0;
+    for (let i = 0; i < TIERS; i++) {
+      const h = 0.52 + Math.pow(i / (TIERS - 1), 1.35) * 1.55;
+      hs.push(h);
+      hsum += h;
+    }
+
+    let y = topY;
+    for (let i = 0; i < TIERS; i++) {
+      const hh = treeH * hs[i] / hsum;
+      tierTopY.push(y);
+      y += hh;
+      tierBotY.push(y);
+    }
+    tierBotY[TIERS - 1] = botY;
+
+    for (let i = 0; i < TIERS; i++) {
+      const q = (i + 1) / TIERS;
+      tierR.push(baseR * (0.130 + 0.870 * Math.pow(q, 1.22)));
+      const hh = tierBotY[i] - tierTopY[i];
+      tierExTopY.push(Math.max(topY, tierTopY[i] - hh * 0.34));
+    }
+  }
+
+  function halfAt(t) {
+    t = clamp(t, 0, 1);
+    const y = topY + t * treeH;
+    let best = 0;
+    for (let i = 0; i < TIERS; i++) {
+      const y0 = tierExTopY[i];
+      const y1 = tierBotY[i];
+      if (y < y0 - 0.5 || y > y1 + 0.5) continue;
+      const k = clamp((y - y0) / ((y1 - y0) || 1), 0, 1);
+      const R = tierR[i];
+      const grow = 0.520 + 0.480 * Math.pow(k, 0.74);
+      const over = 0.195 * Math.pow(k, 7.0);
+      const wave = 1 + 0.028 * Math.sin(t * Math.PI * 41 + i * 2.3) + 0.015 * Math.sin(t * Math.PI * 107 + 0.9);
+      const r = R * (grow + over) * wave;
+      if (r > best) best = r;
+    }
+    return best;
+  }
+
+  function buildScene() {
+    tree = [];
+    trunk = [];
+
+    buildTiers();
+
+    const perTier = Math.round(clamp((treeH * baseR) / 5.0, 1800, 3800));
+
+    for (let tier = 0; tier < TIERS; tier++) {
+      const y0 = tierExTopY[tier];
+      const y1 = tierBotY[tier];
+      const hh = y1 - y0;
+      const nTier = Math.round(perTier * (0.72 + 0.90 * tier / (TIERS - 1)));
+
+      for (let i = 0; i < nTier; i++) {
+        const r = Math.random();
+        let v;
+        if (r < 0.24) {
+          v = 1 - Math.pow(Math.random(), 2.0) * 0.26;
+        } else {
+          v = Math.pow(Math.random(), 0.80);
+        }
+
+        const y = y0 + v * hh;
+        const t = clamp((y - topY) / treeH, 0, 1);
+        const half = halfAt(t);
+
+        const fr = Math.random();
+        const rr = fr < 0.52
+          ? half * rnd(0.86, 1.07)
+          : half * Math.pow(Math.random(), 0.42) * 0.94;
+
+        const x = cx + rnd(-1, 1) * rr;
+        const glint = Math.random() < 0.028;
+
+        tree.push({
+          x: x,
+          y: y,
+          s: glint ? rnd(7, 15) : (fr < 0.52 ? rnd(1.5, 3.6) : rnd(1.5, 4.2)),
+          a: glint ? rnd(0.85, 1) : (fr < 0.52 ? rnd(0.86, 1.0) : rnd(0.40, 0.86)),
+          ci: Math.round(t * (NC - 1)),
+          tier: tier,
+          ph: Math.random() * Math.PI * 2,
+          tw: rnd(0.9, 3.0),
+          amp: 0.6 + 1.8 * Math.abs(x - cx) / (baseR || 1),
+          glint: glint,
+          wl: Math.random() < 0.10,
+          si: Math.floor(Math.random() * 3)
+        });
+      }
+
+      const hhT = tierBotY[tier] - tierTopY[tier];
+      const skirtN = Math.round(nTier * 0.30);
+      for (let i = 0; i < skirtN; i++) {
+        const droop = rnd(-0.10, 0.18);
+        const y = tierBotY[tier] + droop * hhT;
+        const t = clamp((y - topY) / treeH, 0, 1);
+        const half = halfAt(Math.min(t, (tierBotY[tier] - topY) / treeH));
+        const rr = half * rnd(0.84, 1.05) * (1 - 0.34 * Math.max(0, droop));
+        const x = cx + rnd(-1, 1) * rr;
+        const glint = Math.random() < 0.055;
+
+        tree.push({
+          x: x,
+          y: y,
+          s: glint ? rnd(7, 14) : rnd(1.8, 4.4),
+          a: glint ? rnd(0.9, 1) : rnd(0.86, 1.0) * (1 - 0.5 * Math.max(0, droop)),
+          ci: Math.round(t * (NC - 1)),
+          tier: tier,
+          ph: Math.random() * Math.PI * 2,
+          tw: rnd(0.9, 3.0),
+          amp: 0.5 + 1.4 * Math.abs(x - cx) / (baseR || 1),
+          glint: glint,
+          wl: Math.random() < 0.16,
+          si: Math.floor(Math.random() * 3)
+        });
+      }
+    }
+
+    const tw0 = botY - treeH * 0.030;
+    const tw1 = groundY + treeH * 0.035;
+    const tHgt = tw1 - tw0;
+    const tn = Math.round(clamp(baseR * 4.2, 600, 1300));
+    for (let i = 0; i < tn; i++) {
+      const v = Math.pow(Math.random(), 0.72);
+      const taper = 0.86 + 0.14 * Math.sin(Math.min(1, v * 1.05) * Math.PI * 0.85);
+      const bw = baseR * 0.088 * taper;
+      trunk.push({
+        x: cx + rnd(-1, 1) * bw * rnd(0.50, 1.10),
+        y: tw0 + v * tHgt,
+        s: rnd(1.6, 4.2),
+        a: rnd(0.34, 0.82) * (1 - 0.40 * Math.pow(v, 3.0)),
+        si: Math.random() < 0.72 ? 0 : (Math.random() < 0.5 ? 1 : 2),
+        ph: Math.random() * Math.PI * 2,
+        tw: rnd(0.5, 1.9)
+      });
+    }
+
+    heart = [];
+    const hn = Math.round(clamp(heartS * heartS / 2.1, 900, 2600));
+    const sx = heartS * 1.42;
+    const sy = heartS * 0.96;
+    let guard = 0;
+    while (heart.length < hn && guard < hn * 60) {
+      guard++;
+      const hx = rnd(-1.32, 1.32);
+      const hy = rnd(-1.06, 1.06);
+      const f = Math.pow(hx * hx + hy * hy - 1, 3) - hx * hx * hy * hy * hy;
+      if (f > 0) continue;
+      const dist = Math.sqrt(hx * hx + hy * hy);
+      const soft = Math.random() < 0.16;
+      heart.push({
+        x: heartCX + hx * sx,
+        y: heartCY - hy * sy,
+        s: soft ? rnd(16, 30) : rnd(1.8, 5.6),
+        a: soft ? rnd(0.06, 0.13) : rnd(0.42, 0.95),
+        ci: dist > 0.92 ? 2 : (dist > 0.48 ? 1 : 0),
+        ph: Math.random() * Math.PI * 2,
+        tw: rnd(1, 2.8),
+        amp: rnd(0.6, 2.2),
+        spark: !soft && Math.random() < 0.14,
+        si: Math.floor(Math.random() * 3)
+      });
+    }
+
+    stars = [];
+    const sn = Math.round(clamp(W * H / 13000, 110, 300));
+    for (let i = 0; i < sn; i++) {
+      const big = Math.random() < 0.11;
+      stars.push({
+        x: rnd(0, W),
+        y: rnd(0, H * 0.88),
+        s: big ? rnd(7, 15) : rnd(1.3, 3.2),
+        a: big ? rnd(0.32, 0.72) : rnd(0.12, 0.52),
+        ph: Math.random() * Math.PI * 2,
+        tw: rnd(0.35, 1.6),
+        ci: Math.random() < 0.3 ? 1 : 0,
+        spark: big
+      });
+    }
+
+    dust = [];
+    const dn = Math.round(clamp(baseR * 6.0, 1100, 3200));
+    for (let i = 0; i < dn; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const rad = Math.pow(Math.random(), 0.42);
+      const ex = Math.cos(ang) * rad;
+      const ey = Math.sin(ang) * rad;
+      const glint = Math.random() < 0.042;
+      const bright = rad < 0.42;
+      dust.push({
+        x: cx + ex * gRX * 1.10,
+        y: groundY + ey * gRY * 1.16,
+        s: glint ? rnd(7, 14) : rnd(1.4, 4.4),
+        a: (0.62 - 0.34 * rad) * rnd(0.7, 1.25),
+        ci: clamp(Math.round(NC - 5 + 5 * (1 - rad) + rnd(-2, 2)), NC - 9, NC - 1),
+        ph: Math.random() * Math.PI * 2,
+        tw: rnd(0.6, 2.6),
+        glint: glint,
+        wl: bright && Math.random() < 0.55,
+        si: Math.floor(Math.random() * 3)
+      });
+    }
+
+    mist = [];
+    const mn = Math.round(clamp(baseR * 0.42, 40, 130));
+    for (let i = 0; i < mn; i++) {
+      const t = Math.pow(Math.random(), 0.55);
+      const half = halfAt(t);
+      mist.push({
+        x: cx + rnd(-1, 1) * half * 1.10,
+        y: topY + t * treeH + rnd(-14, 14),
+        s: rnd(18, 48),
+        a: rnd(0.025, 0.075),
+        ci: Math.floor(Math.random() * 3),
+        ph: Math.random() * Math.PI * 2,
+        tw: rnd(0.18, 0.55),
+        amp: rnd(2.5, 9)
+      });
+    }
+
+    fall = [];
+    const fn = Math.round(clamp(W * 0.055, 45, 100));
+    for (let i = 0; i < fn; i++) {
+      fall.push({
+        x: rnd(0, W),
+        y0: rnd(0, H),
+        s: rnd(1.8, 4.6),
+        a: rnd(0.16, 0.58),
+        v: rnd(7, 24),
+        dr: rnd(4, 16),
+        ph: Math.random() * Math.PI * 2,
+        ci: Math.random() < 0.25 ? 1 : 0
+      });
+    }
+  }
+
+  function buildBg() {
+    bg = document.createElement('canvas');
+    bg.width = Math.floor(W * DPR);
+    bg.height = Math.floor(H * DPR);
+    const g = bg.getContext('2d');
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const lin = g.createLinearGradient(0, 0, 0, H);
+    lin.addColorStop(0, '#7a3b92');
+    lin.addColorStop(0.10, '#63308a');
+    lin.addColorStop(0.22, '#4a2a7c');
+    lin.addColorStop(0.38, '#2f2469');
+    lin.addColorStop(0.55, '#1c2059');
+    lin.addColorStop(0.72, '#121a46');
+    lin.addColorStop(0.88, '#0a1132');
+    lin.addColorStop(1, '#060a22');
+    g.fillStyle = lin;
+    g.fillRect(0, 0, W, H);
+
+    let r = g.createRadialGradient(cx, H * 0.02, 0, cx, H * 0.02, Math.max(W, H) * 0.52);
+    r.addColorStop(0, 'rgba(216,110,214,0.55)');
+    r.addColorStop(0.35, 'rgba(184,84,204,0.24)');
+    r.addColorStop(1, 'rgba(170,70,196,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, W, H);
+
+    r = g.createRadialGradient(W * 0.10, H * 0.08, 0, W * 0.10, H * 0.08, Math.max(W, H) * 0.42);
+    r.addColorStop(0, 'rgba(150,74,200,0.30)');
+    r.addColorStop(1, 'rgba(150,74,200,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, W, H);
+
+    r = g.createRadialGradient(W * 0.92, H * 0.14, 0, W * 0.92, H * 0.14, Math.max(W, H) * 0.40);
+    r.addColorStop(0, 'rgba(120,62,192,0.26)');
+    r.addColorStop(1, 'rgba(120,62,192,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, W, H);
+
+    r = g.createRadialGradient(cx, topY + treeH * 0.26, 0, cx, topY + treeH * 0.26, baseR * 1.75);
+    r.addColorStop(0, 'rgba(186,238,255,0.16)');
+    r.addColorStop(1, 'rgba(186,238,255,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, W, H);
+
+    r = g.createRadialGradient(cx, topY + treeH * 0.55, 0, cx, topY + treeH * 0.55, baseR * 1.95);
+    r.addColorStop(0, 'rgba(64,214,196,0.18)');
+    r.addColorStop(1, 'rgba(64,214,196,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, W, H);
+
+    r = g.createRadialGradient(cx, topY + treeH * 0.86, 0, cx, topY + treeH * 0.86, baseR * 1.85);
+    r.addColorStop(0, 'rgba(58,116,214,0.20)');
+    r.addColorStop(1, 'rgba(58,116,214,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, W, H);
+
+    r = g.createRadialGradient(cx, H * 1.02, 0, cx, H * 1.02, Math.max(W, H) * 0.68);
+    r.addColorStop(0, 'rgba(28,64,168,0.32)');
+    r.addColorStop(1, 'rgba(28,64,168,0)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, W, H);
+
+    g.save();
+    g.translate(cx, groundY);
+    g.scale(1, gRY / gRX);
+    const gg = g.createRadialGradient(0, 0, 0, 0, 0, gRX * 1.05);
+    gg.addColorStop(0, 'rgba(96,214,226,0.16)');
+    gg.addColorStop(0.40, 'rgba(70,150,232,0.12)');
+    gg.addColorStop(1, 'rgba(58,110,208,0)');
+    g.fillStyle = gg;
+    g.fillRect(-gRX * 1.1, -gRX * 1.1, gRX * 2.2, gRX * 2.2);
+    g.restore();
+
+    r = g.createRadialGradient(cx, H * 0.46, Math.min(W, H) * 0.26, cx, H * 0.46, Math.max(W, H) * 0.82);
+    r.addColorStop(0, 'rgba(0,0,0,0)');
+    r.addColorStop(1, 'rgba(0,0,10,0.58)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, W, H);
+  }
+
+  function drawGlow(x, y, r, rgb, a) {
+    if (r <= 0 || a <= 0) return;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')');
+    g.addColorStop(0.40, 'rgba(' + rgb + ',' + (a * 0.42) + ')');
+    g.addColorStop(1, 'rgba(' + rgb + ',0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  function drawBeam(x, yTop, yBot, w, rgb, aTop, aBot) {
+    const h = yBot - yTop;
+    if (h <= 0) return;
+    const lg = ctx.createLinearGradient(0, yTop, 0, yBot);
+    lg.addColorStop(0, 'rgba(' + rgb + ',' + aTop + ')');
+    lg.addColorStop(0.35, 'rgba(' + rgb + ',' + (aTop * 0.55) + ')');
+    lg.addColorStop(1, 'rgba(' + rgb + ',' + aBot + ')');
+    const steps = 8;
+    for (let i = 0; i < steps; i++) {
+      const k = i / (steps - 1);
+      const ww = w * (1 - 0.86 * k);
+      ctx.globalAlpha = 0.10 * (1 - k) + 0.012;
+      ctx.fillStyle = lg;
+      ctx.fillRect(x - ww, yTop, ww * 2, h);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawTree(t) {
+    const breathe = 1 + 0.010 * Math.sin(t * 0.72);
+
+    ctx.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < tree.length; i++) {
+      const p = tree[i];
+      if (p.glint) continue;
+      const x = cx + (p.x - cx) * breathe + Math.sin(t * 0.42 + p.ph) * p.amp;
+      const y = botY - (botY - p.y) * breathe + Math.cos(t * 0.36 + p.ph * 1.3) * p.amp * 0.34;
+      const tw = 0.62 + 0.38 * Math.sin(t * p.tw + p.ph);
+      const s = p.s * (1 + 0.08 * tw);
+      ctx.globalAlpha = Math.min(1, p.a * (0.55 + 0.45 * tw));
+      ctx.drawImage(p.wl ? sprWhite[p.ci & 1] : sprBody[p.ci], x - s / 2, y - s / 2, s, s);
+    }
+
+    for (let i = 0; i < trunk.length; i++) {
+      const p = trunk[i];
+      const tw = 0.55 + 0.45 * Math.sin(t * p.tw + p.ph);
+      const s = p.s * (1 + 0.10 * tw);
+      ctx.globalAlpha = p.a * (0.5 + 0.5 * tw);
+      ctx.drawImage(sprTrunk[p.si], p.x - s / 2, p.y - s / 2, s, s);
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < tree.length; i++) {
+      const p = tree[i];
+      if (!p.glint) continue;
+      const x = cx + (p.x - cx) * breathe + Math.sin(t * 0.42 + p.ph) * p.amp;
+      const y = botY - (botY - p.y) * breathe + Math.cos(t * 0.36 + p.ph * 1.3) * p.amp * 0.34;
+      const tw = 0.58 + 0.42 * Math.sin(t * p.tw + p.ph);
+      const s = p.s * (0.5 + 0.9 * tw);
+      ctx.globalAlpha = p.a * (0.35 + 0.65 * tw);
+      ctx.drawImage(sprSpark[p.si], x - s / 2, y - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(now) {
+    const t = now / 1000;
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.drawImage(bg, 0, 0, W, H);
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    const pulse = 0.74 + 0.26 * Math.sin(t * 1.25);
+    drawBeam(heartCX, heartCY + heartS * 0.55, topY + treeH * 0.20, heartS * 0.95, '255,150,222', 0.16 * pulse, 0);
+    drawGlow(heartCX, heartCY, heartS * 3.4, '255,140,222', 0.26 * pulse);
+    drawGlow(heartCX, heartCY, heartS * 1.5, '255,225,248', 0.22 * pulse);
+    drawGlow(cx, topY + treeH * 0.03, baseR * 1.05, '255,120,216', 0.13 * pulse);
+    drawGlow(cx, topY + treeH * 0.15, baseR * 1.25, '255,158,232', 0.08);
+    drawGlow(cx, topY + treeH * 0.34, baseR * 1.55, '176,244,246', 0.07);
+    drawGlow(cx, topY + treeH * 0.55, baseR * 1.70, '92,230,210', 0.075 + 0.025 * Math.sin(t * 0.85));
+    drawGlow(cx, topY + treeH * 0.82, baseR * 1.65, '84,156,232', 0.09 + 0.025 * Math.sin(t * 0.6));
+    drawGlow(cx, groundY, gRX * 0.98, '92,168,244', 0.13 + 0.035 * Math.sin(t * 0.7));
+
+    for (let i = 0; i < stars.length; i++) {
+      const p = stars[i];
+      const tw = 0.5 + 0.5 * Math.sin(t * p.tw + p.ph);
+      ctx.globalAlpha = p.a * (0.42 + 0.58 * tw);
+      if (p.spark) {
+        const s = p.s * (1 + 0.5 * tw);
+        ctx.drawImage(sprSpark[p.ci], p.x - s / 2, p.y - s / 2, s, s);
+      } else {
+        const s = p.s * (0.85 + 0.35 * tw);
+        ctx.drawImage(sprStar[p.ci], p.x - s / 2, p.y - s / 2, s, s);
+      }
+    }
+
+    for (let i = 0; i < mist.length; i++) {
+      const p = mist[i];
+      const tw = 0.45 + 0.55 * Math.sin(t * p.tw + p.ph);
+      ctx.globalAlpha = p.a * tw;
+      const x = p.x + Math.sin(t * 0.22 + p.ph) * p.amp;
+      const y = p.y + Math.cos(t * 0.18 + p.ph) * p.amp * 0.42;
+      ctx.drawImage(sprMist[p.ci], x - p.s / 2, y - p.s / 2, p.s, p.s);
+    }
+
+    ctx.globalAlpha = 1;
+    drawTree(t);
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    const beat = 1 + 0.05 * Math.sin(t * 2.25) + 0.02 * Math.sin(t * 5.3);
+    for (let i = 0; i < heart.length; i++) {
+      const p = heart[i];
+      const x = heartCX + (p.x - heartCX) * beat + Math.sin(t * 0.85 + p.ph) * p.amp;
+      const y = heartCY + (p.y - heartCY) * beat + Math.cos(t * 0.75 + p.ph) * p.amp * 0.6;
+      const tw = 0.58 + 0.42 * Math.sin(t * p.tw + p.ph);
+      if (p.spark) {
+        const s = p.s * (1.3 + 0.9 * tw);
+        ctx.globalAlpha = p.a * (0.45 + 0.55 * tw);
+        ctx.drawImage(sprSpark[p.si], x - s / 2, y - s / 2, s, s);
+      } else {
+        const s = p.s * (1 + 0.16 * tw);
+        ctx.globalAlpha = Math.min(1, p.a * (0.55 + 0.45 * tw));
+        ctx.drawImage(sprHeart[p.ci], x - s / 2, y - s / 2, s, s);
+      }
+    }
+
+    for (let i = 0; i < dust.length; i++) {
+      const p = dust[i];
+      const tw = 0.5 + 0.5 * Math.sin(t * p.tw + p.ph);
+      const x = p.x + Math.sin(t * 0.28 + p.ph) * 2.6;
+      const y = p.y + Math.cos(t * 0.24 + p.ph) * 1.9;
+      if (p.glint) {
+        const s = p.s * (1.1 + 1.1 * tw);
+        ctx.globalAlpha = p.a * (0.5 + 0.5 * tw) * 1.25;
+        ctx.drawImage(sprSpark[p.si], x - s / 2, y - s / 2, s, s);
+      } else {
+        const s = p.s * (0.9 + 0.3 * tw);
+        ctx.globalAlpha = p.a * (0.45 + 0.55 * tw);
+        ctx.drawImage(p.wl ? sprWhite[p.ci & 1] : sprBody[p.ci], x - s / 2, y - s / 2, s, s);
+      }
+    }
+
+    for (let i = 0; i < fall.length; i++) {
+      const p = fall[i];
+      const y = (p.y0 + t * p.v) % (H + 40) - 20;
+      const x = p.x + Math.sin(t * 0.5 + p.ph) * p.dr;
+      const tw = 0.55 + 0.45 * Math.sin(t * 1.4 + p.ph);
+      ctx.globalAlpha = p.a * tw;
+      ctx.drawImage(sprStar[p.ci], x - p.s / 2, y - p.s / 2, p.s, p.s);
+    }
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+
+  let rt = null;
+
+  function init() {
+    layout();
+    buildBg();
+    buildScene();
+  }
+
+  buildSprites();
+  init();
+
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(init, 180);
+  });
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

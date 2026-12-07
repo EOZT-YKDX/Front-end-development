@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- 首页：测试入口，答题与结果均在当前页面内完成 -->
   <url>
-    <loc>https://character.ykdx.us.ci/</loc>
+    <loc>https://personality.ykdx.us.ci/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
