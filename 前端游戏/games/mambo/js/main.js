@@ -117,6 +117,12 @@ function frame(now) {
 async function boot() {
   await config.detectFruits(notifyProgress)
 
+  const pops = await config.loadPopImages()
+  if (pops) {
+    if (pops.cry) cryEl.src = pops.cry
+    if (pops.like) likeEl.src = pops.like
+  }
+
   physics = createPhysics()
   game = createGame({ physics, config, onReset })
   renderer = createRenderer(canvas, nextCanvas)
