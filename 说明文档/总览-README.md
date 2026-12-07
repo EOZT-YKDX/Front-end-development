@@ -36,7 +36,7 @@
 
 | 子项目 | 入口 | 页面数 | 数据文件 | 后端 | 核心库 |
 |---|---|---|---|---|---|
-| 个人博客 | `个人博客/index.html` | 6 | `data/*.json`（7 个） | 无 | 原生 JS + `PageApp` |
+| 个人博客 | `个人博客/index.html` | 6 | `data/*.json`（7 个） | Pages Functions + D1（留言板） | 原生 JS + `PageApp` + Sveltia CMS |
 | 前端小游戏 | `前端小游戏/index.html` | 1（含 5 面板）+ 5 个独立游戏页 | `games.json`, `site.json` | 无 | Canvas + Three.js + Matter.js |
 | 前端工具 | `前端工具/index.html` | 1（含 11 面板） | `tools.json`, `site.json` | 无 | 6 个 CDN 库 |
 | 人设测试 | `人设测试/index.html` | 1（4 个视图切换） | `test.json`, `site.json` | 无 | 原生 JS + `TestApp` + SVG 雷达图 |
@@ -72,10 +72,12 @@
 
 | 站点 | 域名 | 构建根目录 | `sitemap.xml` | `robots.txt` | `_headers` |
 |---|---|---|---|---|---|
-| 个人博客 | `https://ykdx.us.ci` | `个人博客/` | 6 条 URL | ✅ | ✅ 仅此站 |
+| 个人博客 | `https://ykdx.us.ci` | GitHub 仓库 `EOZT-YKDX/blog`（仓库根） | 6 条 URL | ✅ | ✅ 仅此站 |
 | 前端工具 | `https://tools.ykdx.us.ci` | `前端工具/` | 1 条（单页应用） | ✅ | ❌ |
 | 前端小游戏 | `https://games.ykdx.us.ci` | `前端小游戏/` | 6 条（首页 + 5 游戏页） | ✅ | ❌ |
 | 人设测试 | `https://character.ykdx.us.ci` | `人设测试/` | 1 条（单页应用） | ✅ | ❌ |
+
+> 个人博客已切换为 **GitHub 集成自动部署**：仓库根即站点根（`public/` 内容 + `functions/` + `migrations/` 直接平铺在仓库根），推送 main 分支即自动构建上线，`functions/` 自动探测为 Pages Functions。其余三站仍为纯静态直传。
 
 **为什么只有小游戏收录 6 条 URL**：工具（11 个面板）与人设测试（4 个视图）都是**同页内切换**，没有独立可访问地址；小游戏每个 `games/<id>/index.html` 都能被单独打开（iframe 直接加载的就是它）。
 
@@ -120,6 +122,11 @@
 | 改移动端 SYSTEM/NOTICE 提示卡片 | `nav.js` 的 `showToast/hideToast/bindToastDismiss` + `nav.css` 的 `.nav-toast` | `博客-README.md` §3 |
 | 改页脚社交图标入口 | 各站 HTML 的 `.footer-social-icons`（4 个站各一份） | `参考-README.md` §2 |
 | 加/改联系方式 | `个人博客/data/contact.json` 的 `items[]` | `博客-README.md` §6 |
+| 改全站文案（CMS 后台） | `个人博客/public/admin/config.yml` 的 `singletons`（7 个，与 `data/*.json` 对应） | `博客-README.md` §9 |
+| 改留言审核页显示 | `个人博客/public/admin/comments.js` | `博客-README.md` §9 |
+| 改留言/评论接口 | `个人博客/functions/api/comments/index.js`、`functions/api/admin/comments/` | `博客-README.md` §10 |
+| 改图床文件列表代理 | `个人博客/functions/api/imgbed/list.js` | `博客-README.md` §10 |
+| 改 D1 表结构 | `个人博客/migrations/0001_create_comments.sql` | `博客-README.md` §10 |
 | 改人设测试题库 | `人设测试/data/test.json` 的 `questions[]`（`scores` 键必须是维度 `id`） | `人设测试-README.md` §3 |
 | 改人设测试的 12 个维度 | `人设测试/data/test.json` 的 `dimensions[]` + **同步 `page-test.js` 的 `DIMENSIONS`** | `人设测试-README.md` §3 |
 | 改人设测试计分/归一化 | `test.js` 的 `computeTotals / normalizeToPercent / buildSortedScores`（**最大余数法不能删**） | `人设测试-README.md` §6 |
@@ -135,17 +142,17 @@
 
 ## 文件量与行数速查（快照）
 
-统计口径：`*.js / *.css / *.html / *.json / *.py / *.xml`，不含 README、`.txt` 与图片。
+统计口径：`*.js / *.css / *.html / *.json / *.py / *.xml`，不含 README、`.txt`、`.yml`、`.sql` 与图片（个人博客另含 `public/admin/config.yml` 与 `migrations/*.sql` 共 2 个文件，未计入上表，实际文件数 48）。
 
 | 子项目 | 文件数 | 总行数 | 部署文件 | 改动影响面 |
 |---|---|---|---|---|
-| 个人博客 | 36 | 7741 | `sitemap.xml`（6 URL）+ `robots.txt` + **`_headers`（仅此站）** | 页面最多（6 HTML），样式分散在 `css/index` 与 `css/pages` |
+| 个人博客 | 46 | 7601 | `sitemap.xml`（6 URL）+ `robots.txt` + **`_headers`（仅此站）** | 页面最多（6 HTML）；新增 `public/admin/`（Sveltia CMS）+ `functions/`（留言板后端） |
 | 前端小游戏 | 50 | 13129 | `sitemap.xml`（6 URL）+ `robots.txt` | 行数最大：5 个游戏各一套 `js/` + `css/` |
 | 前端工具 | 26 | 8114 | `sitemap.xml`（1 URL）+ `robots.txt` | 集中度最高：`tools.css` + `tools.js` 是主要改动区 |
 | 人设测试 | 14 | 7783 | `sitemap.xml`（1 URL）+ `robots.txt` | 文件最少但**单文件最重**：`data/test.json` 2498 行、`test.js` 897 行 |
 | 登录界面 | 19 | 1368 | 无 | 原版与 Flask 版是**同一套前端文件的两份拷贝** |
 | 特效 | 4 | 1468 | 无 | 4 个自包含单文件，互不引用 |
-| **合计** | **149** | **39603** | — | — |
+| **合计** | **159** | **39463** | — | — |
 
 > ⚠️ 行数是**快照**，会随代码漂移。判断改动影响面看「改动影响面」列，不要看具体行数。逐文件行数见 `参考-README.md` §1。
 

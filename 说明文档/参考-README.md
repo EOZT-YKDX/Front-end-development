@@ -10,59 +10,71 @@
 
 | 子项目 | 文件数 | 总行数 | 改动影响面提示 |
 |---|---|---|---|
-| 个人博客 | 36 | 7741 | 页面最多（6 个 HTML），样式分散在 `css/index` 与 `css/pages` |
+| 个人博客 | 46 | 7601 | 页面最多（6 个 HTML），新增 `public/admin/`（CMS）+ `functions/`（后端） |
 | 前端小游戏 | 50 | 13129 | 行数最大：5 个游戏各自独立一套 `js/` + `css/` |
 | 前端工具 | 26 | 8114 | 集中度最高：`tools.css` + `tools.js` 是主要改动区 |
 | 人设测试 | 14 | 7783 | 文件最少但**单文件最重**：`data/test.json` 2498 行、`test.js` 897 行 |
 | 登录界面 | 19 | 1368 | 原版与 Flask 版是**同一套前端文件的两份拷贝** |
 | 特效 | 4 | 1468 | 4 个自包含单文件，互不引用 |
-| **合计** | **149** | **39603** | — |
+| **合计** | **159** | **39463** | — |
 
 > ⚠️ 上表行数是**快照**，随代码变动会漂移。判断改动影响面请看「改动影响面提示」列，而不是具体行数。
 > 统计口径：PowerShell `Get-Content <file> | Measure-Object` 的行计数（含空行与注释）。
 
-### 1.2 个人博客（36 文件 / 7741 行）
+### 1.2 个人博客（46 文件 / 7601 行）
+
+> 站点内容现位于 `public/` 子目录下（Cloudflare Pages 的构建输出目录）；`functions/`、`migrations/` 为后端，位于 `public/` 同级。
 
 | 文件 | 行数（快照） |
 |---|---|
-| `static/css/common/loader.css` | 753 |
-| `static/css/common/nav.css` | 571 |
-| `static/css/common/base.css` | 466 |
-| `static/css/common/init.css` | 179 |
-| `static/css/index/home.css` | 679 |
-| `static/css/pages/page-album.css` | 465 |
-| `static/css/pages/page-sponsor.css` | 243 |
-| `static/css/pages/page-common.css` | 191 |
-| `static/css/pages/page-about.css` | 184 |
-| `static/css/pages/page-contact.css` | 155 |
-| `static/css/pages/page-projects.css` | 74 |
-| `static/js/common/nav.js` | 437 |
-| `static/js/common/loader.js` | 165 |
-| `static/js/index/main.js` | 351 |
-| `static/js/pages/page-album.js` | 319 |
-| `static/js/pages/album-photos.js` | 137 |
-| `static/js/pages/page-contact.js` | 137 |
-| `static/js/pages/page-common.js` | 130 |
-| `static/js/pages/page-about.js` | 101 |
-| `static/js/pages/page-sponsor.js` | 94 |
-| `static/js/pages/page-projects.js` | 70 |
-| `static/js/pages/page.js` | 37 |
-| `index.html` | 252 |
-| `album.html` | 221 |
-| `about.html` | 219 |
-| `projects.html` | 217 |
-| `contact.html` | 204 |
-| `sponsor.html` | 188 |
-| `data/about.json` | 109 |
-| `data/sponsor.json` | 82 |
-| `data/index.json` | 73 |
-| `data/contact.json` | 57 |
-| `data/projects.json` | 49 |
-| `data/album.json` | 45 |
-| `data/site.json` | 12 |
-| `sitemap.xml` | 75 |
+| `public/static/css/common/loader.css` | 601 |
+| `public/static/css/index/home.css` | 546 |
+| `public/static/css/common/nav.css` | 458 |
+| `public/static/css/common/base.css` | 375 |
+| `public/static/css/pages/page-album.css` | 371 |
+| `public/static/css/pages/page-contact.css` | 335 |
+| `public/static/css/pages/page-sponsor.css` | 191 |
+| `public/static/css/common/init.css` | 154 |
+| `public/static/css/pages/page-common.css` | 153 |
+| `public/static/css/pages/page-about.css` | 145 |
+| `public/static/css/pages/page-projects.css` | 60 |
+| `public/static/js/pages/page-contact.js` | 351 |
+| `public/static/js/common/nav.js` | 343 |
+| `public/static/js/pages/page-album.js` | 280 |
+| `public/static/js/index/main.js` | 276 |
+| `public/static/js/common/loader.js` | 128 |
+| `public/static/js/pages/page-common.js` | 105 |
+| `public/static/js/pages/album-photos.js` | 104 |
+| `public/static/js/pages/page-about.js` | 75 |
+| `public/static/js/pages/page-sponsor.js` | 72 |
+| `public/static/js/pages/page-projects.js` | 55 |
+| `public/static/js/pages/page.js` | 32 |
+| `public/index.html` | 216 |
+| `public/album.html` | 195 |
+| `public/about.html` | 191 |
+| `public/projects.html` | 191 |
+| `public/contact.html` | 180 |
+| `public/sponsor.html` | 160 |
+| `public/data/about.json` | 124 |
+| `public/data/sponsor.json` | 82 |
+| `public/data/index.json` | 71 |
+| `public/data/contact.json` | 57 |
+| `public/data/projects.json` | 49 |
+| `public/data/album.json` | 45 |
+| `public/data/site.json` | 11 |
+| `public/admin/comments.css` | 150 |
+| `public/admin/comments.js` | 140 |
+| `public/admin/index.html` | 78 |
+| `public/admin/comments.html` | 31 |
+| `functions/api/comments/index.js` | 146 |
+| `functions/api/imgbed/list.js` | 100 |
+| `functions/api/admin/comments/index.js` | 32 |
+| `functions/api/admin/comments/[id]/approve.js` | 24 |
+| `functions/api/admin/comments/[id]/index.js` | 24 |
+| `functions/api/admin/comments/[id]/spam.js` | 24 |
+| `public/sitemap.xml` | 70 |
 
-> 另有 `robots.txt`（14 行）、`_headers`（59 行）不计入上表（统计口径只含 `*.js / *.css / *.html / *.json / *.py / *.xml`）。
+> 另有 `public/robots.txt`（10 行）、`public/_headers`（36 行）、`public/admin/config.yml`（412 行，`.yml`）与 `migrations/0001_create_comments.sql`（21 行，`.sql`）不计入上表（统计口径只含 `*.js / *.css / *.html / *.json / *.py / *.xml`）。故实际文件数 = 46（口径内）+ 2 = 48。
 > ⚠️ 项目里**没有** `BingSiteAuth.xml`（旧的 `_headers` 曾有指向该文件的规则，已删除）。
 
 ### 1.3 人设测试（14 文件 / 7783 行）
@@ -336,3 +348,7 @@ python app.py        # http://127.0.0.1:5000/
 | 2026-12-01 | 四次校验：载入提示改为「就绪协议」——`load` 事件不再直接收起提示（`mambo` 需先 `await detectFruits()` 逐张探测图片，`load` 时画布仍空白），改由各游戏在「资源就绪 + 输入绑定 + 首帧绘制」后 `postMessage({type:"game-ready"})`，父页面按 `frame.contentWindow === event.source` 校验来源并加 15s 兜底；`games.js` 715→764，5 个 `main.js` 各 +12 行，总量 12805→12914 | 小游戏 `static/js/games/games.js`、5 个 `games/<id>/js/main.js`；文档 `小游戏`、`参考`、`总览` |
 | 2026-12-01 | 载入提示加平滑进度条：新增 `.game-frame-progress` 轨道 + 填充（`translate` 位移 + 600ms `cubic-bezier(0.33,1,0.68,1)` 过渡，`prefers-reduced-motion` 下关闭过渡），5 个面板提示行由 `<p>` 改为含轨道与填充的 `<div>`；`mambo` 在 `detectFruits(onProgress)` 里按「已检查完的编号 / 探测上限」上报 `{type:"game-progress"}`，父页面 `setProgress()` 写 `--pg-value` 与 `aria-valuenow`，收到 `game-ready` 才补到 100 并收起；`index.html` 468→493，`games.css` 1339→1379，`games.js` 764→805，`mambo/config.js` 150→164、`main.js` 165→179，总量 12914→13048 | 小游戏 `index.html`、`static/css/games/games.css`、`static/js/games/games.js`、`games/mambo/js/config.js`、`games/mambo/js/main.js`；文档 `小游戏`、`参考` |
 | 2026-12-01 | 修复「进度条未到 100% 就提前出现可交互游戏」：`game-ready` 后不再立即隐藏提示层，改为 `revealGame()` 先读进度条填充的过渡时长（`transitionMs()` 读 `getComputedStyle` 的 `transitionDuration`+`transitionDelay`），等进度条完整走到 100% 后再给 `.game-frame-loading` 加 `is-revealing`（`opacity:0` + `pointer-events:none`，360ms 淡出，视觉等价于游戏淡入），淡出完成才 `hidden=true`；`showFrameLoading` 用 `WeakMap` 清理每块提示层排队中的定时器并移除 `is-revealing`/`is-done`，避免重开打断淡入时残留上一轮状态；全程无进度造假，`setProgress(loading,100)` 仍由真实 `game-ready` 触发；`games.css` 1379→1396，`games.js` 805→869，总量 13048→13129 | 小游戏 `static/css/games/games.css`、`static/js/games/games.js`；文档 `小游戏`、`参考`、`总览` |
+| 2026-12-07 | 博客切换 **GitHub 集成自动部署**（仓库 `EOZT-YKDX/blog`，main 分支推送即上线），本地 `wrangler pages deploy` 直传废弃；站点内容整体迁至 `public/` 子目录，`functions/`、`migrations/` 与其同级 | `个人博客/` 目录结构（`public/` 全部内容 + `functions/` + `migrations/`）；文档 `博客`、`总览`、`参考` |
+| 2026-12-07 | 新增 **Pages Functions + D1 后端**：联系页留言提交（Turnstile 服务端校验 + 固定窗口限流）、留言审核（列表/详情/通过/标垃圾）、图床文件列表代理；D1 表结构 `comments` + `rate_limits` | `个人博客/functions/api/comments/`、`functions/api/admin/comments/`、`functions/api/imgbed/`、`migrations/0001_create_comments.sql`；文档 `博客` §10 |
+| 2026-12-07 | 接入 **Sveltia CMS 后台**统一编辑全站文案：`config.yml` 新增 7 个 `singletons` 与 `posts.create: false`，`media_libraries.stock_assets.providers: []` 屏蔽资源库，`media_folder: static/uploads`；`admin/index.html` 用 CSS 隐藏左侧「资源」、工具栏、编辑器上传按钮及右上角「+」新建入口，杜绝误上传到仓库 | `个人博客/public/admin/config.yml`、`public/admin/index.html`；文档 `博客` §9 |
+| 2026-12-07 | 「留言审核」页前端展示优化：`slug:` 改为「来源:」、`contact` 显示「联系页」（仅改 UI，底层字段 `page_slug` 不变）；删除 `data/gallery.json`、`data/imgbed.json` 无用缓存；行数快照刷新（博客 36→46 文件 / 7741→7601 行，合计 149→159 / 39603→39463） | `个人博客/public/admin/comments.js`、删除 `data/gallery.json`、`data/imgbed.json`；文档 `博客`、`总览`、`参考` |

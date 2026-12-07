@@ -1,12 +1,12 @@
 # 前端开发
 
-纯前端静态站点合集，共 4 个子项目：个人博客、前端工具、前端游戏与性格测试。全部使用原生 HTML / CSS / JavaScript 构建，数据通过 JSON 驱动，无需后端，可直接部署到任意静态托管平台（如 Cloudflare Pages）。
+纯前端静态站点合集，共 4 个子项目：个人博客、前端工具、前端游戏与性格测试。全部使用原生 HTML / CSS / JavaScript 构建，数据通过 JSON 驱动，可直接部署到任意静态托管平台（如 Cloudflare Pages）。其中个人博客额外带轻量后端（Cloudflare Pages Functions + D1，仅用于联系页留言板与内容管理），其余三站纯静态无需后端。
 
 ## 子项目一览
 
 | 目录 | 名称 | 说明 |
 | --- | --- | --- |
-| [个人博客](./个人博客/) | YKDX Blog | 个人博客主页，包含首页、关于、相册、项目、联系与赞助等页面 |
+| [个人博客](./个人博客/) | YKDX Blog | 个人博客主页，包含首页、关于、相册、项目、联系与赞助等页面，含 Sveltia CMS 后台与留言板 |
 | [前端工具](./前端工具/) | 前端效率工具 | 11 款纯前端效率工具，数据全程本地处理 |
 | [前端游戏](./前端游戏/) | 浏览器小游戏 | 5 款小游戏，点开即玩，成绩本地保存 |
 | [性格测试](./性格测试/) | 人格测试 | MBTI 十六型人格 + 十二系情感人设测试 |
@@ -16,6 +16,9 @@
 - 页面：首页、关于、相册、项目、联系、赞助
 - 数据驱动：页面内容由 `data/` 下的 JSON 文件维护
 - 资源：`static/css`、`static/js`、`static/img` 按 common / index / pages 分层组织
+- 内容管理：`public/admin/` 为 Sveltia CMS 后台，全站文案可后台统一编辑（保存即自动部署）
+- 后端：`functions/` 为 Cloudflare Pages Functions，联系页留言板 + 留言审核；`migrations/` 为 D1 表结构
+- 部署：GitHub 仓库 `EOZT-YKDX/blog` 通过 Git 集成自动部署（详见 [说明文档/博客-README.md](./说明文档/博客-README.md)）
 
 ## 前端工具
 
@@ -47,6 +50,7 @@
 - HTML / CSS / JavaScript（原生，无框架）
 - JSON 数据驱动
 - 第三方库按需引入：Matter.js、Three.js、fflate、cronstrue 等
+- 个人博客：Sveltia CMS（内容管理）+ Cloudflare Pages Functions + D1（留言板后端）
 
 ## 目录结构
 
@@ -67,6 +71,8 @@
 ## 部署
 
 均为纯静态资源，可直接部署到任意静态托管平台。仓库内包含 `_headers`、`robots.txt`、`sitemap.xml` 等文件，适用于 Cloudflare Pages 等平台。
+
+个人博客（`https://ykdx.us.ci`）通过 GitHub 仓库 `EOZT-YKDX/blog` 的 **Git 集成自动部署**：推送 main 分支即触发 Cloudflare Pages 构建上线，`functions/` 目录自动探测为 Pages Functions。
 
 ## 版权
 

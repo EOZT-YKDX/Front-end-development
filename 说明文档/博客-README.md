@@ -183,3 +183,105 @@
 | 6 | `bilibili.svg` | `https://space.bilibili.com/2020797745` | 外链 `target="_blank" rel="noopener"` |
 
 > **博客用相对路径 `./contact.html#<id>`，三个子站用绝对地址 `https://ykdx.us.ci/contact#<id>`**（子站独立部署、没有 `contact.html`）。完整对照见 `参考-README.md` §2。
+
+## 9. CMS 后台（`public/admin/`）
+
+后台入口 `https://ykdx.us.ci/admin/`，受 Cloudflare Access 保护。基于 **Sveltia CMS**（`@sveltia/cms`，运行时从 unpkg CDN 加载，无本地构建步骤，配置文件与 `index.html` 同目录，CMS 会自动读取 `config.yml`）。
+
+### 9.1 目录与文件
+
+| 文件 | 作用 |
+|---|---|
+| `config.yml` | CMS 核心配置：后端、媒体目录、集合与 singleton |
+| `index.html` | CMS 入口页：加载 CDN 脚本 + CSS 隐藏媒体库 + 注册自定义页 |
+| `comments.html` / `comments.css` / `comments.js` | 「留言审核」自定义页（依赖下方 `functions/`） |
+
+### 9.2 `config.yml` 要点
+
+| 配置 | 值 | 说明 |
+|---|---|---|
+| `backend` | `github`（`EOZT-YKDX/blog` @ main，`base_url: https://cms-api.ykdx.us.ci`，`auth_type: additions`） | 内容直接读写 GitHub 仓库 |
+| `media_folder` | `static/uploads` | 上传图片保存到仓库此目录（`public_folder: /static/uploads`） |
+| `media_libraries.stock_assets.providers` | `[]` | 禁用内置股票图库（Unsplash 等） |
+| `collections.posts` | `hide: true` + `create: false` | 占位集合，满足「至少一个集合可见」校验；同时禁用新建 |
+| `singletons` | 7 个：`site / home / about / projects / album / contact / sponsor` | 字段与 `data/*.json` 一一对应，全站文案后台可改 |
+
+> ⚠️ `singletons` 的字段层级必须与 `data/*.json` 的包裹键完全一致（如 `data/about.json` 顶层是 `{about: {...}}`，singleton 里就对应一个 `name: about` 的 object 字段）。改 JSON 结构时必须同步改 `config.yml`，否则后台保存会写坏数据结构。
+> ⚠️ 后台修改文案并保存 → 直接 commit 到 GitHub main → 触发自动部署，站点即时更新（见 §11）。
+
+### 9.3 `index.html`：隐藏媒体库 + 「+」按钮
+
+本项目已通过 iframe 接入外部图床（文件管理），为避免把图片误传到 GitHub 仓库，`index.html` 用 CSS 隐藏了 Sveltia CMS 所有内置「资源 / 媒体库」入口：
+
+| 隐藏对象 | 选择器（节选） |
+|---|---|
+| 左侧导航「资源」 | `button[aria-label="Assets"]`、`button[data-label="资源"]` 等 |
+| 右上角「+」按钮 | `button[aria-label="创建条目或资源"]` / `button[aria-label="Create Entry or Assets"]` |
+| 工具栏「显示/隐藏资源」 | `button[aria-label="Show Assets"]` / `button[aria-label="显示资源"]` 等 |
+| 编辑器「浏览/粘贴」 | `button[data-label="Browse"]` / `button[data-label="浏览"]` 等 |
+| 媒体库「上传新资源」 | `button[data-label="Upload New Assets"]` / `button[data-label="上传新资源"]` |
+
+> 「+」按钮的 `aria-label` 是「创建条目或资源」（`Create Entry or Assets`），它**始终被渲染**（即使 `create: false` 也只是 `disabled`），所以必须用 CSS 隐藏；隐藏后其弹出菜单里的「资源」入口也随之不可访问。
+
+`index.html` 还注册了两个自定义页：
+
+| 自定义页 | 入口 | 说明 |
+|---|---|---|
+| 留言审核 | `/admin/comments.html` | 待审核 / 已通过 / 垃圾 / 全部 四个 tab，支持通过 / 垃圾 / 删除 |
+| 文件管理 | `https://fileassets.us.ci/dashboard` | 外部图床（CloudFlare-ImgBed）后台 |
+
+### 9.4 「留言审核」页（`comments.html` / `comments.js`）
+
+- 数据来自 `GET /api/admin/comments?status=...`（受 Cloudflare Access 保护）
+- 每条留言头部展示：昵称、邮箱、网站、**来源**（由 `comment.page_slug` 映射而来）、时间
+- `comments.js` 把底层字段 `page_slug` 显示为中文「来源」，且 `contact` 映射为「联系页」：
+
+```js
+var pageSource = comment.page_slug === "contact" ? "联系页" : (comment.page_slug || "-");
+head.appendChild(el("span", "comment-email", "来源: " + pageSource));
+```
+
+> ⚠️ 只是改**显示文案**，数据对象里的 `page_slug` 字段名不能改（后台 API 与数据库都依赖它）。
+
+## 10. 后端（`functions/` + `migrations/`）
+
+基于 **Cloudflare Pages Functions + D1**。`functions/` 目录被 Cloudflare Pages 自动探测；D1 表结构见 `migrations/0001_create_comments.sql`（`comments` + `rate_limits` 两张表）。
+
+### 10.1 接口总览
+
+| 路由 | 方法 | 保护 | 作用 |
+|---|---|---|---|
+| `/api/comments` | GET | 公开 | 按 `?page=` 返回已审核留言（脱敏，不含 email / ip） |
+| `/api/comments` | POST | 公开 | 提交留言（蜜罐 + Turnstile + 限流，默认 `pending`） |
+| `/api/admin/comments` | GET | Access | 按 `?status=` 列留言（`pending/approved/spam/all`） |
+| `/api/admin/comments/:id/approve` | POST | Access | 通过 |
+| `/api/admin/comments/:id/spam` | POST | Access | 标垃圾 |
+| `/api/admin/comments/:id` | DELETE | Access | 删除 |
+| `/api/imgbed/list` | GET | 公开 | 图床文件列表代理（白名单目录） |
+
+### 10.2 留言提交链路（联系页留言板）
+
+1. `contact.html` 引入 Turnstile（`render=explicit`）；`page-contact.js` 轮询 `window.turnstile` 就绪后挂载验证组件
+2. 用户提交 → `POST /api/comments`，服务端独立校验 Turnstile（不信任前端）、蜜罐字段、D1 固定窗口限流（每 IP 每 60 秒最多 3 次）
+3. 新留言 `status = pending`，等后台「留言审核」通过后才在联系页展示
+
+### 10.3 图床代理（`api/imgbed/list.js`）
+
+- 携带服务端 `IMGBED_API_TOKEN` 拉取外部图床文件树，拼成同源直链 `https://fileassets.us.ci/file/<fullId>`
+- `?dir=` 白名单仅 `/album /avatar /icons /sponsor`，缺省回退 `/album`
+- 只读接口，供公开页面（相册等）使用
+
+## 11. 部署方式（GitHub 集成自动部署）
+
+博客已从「wrangler 本地直传」切换为 **GitHub 仓库 Git 集成自动部署**：
+
+| 项 | 值 |
+|---|---|
+| GitHub 仓库 | `EOZT-YKDX/blog`（main 分支） |
+| Cloudflare Pages 项目 | `blog`（账号 YKDX） |
+| 构建根目录 | 仓库根（`public/` 内容即站点根） |
+| Functions | `functions/` 自动探测 |
+| 触发方式 | 推送 main 即自动构建部署 |
+
+> 修改流程：本地改代码 → push 到 GitHub main → Cloudflare 自动构建部署 → `https://ykdx.us.ci` 即时生效。
+> CMS 后台保存文案也走同一条链路（commit 到 main → 自动部署）。
