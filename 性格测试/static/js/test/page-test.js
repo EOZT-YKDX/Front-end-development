@@ -1,6 +1,6 @@
 /**
  * 测试页渲染
- * 数据来自 data/persona.json 与 data/mbti.json：开场文案 + 十二维人设 / MBTI 四轴题库，
+ * 数据来自 data/persona.json / data/mbti.json / data/cat.json：开场文案 + 情感人设 / MBTI / 小猫三套题库，
  * 渲染后把业务数据挂到 App.testData，供 test.js 的答题逻辑读取
  */
 
@@ -14,7 +14,7 @@
         App.renderHead(persona);
 
         // 答题逻辑在 test.js 中，渲染阶段只把数据放上去
-        // data 为拼好的整份配置 { persona, mbti }，test.js 按当前类型读取对应块
+        // data 为拼好的整份配置 { persona, mbti, cat }，test.js 按当前类型读取对应块
         App.testData = data;
     });
 })();
@@ -26,7 +26,7 @@
 (function () {
     "use strict";
 
-    // 开场雷达图维度名：情感人设默认 12 维，切换 MBTI 后由 App.buildIntroRadar 更新为 4 轴
+    // 开场雷达图维度名：情感人设默认 12 维，切换 MBTI 后更新为 4 轴、小猫更新为 8 种小猫
     let DIMENSIONS = ["重力", "浮力", "电波", "深海", "月光", "地雷", "郁娇", "傲沉", "清醒", "守护", "依赖", "轻浮"];
     const NS = "http://www.w3.org/2000/svg";
     const CX = 120;
@@ -35,6 +35,10 @@
     const R_MID = 52;
     const R_OUTER = 78;
     const R_LABEL = 100;
+
+    // 动画令牌：每次重建雷达图自增，用于作废仍在运行的旧动画循环，
+    // 避免切类型后旧循环用「新维度数」取随机值，因数组长度不一致产生 NaN
+    let radarToken = 0;
 
     function point(radius, index) {
         const step = DIMENSIONS.length > 1 ? 360 / DIMENSIONS.length : 360;
@@ -67,7 +71,9 @@
     function ratioPoints(ratios) {
         const pts = [];
         for (let i = 0; i < ratios.length; i++) {
-            const p = point(R_OUTER * ratios[i], i);
+            // 防御：比例必须为有限数值，否则会算出 "NaN,NaN" 导致 <polygon> 报错
+            const r = Number.isFinite(ratios[i]) ? ratios[i] : 0.2;
+            const p = point(R_OUTER * r, i);
             pts.push(p.x.toFixed(2) + "," + p.y.toFixed(2));
         }
         return pts.join(" ");
@@ -77,6 +83,8 @@
     function buildRadar(svg) {
         if (!svg) return;
 
+        // 每次重建都作废旧动画：旧循环若继续用新维度数取随机值，会因数组长度不一致产生 NaN
+        radarToken += 1;
         svg.innerHTML = "";
 
         // 旋转组：同心网格 + 辐射线 + 数据多边形 + 顶点圆点
@@ -154,7 +162,7 @@
         svg.appendChild(rings);
         svg.appendChild(labels);
 
-        startRadarAnimation(dataPoly, labelValues);
+        startRadarAnimation(dataPoly, labelValues, radarToken);
     }
 
     // 把半径比例换算成百分比文案：按总和归一化，四舍五入到整数
@@ -162,17 +170,29 @@
         if (!labelValues || !labelValues.length) return;
 
         let sum = 0;
-        for (let i = 0; i < ratios.length; i++) sum += ratios[i];
+        for (let i = 0; i < ratios.length; i++) {
+            if (Number.isFinite(ratios[i])) sum += ratios[i];
+        }
+        // 防止除零：总和非法或为 0 时不进入除法，统一显示 0%
+        if (!Number.isFinite(sum) || sum <= 0) {
+            labelValues.forEach(function (node) {
+                node.textContent = "0%";
+            });
+            return;
+        }
 
         labelValues.forEach(function (node, i) {
-            const percent = sum > 0 ? Math.round((ratios[i] / sum) * 100) : 0;
-            node.textContent = percent + "%";
+            const value = Number.isFinite(ratios[i]) ? ratios[i] : 0;
+            node.textContent = Math.round((value / sum) * 100) + "%";
         });
     }
 
     // 雷达图动画：每 3 秒生成一组随机数据，逐帧插值实现平滑变形
-    function startRadarAnimation(dataPoly, labelValues) {
+    function startRadarAnimation(dataPoly, labelValues, token) {
         if (!dataPoly) return;
+
+        // 拦截空数据：维度或标签节点缺失时不启动动画，从源头避免生成 NaN 坐标
+        if (!DIMENSIONS.length || !labelValues || !labelValues.length) return;
 
         const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const DURATION = 3000;
@@ -191,10 +211,16 @@
             const start = performance.now();
 
             function frame(now) {
+                // 本轮动画已被新雷达图作废：停止逐帧更新，避免新旧维度数不一致产生 NaN
+                if (token !== radarToken) return;
+
                 const t = Math.min((now - start) / DURATION, 1);
                 const eased = easeInOutCubic(t);
                 const between = from.map(function (v, i) {
-                    return v + (target[i] - v) * eased;
+                    // 防止越界/非法值：target 与 from 长度不一致时退化为原值
+                    const next = target[i];
+                    if (!Number.isFinite(next)) return v;
+                    return v + (next - v) * eased;
                 });
                 dataPoly.setAttribute("points", ratioPoints(between));
                 updateLabelValues(labelValues, between);
@@ -214,8 +240,9 @@
         if (reducedMotion) return;
 
         function loop() {
+            if (token !== radarToken) return;
             morphTo(randomRatios(), function () {
-                window.setTimeout(loop, 0);
+                if (token === radarToken) window.setTimeout(loop, 0);
             });
         }
         loop();

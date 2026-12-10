@@ -83,7 +83,7 @@
 
     // 运行状态
     let testData = null;
-    let activeType = "persona";
+    let activeType = "cat";
     let answers = {};
     let current = 0;
     let historyFrom = "intro";
@@ -99,16 +99,24 @@
         return value < 10 ? "0" + value : String(value);
     }
 
-    // 指定测试类型对应的数据：persona → persona，mbti → mbti
+// 指定测试类型对应的数据：persona → persona，mbti → mbti，cat → cat
     function testDataFor(type) {
         if (!testData) return null;
         if (type === "mbti") return testData.mbti || null;
+        if (type === "cat") return testData.cat || null;
         return testData.persona || null;
     }
 
-    // 当前测试类型对应的数据（persona / mbti）
+    // 当前测试类型对应的数据（persona / mbti / cat）
     function activeTest() {
         return testDataFor(activeType);
+    }
+
+    // 测试类型的展示名，用于「继续上次进度」按钮与历史记录的类型标签
+    function typeNameFor(type) {
+        if (type === "mbti") return "MBTI";
+        if (type === "cat") return "Cati";
+        return "情感人设";
     }
 
     function findDimension(id) {
@@ -352,7 +360,7 @@
             resumeBtn.hidden = true;
             return;
         }
-        resumeBtn.textContent = "继续上次进度（" + (p.testType === "mbti" ? "MBTI" : "情感人设") + "）";
+        resumeBtn.textContent = "继续上次进度（" + typeNameFor(p.testType) + "）";
         resumeBtn.hidden = false;
     }
 
@@ -613,9 +621,11 @@
         const dims = t && t.dimensions ? t.dimensions : [];
         const totals = {};
         const maxPossible = {};
+        // 每个维度预置 1 分基础分：某维度全程未被选中时占比也不会为 0，
+        // 从根上避免「得分 / 最大可得分」出现 0/0 的 NaN，并让雷达图每个顶点都有值
         dims.forEach(function (d) {
-            totals[d.id] = 0;
-            maxPossible[d.id] = 0;
+            totals[d.id] = 1;
+            maxPossible[d.id] = 1;
         });
 
         currentQuestions.forEach(function (q) {
@@ -649,6 +659,8 @@
     // 归一化：得分率 = 原始分 / 最大可得分，消除维度覆盖不均；再按最大余数法归整为 100%
     function normalizeToPercent(totals, maxPossible) {
         const ids = Object.keys(totals);
+        // 无任何维度时直接返回空表，避免后续 Math.floor(100 / 0) 产生 Infinity/NaN
+        if (!ids.length) return {};
 
         const rates = {};
         let rateSum = 0;
@@ -1263,7 +1275,7 @@
         pushHistoryEntry({
             id: Date.now(),
             time: Date.now(),
-            testType: "persona",
+            testType: activeType,
             persona: dim ? dim.name : top.name,
             scores: map,
             totals: totals || {},
@@ -1314,7 +1326,7 @@
             const li = create("li", "test-history-item");
 
             const left = create("div", "test-history-left");
-            const type = create("span", "test-history-type", entry.testType === "mbti" ? "MBTI" : "情感人设");
+            const type = create("span", "test-history-type", typeNameFor(entry.testType));
 
             const personaText = entry.testType === "mbti"
                 ? ((entry.code || "????") + " · " + (entry.name || "未知"))
@@ -1503,7 +1515,9 @@
             return;
         }
 
-        if (activeType !== "persona") switchType("persona");
+        // 历史回看：小猫与情感人设共用维度计分与结果渲染，按记录类型切到对应测试
+        const target = entry && entry.testType === "cat" ? "cat" : "persona";
+        if (activeType !== target) switchType(target);
 
         const map = entry && entry.scores ? entry.scores : {};
         const totals = entry && entry.totals ? entry.totals : {};
@@ -1542,10 +1556,13 @@
 
     window.__testPageReady = function () {
         testData = App.testData || null;
-        activeType = "persona";
+        activeType = "cat";
 
         // 应用当前测试类型的标签 / 标题 / 引言等首屏文案
         applyActiveTestMeta();
+
+        // 首屏即按当前测试类型重建开场雷达图（Cati 显示 8 种小猫维度）
+        rebuildIntroRadar();
 
         // 确保开场说明文案处于默认状态（未选择题数时展示通用文案）
         setIntroDesc(null);
@@ -1553,7 +1570,7 @@
         // 预留文案高度，防止切换时按钮上下抖动
         reserveIntroDescHeight();
 
-        // 首屏就位滑动指示块：定位到默认选中的「情感人设」按钮
+        // 首屏就位滑动指示块：定位到默认选中的「Cati」按钮
         syncTypeSlider();
 
         // 测试类型切换：切换文案、雷达图维度与计分逻辑

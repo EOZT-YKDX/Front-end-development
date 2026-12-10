@@ -17,14 +17,15 @@
         });
     }
 
-    // 站点公共数据与两个测试类型数据并行读取，任一失败只在控制台报错，不影响其余交互
+    // 站点公共数据与三个测试类型数据并行读取，任一失败只在控制台报错，不影响其余交互
     Promise.all([
         loadJson(App.siteUrl),
         loadJson(App.personaUrl),
-        loadJson(App.mbtiUrl)
+        loadJson(App.mbtiUrl),
+        loadJson(App.catUrl)
     ])
         .then(function (results) {
-            App.render(results[0], results[1], results[2]);
+            App.render(results[0], results[1], results[2], results[3]);
         })
         .catch(function (error) {
             console.error("加载页面数据失败：", error);

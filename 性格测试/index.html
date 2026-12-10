@@ -88,19 +88,20 @@
                             <!-- 开场：主标题静态、说明文案随题数模式动态变化，雷达图由 page-test.js 生成 -->
                             <article class="test-card test-card-intro" id="testIntro">
                                 <div class="test-intro-main">
-                                    <!-- 测试类型切换：情感人设 / MBTI -->
+                                    <!-- 测试类型切换：Cati / MBTI / 情感人设 -->
                                     <div class="test-type-switch" id="testTypeSwitch" role="tablist" aria-label="选择测试类型">
                                         <span class="test-type-slider" aria-hidden="true"></span>
-                                        <button class="test-type-btn is-active" type="button" data-type="persona" role="tab" aria-selected="true">情感人设</button>
+                                        <button class="test-type-btn is-active" type="button" data-type="cat" role="tab" aria-selected="true">Cati</button>
                                         <button class="test-type-btn" type="button" data-type="mbti" role="tab" aria-selected="false">MBTI</button>
+                                        <button class="test-type-btn" type="button" data-type="persona" role="tab" aria-selected="false">情感人设</button>
                                     </div>
 
-                                    <p class="test-kicker" id="testIntroKicker">persona / 测试</p>
-                                    <h2 class="test-intro-title" id="testIntroTitle">12 个维度，全面分析你的情感人设</h2>
+                                    <p class="test-kicker" id="testIntroKicker">Cati / 测试</p>
+                                    <h2 class="test-intro-title" id="testIntroTitle">测测你的 Cati：8种小猫，测出你的隐藏人格</h2>
                                     <!-- 说明文案：主行随题数模式变化，小字为固定补充说明 -->
                                     <div class="test-intro-desc-group">
                                         <p class="test-intro-desc" id="testIntroDesc">随机抽取情景题，安全私密。</p>
-                                        <p class="test-intro-desc-sub" id="testIntroDescSub">全程本地计算，探索你的真实情感底色。</p>
+                                        <p class="test-intro-desc-sub" id="testIntroDescSub">全程本地计算，探索你的猫系人格底色。</p>
                                     </div>
 
                                     <!-- 初始操作：开始测试 + 继续上次进度（有未完成答题时显示，非移动端位于开始测试右侧、移动端换行到下方）+ 历史记录 -->

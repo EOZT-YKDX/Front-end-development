@@ -13,9 +13,10 @@
     // 具体渲染哪一块由 body 上的 data-page 决定
     const page = document.body.dataset.page;
 
-    // 测试页数据按测试类型拆分为两个文件，分别读取后再拼成整份配置
+    // 测试页数据按测试类型拆分为多个文件，分别读取后再拼成整份配置
     const PERSONA_URL = "./data/persona.json";
     const MBTI_URL = "./data/mbti.json";
+    const CAT_URL = "./data/cat.json";
 
     const navTitle = document.getElementById("nav-title");
     const pageLabel = document.getElementById("pageLabel");
@@ -62,7 +63,7 @@
         if (typeof renderer === "function") renderers[name] = renderer;
     }
 
-    function render(site, personaData, mbtiData) {
+    function render(site, personaData, mbtiData, catData) {
         setText(navTitle, site && site.site && site.site.nav_title);
         renderFooter(site && site.footer);
 
@@ -73,15 +74,15 @@
             return;
         }
 
-        // 两个测试类型的数据块缺一不可，任一缺失都渲染不出完整内容
-        if (!personaData || !mbtiData) {
+        // 三个测试类型的数据块缺一不可，任一缺失都渲染不出完整内容
+        if (!personaData || !mbtiData || !catData) {
             renderError();
             return;
         }
 
         // 第一参数传给页面模块做首屏渲染，第二参数传拼好的整份配置，
-        // 让测试页按当前类型在 persona / mbti 之间切换
-        renderer(personaData, { persona: personaData, mbti: mbtiData });
+        // 让测试页按当前类型在 persona / mbti / cat 之间切换
+        renderer(personaData, { persona: personaData, mbti: mbtiData, cat: catData });
     }
 
     // 数据加载失败时在正文位置给出提示，避免整页只剩空骨架
@@ -101,6 +102,7 @@
         siteUrl: SITE_URL,
         personaUrl: PERSONA_URL,
         mbtiUrl: MBTI_URL,
+        catUrl: CAT_URL,
         page: page,
         setText: setText,
         create: create,

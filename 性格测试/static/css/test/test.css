@@ -1196,6 +1196,10 @@
 
     /* 大小 */
     min-width: 0;
+
+    /* 文本：长文本（如 q26 的整段追问）强制在卡片内折行，不横向溢出 */
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 /* ========== 结果阶段 ========== */
