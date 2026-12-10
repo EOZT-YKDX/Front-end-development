@@ -8,6 +8,7 @@
 |---|---|---|---|
 | `index.html` | 无（不走 PageApp） | `data/index.json` + `data/site.json` | `static/js/index/main.js` |
 | `about.html` | `about` | `data/about.json` | `static/js/pages/page-about.js` |
+| `archive.html` | `archive` | `data/archive.json` | `static/js/pages/page-archive.js` |
 | `projects.html` | `projects` | `data/projects.json` | `static/js/pages/page-projects.js` |
 | `album.html` | `album` | `data/album.json` | `static/js/pages/page-album.js`（+ `album-photos.js`） |
 | `contact.html` | `contact` | `data/contact.json` | `static/js/pages/page-contact.js` |
@@ -61,31 +62,32 @@
 | `page-contact.js` | `contact` | `li.contact-row`（`id` = 条目 `id`，可作锚点）= `.label.contact-label` + 值 + 复制按钮；`copy:true` 的条目带按钮，复制成功文案改「已复制」并在 1500ms 后复原 |
 | `page-sponsor.js` | `sponsor` | `.sponsor-grid`（`.sponsor-card` = 懒加载 `img.sponsor-image` + 标签）+ `.sponsor-notes`（`ul`）+ `.sponsor-wall`（`sponsors.items` **按 date 倒序**渲染成三列对齐表格；空列表渲染 `.sponsor-wall-empty`） |
 
-## 5. 相册模块（唯一有「自动探测」逻辑的地方）
+## 5. 相册模块（数据来自图床代理，非本地探测）
 
-`static/js/pages/album-photos.js`：浏览器无法列目录，改用 **HEAD 请求探测**。
-
-**约定**：
-
-- 目录 `static/img/album/<相册id>/`，封面优先 `cover.*`，照片按 `1.<ext>`、`2.<ext>`… 递增
-- `PHOTO_EXTENSIONS = ["svg","png","jpg","jpeg","webp","gif","avif"]`（**注意 svg 排第一、webp 排第五**）
-- `PROBE_BATCH = 12`（每批并行探测数）、`MAX_PHOTOS = 999`
+`static/js/pages/album-photos.js`：不再逐张 HEAD 探测本地文件，而是**一次性调用同源代理 `/api/imgbed/list`** 拉取外部图床 `/album` 目录树，按子目录 `path`（即相册 id，如 `ancient-town`）分组后供相册页使用。
 
 **关键函数**：
 
 | 函数 | 作用 |
 |---|---|
-| `detectPattern(id)` | 先试两位补零（`01.webp`）再试不补零（`1.webp`）；补零位与扩展名**一次探测确定**，之后整册沿用 |
-| `probeFile(url)` | 校验 `content-type` 以 `image/` 开头，防止 404 返回 HTML 兜底页被误判为存在 |
-| 对外 API | `window.albumPhotos.detectPattern / findCover / scanPhotos` |
+| `load()` | `fetch("/api/imgbed/list", { cache: "no-store" })`，只拉一次并复用同一个 Promise（列表页每张卡片共享），校验 `Content-Type` 为 JSON 且 `data.ok === true` |
+| `groupByPath(items)` | 按条目 `path`（相册 id）分组；`path` 为空串的归到根目录 |
+| `filenameNumber(item)` / `sortPhotos(items)` | 从文件名开头提取数字序号（`12.webp` → 12），同一相册内按数字升序；非数字文件名排到末尾 |
+| `findCover(id)` | 取该相册第一张照片直链，没有则返回空串（交给占位图标） |
+| `scanPhotos(id)` | 返回该相册全部照片直链（已排序） |
+
+**对外 API**：`window.albumPhotos.load / groups / findCover / scanPhotos`（`groups()` 返回 `{ path: [item...] }`）。
 
 **`page-album.js` 要点**：
 
 - 列表态与详情态共用同一 HTML，靠 `?id=` 区分：`album.html?id=ancient-town`
+- **列表卡片由 `data/album.json` 的 `items` 生成**；图床里出现但 `album.json` 未声明的新文件夹会**自动补一张卡片**（title 用 `path`，无需改代码）
+- 封面占位图先放 `https://fileassets.us.ci/file/icons/gallery.svg`，`findCover()` 返回真实首图后替换；真实图加载失败回退占位图标
 - 返回列表时带 `?focus=<id>`，`scrollToFocusedAlbum()` 通过 `__pageLoaderOnFinish` 排队，用 `behavior:"auto"` 瞬时定位（加载层遮住时完成，用户看不到跳动）
 - 全屏查看层（lightbox）**只创建一次并复用**，`buildLightbox()` 延迟构建；关闭时把焦点还给触发照片
+- 详情页先摆 6 个骨架占位块，`scanPhotos()` 完成后一次性填充，避免逐张插入抖动
 
-**约束**：照片**必须从 1 开始连续编号**（详见 `铁律-README.md` 第 4 条）。
+**数据源依赖**：`/api/imgbed/list` 需 `functions/api/imgbed/list.js` 已部署且 `IMGBED_API_TOKEN` 已配置（见 §10.3），否则相册只显示占位图标。
 
 ## 6. 数据文件字段速查
 
@@ -94,27 +96,29 @@
 | `data/site.json` | 顶层两键 | `site{nav_title}`、`footer{mark, note, copy, version}` |
 | `data/index.json` | **顶层直接展开**（唯一无包裹键的 JSON） | `hero{title, paragraphs[]}`、`updates{title, items[{date,text}]}`、`stack[]`（纯字符串数组）、`work{label, projects[{type,title,desc,link}]}` |
 | `data/about.json` | `{about: {label, title, lead, sections[]}}` | section 含 `label`、`title`，按类型带 `paragraphs`、`list{title,items}`、`groups[{name,items}]`、`timeline[{date,title,...}]` |
+| `data/archive.json` | `{archive: {label, title, lead, items[]}}` | `items[]` 含 `date / title / desc / body`（由 `generate-archive.js` 扫描 `content/posts/*.md` 生成，**items 不要手改，改文章后重新生成**） |
 | `data/projects.json` | `{projects: {items[]}}` | `id / type / title / desc / year / status / stack[] / link` |
-| `data/album.json` | `{album: {items[]}}` | `id / title / date / desc`（**`id` 必须与图片文件夹同名**） |
+| `data/album.json` | `{album: {items[]}}` | `id / title / date / desc`（**`id` 必须与图床 `/album` 下的子目录同名**；现有 7 个相册） |
 | `data/contact.json` | `{contact: {items[]}}` | `id / label / icon / value / note / copy(boolean)`；`id` 同时作锚点（`contact.html#qq`）。**当前 6 条**：`qq` / `wechat` / `mail` / `github` / `douyin` / `bilibili` |
 | `data/sponsor.json` | `{sponsor: {qrcodes[], notes[], sponsors{title,empty,items[]}}}` | `sponsors.items[]` 含 `name / date / message` |
 
-> **关键区别**：`index.json` **直接加在顶层**；其余 6 个 JSON 必须加在**包裹键内部**。
+> **关键区别**：`index.json` **直接加在顶层**；其余 7 个 JSON 必须加在**包裹键内部**。
 
 ## 7. 部署相关文件（`_headers` 仅博客有）
 
 | 文件 | 行数（快照） | 实际内容 | 改什么 |
 |---|---|---|---|
-| `sitemap.xml` | 75 | 6 个 `<url>`，**loc 不带 `.html` 后缀**；`album` 条目带 **6 个 `<image:image>`**（每册 `1.webp` 作封面） | 加/删页面时同步增删 `<url>` 并更新 `lastmod`；加相册时补 `<image:image>`（`xmlns:image` 已在根节点声明） |
+| `sitemap.xml` | 83 | 7 个 `<url>`，**loc 不带 `.html` 后缀**；`album` 条目带 **6 个 `<image:image>`**（封面直链指向图床 `fileassets.us.ci`，索引不固定） | 加/删页面时同步增删 `<url>` 并更新 `lastmod`；加相册时补 `<image:image>`（`xmlns:image` 已在根节点声明） |
 | `robots.txt` | 14 | `User-agent: *` / `Allow: /` / `Disallow: /data/` / `Disallow: /_headers` / `Sitemap: https://ykdx.us.ci/sitemap.xml` | 数据源不索引（内容由前端渲染）；`_headers` 是配置文件 |
-| `_headers` | 59 | Cloudflare Pages 语法，**两空格缩进**；共 **12 个匹配段** | 新增特殊静态文件时补一段 |
+| `_headers` | 44 | Cloudflare Pages 语法，**两空格缩进**；共 **8 个匹配段** | 新增特殊静态文件/第三方依赖时补一段（CSP 同步放行） |
 
-**`sitemap.xml` 六条 URL 的完整参数**（改页面时照此维护）：
+**`sitemap.xml` 七条 URL 的完整参数**（改页面时照此维护）：
 
 | loc | lastmod | changefreq | priority | image |
 |---|---|---|---|---|
 | `/` | 2026-12-01 | `weekly` | 1.0 | 0 |
 | `/about` | 2026-12-01 | `monthly` | 0.8 | 0 |
+| `/archive` | 2026-12-07 | `monthly` | 0.7 | 0 |
 | `/album` | 2026-11-25 | `weekly` | 0.8 | **6** |
 | `/projects` | 2026-12-01 | `monthly` | 0.8 | 0 |
 | `/contact` | 2026-12-01 | `yearly` | 0.6 | 0 |
@@ -124,54 +128,70 @@
 
 > ⚠️ 项目里**没有 `BingSiteAuth.xml`**（原 `_headers` 中指向该文件的规则已删除，见本节末尾说明）。
 
-**`_headers` 十二个匹配段**：
+**`_headers` 八个匹配段**：
 
 | 匹配 | 主要响应头 |
 |---|---|
-| `/*`（全局） | `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`、`Referrer-Policy: strict-origin-when-cross-origin`、`Permissions-Policy`（禁 geolocation/microphone/camera/payment/usb/accelerometer/gyroscope/magnetometer）、`Strict-Transport-Security: max-age=31536000`、`Content-Security-Policy`（`default-src 'self'`，`img-src 'self' data:`，`object-src 'none'`） |
+| `/*`（全局） | `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`、`Referrer-Policy: strict-origin-when-cross-origin`、`Cross-Origin-Opener-Policy: same-origin-allow-popups`、`Permissions-Policy`（禁 geolocation/microphone/camera/payment/usb/accelerometer/gyroscope/magnetometer）、`Strict-Transport-Security: max-age=31536000`、`Content-Security-Policy`（见下） |
 | `/` | `Content-Type: text/html; charset=utf-8` + `Cache-Control: public, max-age=0, must-revalidate`（HTML 永远回源，改版即时生效） |
-| `/*.html` | 同上（首页之外的六个内页） |
+| `/*.html` | 同上（首页之外的 6 个内页） |
 | `/sitemap.xml` | `application/xml; charset=utf-8` + `Cache-Control: public, max-age=3600` |
 | `/robots.txt` | `text/plain; charset=utf-8` + `Cache-Control: public, max-age=3600` |
 | `/data/*` | `application/json; charset=utf-8` + `Cache-Control: no-cache`（数据永远取最新） |
 | `/static/css/*` | `text/css; charset=utf-8` + `Cache-Control: public, max-age=3600, must-revalidate` |
 | `/static/js/*` | `text/javascript; charset=utf-8` + `Cache-Control: public, max-age=3600, must-revalidate` |
-| `/static/img/*` | `Cache-Control: public, max-age=604800`（7 天，仅缓存策略无 Content-Type） |
-| `/static/img/*.webp` | `image/webp` + 7 天 |
-| `/static/img/*.png` | `image/png` + 7 天 |
-| `/static/img/*.svg` | `image/svg+xml` + 7 天 |
 
-> Cloudflare Pages 的匹配是**叠加**的：`/static/img/*.webp` 会同时命中 `/static/img/*` 与扩展名段，后者补充精确 `Content-Type`，因此图片段被拆成 4 条。
+> 图片全部外置图床后，原来的 `/static/img/*` 四段（通用缓存 + webp/png/svg 的 Content-Type）已删除；本地 `static/img/` 目录本身保留（作图床源文件仓库），但不再有对应的响应头段。
 
-> ⚠️ **CSP 目前是 `script-src 'self'`，没有放行任何 CDN**。博客本身不引第三方库，所以能跑；**若将来给博客加 CDN 依赖，必须先改 `_headers` 的 CSP**，否则会被浏览器拦截且**只在控制台报错**。
+**CSP 各指令（全站唯一，写在 `/*` 段）**：
+
+| 指令 | 放行内容 |
+|---|---|
+| `default-src 'self'` | 兜底同源 |
+| `script-src` | `'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://challenges.cloudflare.com`（CMS/标记渲染/marked.js/Web Analytics/Turnstile） |
+| `connect-src` | `'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com https://auth.ykdx.us.ci https://sveltia-cms-additions.ykdx.workers.dev wss://… https://cms-api.ykdx.us.ci wss://…`（CMS 后端 / GitHub API / Cloudflare Access / WebSocket） |
+| `style-src` | `'self' 'unsafe-inline' https://fonts.googleapis.com` |
+| `font-src` | `'self' https://fonts.gstatic.com https://cdn.jsdelivr.net` |
+| `img-src` | `'self' blob: data: https://fileassets.us.ci https://*.githubusercontent.com`（图床 + GitHub 头像） |
+| `media-src` / `frame-src` / `manifest-src` | `blob:`；`frame-src` 另含 `'self' https://challenges.cloudflare.com https://fileassets.us.ci`；`manifest-src` 另含 `'self' blob:` |
+
+> ⚠️ **CSP 已放行多个第三方依赖**（unpkg / jsdelivr / Turnstile / 图床 / Google Fonts / GitHub API）。给博客新增 CDN 依赖时，**必须同步在 `_headers` 的 CSP 放行对应域名**，否则会被浏览器拦截且**只在控制台报错**。
 > ⚠️ 已删除原 `/BingSiteAuth.xml` 专用规则（Cloudflare Pages 上该路径不生效，且已被 `/*` 全局规则覆盖）。
 
 - 域名 `https://ykdx.us.ci/` **出现在 `sitemap.xml` 与 `robots.txt` 两处**，换域名要同时改
-- `sitemap.xml` 中 `album` 条目缩进比其他条目多一格，属已知格式瑕疵，不影响解析（见 `参考-README.md` 已知问题）
+- `sitemap.xml` 的 `album` 条目目前只提交 6 张 `<image:image>`，而 `data/album.json` 有 7 个相册（`game` 未补封面图，见 `参考-README.md` §3.3）
 
-## 8. 博客相关静态资源
+## 8. 博客相关静态资源（图片已全部外置到图床）
+
+运行时所有图片（头像、图标、赞助二维码、相册照片）**统一指向外部图床 `https://fileassets.us.ci/file/...`**；本地 `static/img/` 只保留「上传图床的源文件」，页面已不再直接引用：
 
 ```
-个人博客/static/img/
-├── album/                 # 相册图片，一个子目录 = 一个相册（目录名 = data/album.json 的 id）
-│   ├── ancient-town/      # 1.webp … 9.webp（9 张）
-│   ├── campus-scenery/    # 1.webp … 6.webp（6 张）
-│   ├── east-lake/         # 1.webp, 2.webp（2 张）
-│   ├── eggy/              # 1.webp … 20.webp（20 张）
-│   ├── food/              # 1.webp … 6.webp（6 张）
-│   └── night-market/      # 1.webp … 6.webp（6 张）
-│                          # 合计 49 张，全部 .webp，无 cover.*，与 data/album.json 的 6 个 id 一一对应
-├── avatar/                # avatar.png, avatar.webp
-├── icons/                 # gallery.svg, github.svg, mail.svg, qq.svg, wechat.svg, douyin.svg, bilibili.svg
-└── sponsor/               # Alipay.webp, WeChat.webp（对应 data/sponsor.json 的 qrcodes）
+个人博客/static/img/        # 仅作图床源文件仓库（上传后本地这份不再被页面引用）
+├── avatar/                 # avatar.png, avatar.webp（→ 图床 /avatar）
+├── icons/                  # gallery.svg + 6 个社交图标（→ 图床 /icons）
+└── sponsor/                # Alipay.webp, WeChat.webp（→ 图床 /sponsor）
+
+图床 https://fileassets.us.ci/file/          # 运行时实际数据源
+├── avatar/                 # avatar.png, avatar.webp（网站图标 / OG 配图 / 头像）
+├── icons/                  # gallery.svg, github.svg, mail.svg, qq.svg, wechat.svg, douyin.svg, bilibili.svg
+├── sponsor/                # Alipay.webp, WeChat.webp（对应 data/sponsor.json 的 qrcodes）
+└── album/                  # 相册照片，一个子目录 = 一个相册（目录名 = data/album.json 的 id）
+    ├── ancient-town/       # 「正定古城」
+    ├── night-market/       # 「正定夜市」
+    ├── campus-scenery/     # 「校园风光」
+    ├── eggy/               # 「蛋仔-嘎达嘎达」
+    ├── east-lake/          # 「东湖景色」
+    ├── food/               # 「美食/小馋猫」
+    └── game/               # 「游戏瞬间」（2026/12/6 新增）
 ```
 
 **关键点**：
 
-- **相册实际没有 `cover.*`**：6 个相册都只有编号图。`findCover()` 是**三级降级**：先探测 `cover.*` → 没有则取第一张照片 `1.webp` 作为封面 → 连第一张都没有才返回空串，交给 `gallery.svg` 占位。想给相册单独设置封面，往该目录放 `cover.webp` 即可，**无需改代码**。
-- **相册照片必须从 `1` 开始连续编号**（见 `铁律-README.md` 第 4 条）。
+- **相册照片全部从图床拉取**：`album-photos.js` 调 `/api/imgbed/list` 一次性拿到 `/album` 目录树，`findCover()` 直接取该相册**第一张编号图**作封面（已无 `cover.*` 探测逻辑）；相册里一张都没有才返回空串，交给 `https://fileassets.us.ci/file/icons/gallery.svg` 占位。
+- **`data/album.json` 现有 7 个相册**（含新增 `game`），`id` 与图床 `/album` 子目录同名；图床出现但 JSON 未声明的目录会**自动补一张卡片**（title 用 `path`）。
+- **相册照片必须从 `1` 开始连续编号**（见 `铁律-README.md` 第 4 条），排序按文件名数字升序（`filenameNumber()`，`12.webp` → 12）。
 
-**页脚社交图标（6 页 × 6 个，顺序固定）**：
+**页脚社交图标（7 页 × 6 个，顺序固定，图标源指向图床 `/icons`）**：
 
 | 顺序 | 图标 | 链接（博客页内写法） | 类型 |
 |---|---|---|---|
@@ -193,7 +213,7 @@
 | 文件 | 作用 |
 |---|---|
 | `config.yml` | CMS 核心配置：后端、媒体目录、集合与 singleton |
-| `index.html` | CMS 入口页：加载 CDN 脚本 + CSS 隐藏媒体库 + 注册自定义页 |
+| `index.html` | CMS 入口页：加载 CDN 脚本 + CSS 隐藏媒体库 + 移动端编辑器修复（23 条规则）+ 注册自定义页 |
 | `comments.html` / `comments.css` / `comments.js` | 「留言审核」自定义页（依赖下方 `functions/`） |
 
 ### 9.2 `config.yml` 要点
@@ -204,7 +224,7 @@
 | `media_folder` | `static/uploads` | 上传图片保存到仓库此目录（`public_folder: /static/uploads`） |
 | `media_libraries.stock_assets.providers` | `[]` | 禁用内置股票图库（Unsplash 等） |
 | `collections.posts` | `hide: true` + `create: false` | 占位集合，满足「至少一个集合可见」校验；同时禁用新建 |
-| `singletons` | 7 个：`site / home / about / projects / album / contact / sponsor` | 字段与 `data/*.json` 一一对应，全站文案后台可改 |
+| `singletons` | 8 个：`site / home / about / archive / projects / album / contact / sponsor` | 字段与 `data/*.json` 一一对应，全站文案后台可改 |
 
 > ⚠️ `singletons` 的字段层级必须与 `data/*.json` 的包裹键完全一致（如 `data/about.json` 顶层是 `{about: {...}}`，singleton 里就对应一个 `name: about` 的 object 字段）。改 JSON 结构时必须同步改 `config.yml`，否则后台保存会写坏数据结构。
 > ⚠️ 后台修改文案并保存 → 直接 commit 到 GitHub main → 触发自动部署，站点即时更新（见 §11）。
@@ -242,6 +262,22 @@ head.appendChild(el("span", "comment-email", "来源: " + pageSource));
 ```
 
 > ⚠️ 只是改**显示文案**，数据对象里的 `page_slug` 字段名不能改（后台 API 与数据库都依赖它）。
+
+### 9.5 移动端编辑器修复（`index.html` 的 `@media (max-width: 768px)`）
+
+Sveltia CMS 的 Markdown/Lexical 编辑器在手机端会出现**横向溢出、与上方字段错位、工具栏右侧留白**等问题，`index.html` 内联了 **23 条规则**兜底。根因与对策：
+
+| 问题 | 根因 | 对策（规则号） |
+|---|---|---|
+| 编辑器把整页拉宽 | CodeMirror 内容 `white-space: pre` 不换行，长 URL/文本撑破视口 | 第 10、16、18 条：`.cm-content` / `.lexical-root` / `[contenteditable]` 改 `white-space: pre-wrap` + `word-wrap: break-word` + `word-break: break-all` |
+| 输入框撑破屏幕 | Sveltia 内置 CSS 变量给文本框设了最小宽度 | 第 7 条：`:root` 上 `--sui-textbox-multiline-min-width` / `--sui-textbox-singleline-min-width` 归零；第 5、8 条配合 `min-width: 0` + `width: 100%` |
+| 编辑器右侧不填满 | 多层包裹层残留 `margin-right` / `padding-right` | 第 11–15、17、19 条：`.field-wrapper` / `.text-editor` / `[class*="toolbar"]` 全部 `width: 100%`、右侧边距清零 |
+| 与上方「正文」标题错位 | 包裹层自带左右边距 | 第 17 条「地毯式清零」：markdown 字段下所有包裹层 `margin/padding: 0`、`border: none`；第 18 条只保留输入区内部 16px 留白 |
+| 工具栏右侧突兀空白 | 工具栏里有 `.sui.spacer` 弹簧占位符撑出空白 | 第 22 条隐藏 `[role="separator"]` 与 `.sui.spacer`；第 20、21 条重置 `gap: 4px` + `row-gap: 8px` + `flex-wrap: wrap` |
+| Markdown 切换按钮飘在中间 | 默认布局未把切换按钮推到最右 | 第 23 条 `button[aria-label*="Markdown"]` 设 `margin-left: auto` 推到最右侧 |
+| 手机端右侧预览挤占编辑区 | 分屏双栏在窄屏放不下 | 第 1–4 条：`.pane-wrapper` 纵向堆叠、第 2 个面板（预览）`display: none`、编辑区 `overflow-x: hidden` 横向截断 |
+
+> ⚠️ Sveltia 组件类名是**动态生成的**（哈希后缀），精准选择器会失效，因此大量采用 `[class*="toolbar"]`、`[class*="editor"]` 这类**属性子串匹配**兜底，并一律 `!important` 覆盖内置样式。修改时要保持这一策略，避免改回固定类名。
 
 ## 10. 后端（`functions/` + `migrations/`）
 

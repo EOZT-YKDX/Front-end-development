@@ -3,12 +3,12 @@
 > 覆盖设计 Token、公共五文件差异、loader、注册机制、导航、CDN、脚本顺序。
 > **改这些文件前先读 `铁律-README.md`。**
 >
-> 涉及站点：个人博客 / 前端小游戏 / 前端工具 / 人设测试（下称「四站」）。
+> 涉及站点：个人博客 / 前端游戏 / 前端工具 / 性格测试（下称「四站」）。
 > **登录界面与特效不接入本骨架**，它们各有独立样式。
 
 ## 1. 设计 Token（全部在 `init.css` 的 `:root`）
 
-> **修改影响面：扩散** —— 改 Token 需同步 **4 份** `init.css`（博客多 1 行 `--color-scrim-deep`，人设测试的 `--page-max-width` 不同）。
+> **修改影响面：扩散** —— 改 Token 需同步 **4 份** `init.css`（博客多 1 行 `--color-scrim-deep`，性格测试的 `--page-max-width` 不同）。
 
 Token 按 **11 组**组织：
 
@@ -44,7 +44,7 @@ Token 按 **11 组**组织：
 --space-4 / 6 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 56 / 72
 
 /* 布局 */
---page-max-width: 1350px;       /* ⚠️ 人设测试为 1600px，其余三站 1350px */
+--page-max-width: 1350px;       /* ⚠️ 性格测试为 1600px，其余三站 1350px */
 --page-padding: clamp(20px, 5vw, 72px);
 --nav-height: 68px;             /* ⚠️ JS 也会读这个值做滚动定位 */
 --nav-padding / --nav-links-min-width / --nav-title-max-width
@@ -87,7 +87,7 @@ Token 按 **11 组**组织：
 
 ### 2.1 逐文件对照
 
-| 文件 | 博客 | 游戏 | 工具 | 人设测试 | 版本数 | 实际行数（博客 / 游戏 / 工具 / 人设测试） |
+| 文件 | 博客 | 游戏 | 工具 | 性格测试 | 版本数 | 实际行数（博客 / 游戏 / 工具 / 性格测试） |
 |---|---|---|---|---|---|---|
 | `js/common/loader.js` | A | A | A | A | **1 种**（四站字节完全相同） | 165 / 165 / 165 / 165 |
 | `css/common/loader.css` | B | B | B | B | **1 种**（四站字节完全相同） | 753 / 753 / 753 / 753 |
@@ -95,7 +95,7 @@ Token 按 **11 组**组织：
 | `css/common/nav.css` | F | G | G | G | **2 种** | 571 / 523 / 523 / 523 |
 | `css/common/base.css` | H | I | I | J | **3 种** | 466 / 419 / 419 / 372 |
 
-> 行数为 `Get-Content` 逐行计数口径；MD5 前 8 位：`loader.js` 四站同为 `35F27D3E`，`loader.css` 四站同为 `D9C2EF1C`，可直接整文件复制；`init.css` 博客 `D3BFF6E6` / 游戏·工具 `5B342214` / 人设测试 `D74373C6`；`nav.css` 博客 `727F2CAF` / 其余三站 `EAA59D8E`；`base.css` 博客 `7554F931` / 游戏·工具 `A5F7DC54` / 人设测试 `383438A2`。
+> 行数为 `Get-Content` 逐行计数口径；MD5 前 8 位：`loader.js` 四站同为 `35F27D3E`，`loader.css` 四站同为 `D9C2EF1C`，可直接整文件复制；`init.css` 博客 `D3BFF6E6` / 游戏·工具 `5B342214` / 性格测试 `D74373C6`；`nav.css` 博客 `727F2CAF` / 其余三站 `EAA59D8E`；`base.css` 博客 `7554F931` / 游戏·工具 `A5F7DC54` / 性格测试 `383438A2`。
 
 ### 2.2 各版本的实际差异
 
@@ -103,26 +103,26 @@ Token 按 **11 组**组织：
 |---|---|---|
 | `init.css` | C（博客） | 比 D 多 1 行 `--color-scrim-deep: rgba(0,0,0,0.92)`；`--page-max-width: 1350px` |
 | `init.css` | D（游戏 / 工具） | 无 `--color-scrim-deep`；`--page-max-width: 1350px` |
-| `init.css` | E（人设测试） | 无 `--color-scrim-deep`；**`--page-max-width: 1600px`**（正文更宽，容纳 12 维雷达图） |
+| `init.css` | E（性格测试） | 无 `--color-scrim-deep`；**`--page-max-width: 1600px`**（正文更宽，容纳多维雷达图：Cati 8 / MBTI 4 / 情感人设 12） |
 | `nav.css` | F（博客） | 抽屉条目用 `.mobile-nav-list` + 发丝线视觉语言；`.nav-toast` 有完整终端提示卡片样式（移动端上滑移出） |
-| `nav.css` | G（游戏 / 工具 / 人设测试） | 抽屉条目样式更紧凑。`.nav-toast` **样式定义仍在**（11 处，子类 `-bar` / `-dots` / `-label` / `-body` / `-prompt` / `-text` 齐全），但**定位是右上角、`transform: translateX(100%)` 从右侧滑入**，且**没有任何 JS 会创建这个节点**——属继承来的未启用样式。 |
+| `nav.css` | G（游戏 / 工具 / 性格测试） | 抽屉条目样式更紧凑。`.nav-toast` **样式定义仍在**（11 处，子类 `-bar` / `-dots` / `-label` / `-body` / `-prompt` / `-text` 齐全），但**定位是右上角、`transform: translateX(100%)` 从右侧滑入**，且**没有任何 JS 会创建这个节点**——属继承来的未启用样式。 |
 | `base.css` | H（博客） | 作品网格 + 页脚（**含 `.footer-links` / `.footer-links-grid` / `.footer-link` 站内导航链接组**，L204–L252）+ 响应式 + 聚光灯卡片。**466 行** |
 | `base.css` | I（游戏 / 工具） | 作品网格 + 页脚（**无 `.footer-links` 链接组**）+ 响应式 + 聚光灯卡片。**419 行** |
-| `base.css` | J（人设测试） | 作品网格 + 页脚 + 响应式，**没有聚光灯卡片段**（`spotlight` 出现 0 次）。**372 行** |
+| `base.css` | J（性格测试） | 作品网格 + 页脚 + 响应式，**没有聚光灯卡片段**（`spotlight` 出现 0 次）。**372 行** |
 
 > `base.css` / `nav.css` / `init.css` 的行数差是**可精确对账**的（以游戏/工具版为基准）：
 > - 博客 466 = 419 **+ 47 行**，全部是插入，共 3 段：L75 单行 `margin-bottom: var(--space-24)`；L204–L213 的 10 行（`.footer-links` / `.footer-links-label,`）；L217–L252 的 36 行（`.footer-links-grid` / `.footer-link` / `:hover` / `[aria-current="page"]`）。三段合起来即 `.footer-links` 链接组，区间写作 L204–L252。
 > - 另有 **2 处同行替换**（不影响行数）：L73 注释由「`/* 边距 */`」改为「`/* 边距：下方预留与详情入口的最小间距 */`」；L94/L95 的 `.project-more` 的 `margin-top` 由 `var(--space-24)` 改为 `auto`。这两处是**改内容不改行数**，不能计入加减法。
-> - 人设测试 372 = 419 **− 47 行**，是**整段删除**「聚光灯卡片」（L366–L412，含段内自带的 `prefers-reduced-motion` 块）；前 365 行与后 7 行（L413–L419 → L366–L372）与游戏版逐行相同。
-> - `nav.css`：博客 571 = 游戏/工具/人设测试 523 **+ 48 行**。差异集中在 `.nav-toast` 段（博客改为**顶部居中悬浮**：`top: calc(20px + env(safe-area-inset-top))` + `left: 50%` + `z-index: 9999`，而 G 版是**右上角贴边**：`top: var(--nav-height)` + `right: 0` + `z-index: 120`），以及移动端断点内为 toast 追加的 `max-width` / 隐藏态上移 / `nowrap` 等 29 行（L542–L570）。
-> - `init.css`：博客 179 = 其余三站 178 **+ 1 行**（`--color-scrim-deep: rgba(0,0,0,0.92)`）；人设测试与游戏/工具**行数相同但内容不同**（`--page-max-width` 由 `1350px` 改为 `1600px`），所以仍是 3 个版本。
+> - 性格测试 372 = 419 **− 47 行**，是**整段删除**「聚光灯卡片」（L366–L412，含段内自带的 `prefers-reduced-motion` 块）；前 365 行与后 7 行（L413–L419 → L366–L372）与游戏版逐行相同。
+> - `nav.css`：博客 571 = 游戏/工具/性格测试 523 **+ 48 行**。差异集中在 `.nav-toast` 段（博客改为**顶部居中悬浮**：`top: calc(20px + env(safe-area-inset-top))` + `left: 50%` + `z-index: 9999`，而 G 版是**右上角贴边**：`top: var(--nav-height)` + `right: 0` + `z-index: 120`），以及移动端断点内为 toast 追加的 `max-width` / 隐藏态上移 / `nowrap` 等 29 行（L542–L570）。
+> - `init.css`：博客 179 = 其余三站 178 **+ 1 行**（`--color-scrim-deep: rgba(0,0,0,0.92)`）；性格测试与游戏/工具**行数相同但内容不同**（`--page-max-width` 由 `1350px` 改为 `1600px`），所以仍是 3 个版本。
 > - 校验方法：`Get-FileHash <路径> -Algorithm MD5`。四份 `loader.js` / `loader.css` 哈希一致即可整文件复制；其余三个文件**必须按版本判断**。
 
 **操作含义**：
 
-- 改 Token 数值 → 改 **4 份** `init.css`（博客那份别覆盖丢 `--color-scrim-deep`；人设测试那份别覆盖丢 1600px）。
-- 改导航/抽屉样式 → 博客一份、游戏+工具+人设测试共用另一份，共 **2 种版本**。
-- 改 `base.css` → **3 种版本**：博客多 `.footer-links` 组、人设测试少「聚光灯卡片」段。**不要把博客的 `base.css` 直接覆盖到其余三站**，会带入 `footer-links` 样式；也不要把人设测试的覆盖回游戏/工具，会丢掉聚光灯效果。
+- 改 Token 数值 → 改 **4 份** `init.css`（博客那份别覆盖丢 `--color-scrim-deep`；性格测试那份别覆盖丢 1600px）。
+- 改导航/抽屉样式 → 博客一份、游戏+工具+性格测试共用另一份，共 **2 种版本**。
+- 改 `base.css` → **3 种版本**：博客多 `.footer-links` 组、性格测试少「聚光灯卡片」段。**不要把博客的 `base.css` 直接覆盖到其余三站**，会带入 `footer-links` 样式；也不要把性格测试的覆盖回游戏/工具，会丢掉聚光灯效果。
 - 改 `loader.js` / `loader.css` 行为 → 四份字节完全一致，可整文件覆盖，风险最低。
 
 **各项目差异化样式**：
@@ -132,14 +132,14 @@ Token 按 **11 组**组织：
 | 博客 | `static/css/index/home.css` + `static/css/pages/page-*.css`（6 个） | 74–679 |
 | 小游戏 | `static/css/games/games.css`（单文件） | ~1339 |
 | 工具 | `static/css/tools/tools.css`（33 个 `/* ===== 区块 ===== */`） | ~2318 |
-| 人设测试 | `static/css/test/test.css`（13 个 `/* ===== 区块 ===== */`） | ~1633 |
+| 性格测试 | `static/css/test/test.css`（14 个 `/* ===== 区块 ===== */`） | ~1588 |
 
-**人设测试 `test.css` 区块顺序**：
+**性格测试 `test.css` 区块顺序**：
 
 ```
 顶部右侧返回入口 → 测试页返回入口 → 内页首屏 → 内页主体容器 → 空状态/加载失败
 → 测试卡片 → 开场（文案 + 雷达图骨架）→ 答题阶段 → 结果阶段
-→ 结果阶段：内容分析（次要维度折叠面板）→ 结果阶段：十二维占比雷达图
+→ 结果阶段：内容分析（次要维度折叠面板）→ 结果阶段：占比雷达图（维度随类型动态）
 → 历史阶段 → 响应式
 ```
 
@@ -187,7 +187,7 @@ window.__pageLoaderContentReady()  →  放行加载层
 
 **`App` 对外成员（四者不完全一致）**：
 
-| 成员 | 博客 `PageApp` | 游戏 `GameApp` | 工具 `ToolApp` | 人设测试 `TestApp` |
+| 成员 | 博客 `PageApp` | 游戏 `GameApp` | 工具 `ToolApp` | 性格测试 `TestApp` |
 |---|---|---|---|---|
 | `siteUrl` / `pageUrl` / `page` | ✅ | ✅ | ✅ | ✅ |
 | `setText(el, str)` | ✅ | ✅ | ✅ | ✅ |
@@ -229,9 +229,9 @@ HTML 解析 → loader.js 立即加 is-loading（锁滚动）
                    window.__pageLoaderContentReady()（后放行加载层）
 ```
 
-**顺序的意义**：交互绑定必须在加载层放行**之前**完成，否则用户可能在交互未绑定的瞬间点到卡片。游戏页、工具页、人设测试页都把 `__xxxPageReady` 放在 `__pageLoaderContentReady` 之前，**新增页面时要保持这个顺序**。
+**顺序的意义**：交互绑定必须在加载层放行**之前**完成，否则用户可能在交互未绑定的瞬间点到卡片。游戏页、工具页、性格测试页都把 `__xxxPageReady` 放在 `__pageLoaderContentReady` 之前，**新增页面时要保持这个顺序**。
 
-**人设测试的额外一步**：`page-test.js` 在 `App.register("test", ...)` 里只做两件事——`App.renderHead(test)` 与 `App.testData = test`，**不构建任何 DOM**。真正的答题 UI 由 `test.js` 在 `__testPageReady` 之后接管。因此人设测试的「渲染」与「交互」边界比其他三站更彻底。
+**性格测试的额外一步**：`page-test.js` 在 `App.register("test", ...)` 里只做两件事——`App.renderHead(test)` 与 `App.testData = test`，**不构建任何 DOM**。真正的答题 UI 由 `test.js` 在 `__testPageReady` 之后接管。因此性格测试的「渲染」与「交互」边界比其他三站更彻底。
 
 ## 5. 导航栏与移动端抽屉
 
@@ -240,7 +240,7 @@ HTML 解析 → loader.js 立即加 is-loading（锁滚动）
 | 博客 | `static/js/common/nav.js`（独立文件，逻辑最全；含 toast 提示卡片） |
 | 小游戏 | `static/js/games/games.js` |
 | 工具 | `static/js/tools/tools.js` |
-| 人设测试 | 无抽屉与搜索（单页四视图切换，无导航链接需要折叠） |
+| 性格测试 | 无抽屉与搜索（单页四视图切换，无导航链接需要折叠） |
 
 **博客 `nav.js` 关键函数**：
 
@@ -275,11 +275,11 @@ HTML 解析 → loader.js 立即加 is-loading（锁滚动）
 | 博客 | `static/js/common/nav.js` | 仅 `.site-nav` |
 | 小游戏 | `static/js/common/game-common.js` | `.site-nav` + `#searchPanel` |
 | 工具 | `static/js/common/page-common.js` | `.site-nav` + `#searchPanel` |
-| 人设测试 | `static/js/common/test-common.js` | 仅 `.site-nav` |
+| 性格测试 | `static/js/common/test-common.js` | 仅 `.site-nav` |
 
 **判定逻辑（四份一致，写法略有差异）**：`threshold = 6`；`scrollY <= nav.offsetHeight * 2` 时**强制显示**（贴近页顶）；`delta > 6` 隐藏、`delta < -6` 显示；用 `requestAnimationFrame` + `ticking` 标志节流，`addEventListener("scroll", …, { passive: true })`。
 
-> 差异点：博客 `nav.js` 直接 `nav.classList.add/remove("is-scroll-hidden")`；游戏/工具/人设测试用统一的 `setScrollHidden(hidden)` 辅助函数（游戏与工具版在该函数里同时 toggle `#searchPanel`，人设测试版只 toggle `.site-nav`）。**判定条件、阈值、节流方式完全相同，但源码不字节相同**，跨站覆盖时仍要人工比对。
+> 差异点：博客 `nav.js` 直接 `nav.classList.add/remove("is-scroll-hidden")`；游戏/工具/性格测试用统一的 `setScrollHidden(hidden)` 辅助函数（游戏与工具版在该函数里同时 toggle `#searchPanel`，性格测试版只 toggle `.site-nav`）。**判定条件、阈值、节流方式完全相同，但源码不字节相同**，跨站覆盖时仍要人工比对。
 
 **CSS 两处配合**：
 
@@ -331,15 +331,15 @@ if (typeof marked === "undefined" || typeof DOMPurify === "undefined") {
 | **博客首页** | `loader.js` → `nav.js` → `index/main.js` | 首页**不注册** `PageApp`，只有 3 个脚本 |
 | **小游戏** | `loader.js`（body 顶部）→ 底部：`game-common.js` → `page-games.js` → `games.js` → `page.js` | **`games.js` 在 `page.js` 之前**（与博客相反） |
 | **工具** | 6 个 CDN 库 → `tools-common.js` → 11 个 `tools-<名>.js` → `tools.js` → `page-common.js` → `page-tools.js` → `page.js` | **`page-common.js` 在 `tools.js` 之后**（与博客相反） |
-| **人设测试** | `loader.js`（body 顶部）→ 底部：`test-common.js` → `test.js` → `page-test.js` → `page.js` | `test-common.js` 最先（`test.js` 与 `page-test.js` 都在加载期取 `window.TestApp`）；**`page-test.js` 必须在 `page.js` 之前** |
+| **性格测试** | `loader.js`（body 顶部）→ 底部：`test-common.js` → `test.js` → `page-test.js` → `page.js` | `test-common.js` 最先（`test.js` 与 `page-test.js` 都在加载期取 `window.TestApp`）；**`page-test.js` 必须在 `page.js` 之前** |
 
 **共同规律**：数据渲染模块（`page-<名>.js`）必须在 `page.js` 之前（它要先 `register`），**`page.js` 永远最后一个**。
 
 **为什么顺序不同**（理解后可避免误改）：
 
 - `games.js` / `tools.js` 只在**运行时**访问 `GameApp` / `ToolApp`，不在加载期解引用，因此 `page-common.js` 可以放在它们之后。
-- 博客内页与人设测试的 `page-<名>.js` 在加载期就调用 `App.register`，所以必须等公共 JS 先定义。
-- 人设测试的 `test.js` 在加载期就写 `const App = window.TestApp; if (!App) return;`，因此 **`test-common.js` 必须排在 `test.js` 之前**，否则整个答题逻辑静默失效（无报错）。
+- 博客内页与性格测试的 `page-<名>.js` 在加载期就调用 `App.register`，所以必须等公共 JS 先定义。
+- 性格测试的 `test.js` 在加载期就写 `const App = window.TestApp; if (!App) return;`，因此 **`test-common.js` 必须排在 `test.js` 之前**，否则整个答题逻辑静默失效（无报错）。
 
 ## 8. 特效目录（不接入骨架）
 

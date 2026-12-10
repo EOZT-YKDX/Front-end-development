@@ -1,4 +1,4 @@
-# 前端开发 · 前端小游戏
+# 前端开发 · 前端游戏
 
 > 改小游戏前先读 `铁律-README.md`。跨项目共享内容见 `公共骨架-README.md`。
 
@@ -234,7 +234,7 @@ function loop(timestamp) {
 ## 6. 小游戏相关静态资源
 
 ```
-前端小游戏/static/img/
+前端游戏/static/img/
 ├── mambo/                 # 1.webp … 10.webp（10 个水果等级）+ cry.webp + like.webp（表情弹窗），共 12 个文件
 ├── avatar/                # avatar.png, avatar.webp
 └── icons/                 # gallery.svg, github.svg, mail.svg, qq.svg, wechat.svg, douyin.svg, bilibili.svg
@@ -242,7 +242,7 @@ function loop(timestamp) {
 
 **关键点**：
 
-- **合成曼波水果图路径**：`前端小游戏/static/img/mambo/`，`config.js` 里写 `IMAGE_DIR = '../../static/img/mambo'`（相对 `games/mambo/` 解析）。**移动该目录必须同步改这一行**。
+- **合成曼波水果图路径**：`前端游戏/static/img/mambo/`，`config.js` 里写 `IMAGE_DIR = '../../static/img/mambo'`（相对 `games/mambo/` 解析）。**移动该目录必须同步改这一行**。
 - `cry.webp` / `like.webp` 与水果编号图同目录，所以 `PROBE_MAX_INDEX = 30` 的探测不会误把它们当水果（探测只拼 `1.webp` 这种纯数字名）。
 
 ## 7. 部署相关文件
