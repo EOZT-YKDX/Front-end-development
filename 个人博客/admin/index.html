@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Manager</title>
+    <style>
+      /* ================================================================
+         隐藏 Sveltia CMS 自带的「媒体库 / 资源」功能
+         本项目已通过 iframe 接入外部图床，为避免误把图片上传到 GitHub
+         仓库，这里用 CSS 隐藏所有内置媒体库入口。
+
+         说明：Sveltia CMS 的导航与按钮由 @sveltia/ui 组件渲染，按钮会
+         自动带上 aria-label / data-label 属性，因此用属性选择器即可精准
+         匹配。CSS 是全局生效的，会作用于 CMS 初始化后才动态创建的节点，
+         配合 !important 覆盖组件样式，无需等待 CMS 初始化完成。
+         ================================================================ */
+
+      /* 1. 左侧导航栏的「资源 Assets」菜单项
+            （兜底 a[href*="/assets"]：旧版本可能渲染为 <a> 链接） */
+      a[href*="/assets"],
+      button[aria-label="Assets"],
+      button[data-label="Assets"],
+      button[aria-label="资源"],
+      button[data-label="资源"],
+      button[aria-label="媒体"] {
+        display: none !important;
+      }
+
+      /* 1.5 隐藏右上角「+」按钮。
+             Sveltia CMS 的「+」按钮 aria-label 为「创建条目或资源 / Create Entry
+             or Assets」；即使所有集合都设为 create: false，它仍会渲染（只是
+             disabled 状态），因此必须用 CSS 隐藏。隐藏后其弹出菜单里的「资源」
+             入口也随之不可访问。 */
+      button[aria-label="创建条目或资源"],
+      button[aria-label="Create Entry or Assets"] {
+        display: none !important;
+      }
+
+      /* 2. 内容列表工具栏的「显示/隐藏资源」切换按钮 */
+      button[aria-label="Show Assets"],
+      button[aria-label="Hide Assets"],
+      button[aria-label="显示资源"],
+      button[aria-label="隐藏资源"] {
+        display: none !important;
+      }
+
+      /* 3. 编辑器里图片/文件字段的「浏览 / 粘贴」按钮（内置媒体库的入口） */
+      button[data-label="Browse"],
+      button[data-label="浏览"],
+      button[data-label="Paste"],
+      button[data-label="Paste Image"],
+      button[data-label="粘贴"],
+      button[data-label="粘贴图片"] {
+        display: none !important;
+      }
+
+      /* 4. 媒体库对话框内的「上传新资源」按钮（最后防线，杜绝上传到 GitHub） */
+      button[aria-label="Upload New Assets"],
+      button[data-label="Upload New Assets"],
+      button[aria-label="上传新资源"],
+      button[aria-label="上传新资源"] {
+        display: none !important;
+      }
+    </style>
+
+    <style>
+      @media (max-width: 768px) {
+        /* 1. 强制分屏容器纵向堆叠，并占满剩余高度 */
+        .pane-wrapper {
+          display: flex !important;
+          flex-direction: column !important;
+          height: 100% !important;
+          overflow: hidden !important;
+        }
+
+        /* 2. 面板占满全宽 */
+        .pane-wrapper > .pane {
+          width: 100% !important;
+          min-width: 100% !important;
+          max-width: 100vw !important;
+          flex: 1 !important;
+          height: 100% !important;
+          overflow: hidden !important;
+        }
+
+        /* 3. 手机端直接隐藏第二个面板（右侧预览），让编辑区独享屏幕 */
+        .pane-wrapper > .pane:nth-child(2) {
+          display: none !important;
+        }
+
+        /* 4. 左侧表单滚动区：纵向滚动 + 横向截断，防止编辑器把页面拉宽 */
+        #first-pane-body {
+          overflow-y: auto !important;
+          overflow-x: hidden !important;
+          max-width: 100vw !important;
+          height: calc(100vh - 112px) !important; /* 减去顶部保存栏和底部导航栏的高度 */
+          padding-bottom: 32px !important; /* 留出底部呼吸空间 */
+        }
+
+        /* 5. 强制所有输入框宽度自适应，防止撑破屏幕 */
+        input, textarea, select, .sui .text-input {
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+          min-width: 0 !important;
+        }
+
+        /* 6. 让工具栏操作按钮允许换行，防止拥挤 */
+        .sui.toolbar .inner {
+          flex-wrap: wrap !important;
+          row-gap: 4px !important;
+        }
+
+        /* 7. 解除 Sveltia 内置多行/单行文本框的最小宽度限制（根治撑爆屏幕的元凶） */
+        :root, :host {
+          --sui-textbox-multiline-min-width: 0 !important;
+          --sui-textbox-singleline-min-width: 0 !important;
+        }
+
+        /* 8. 暴力重置编辑器及其所有父级容器的宽度限制，全部 100% 自适应 */
+        .cm-editor,
+        [class*="cm-editor"],
+        [class*="editor"],
+        [class*="codemirror"] *,
+        .ProseMirror,
+        .field-wrapper,
+        .sui .field {
+          min-width: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+        }
+
+        /* 9. 工具栏/工具条强制换行，防止溢出 */
+        [class*="toolbar"] {
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+          flex-wrap: wrap !important;
+        }
+
+        /* 10. 文本输入区强制换行并约束宽度 */
+        [contenteditable="true"],
+        .cm-content,
+        .cm-line {
+          min-width: 0 !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+          white-space: pre-wrap !important;
+          word-wrap: break-word !important;
+          word-break: break-all !important;
+        }
+
+        /* 11. 编辑器最外层包裹容器占满 100% 宽度，消除右侧多余边距 */
+        .sui .field:has(.cm-editor) > div,
+        .sui .field:has([class*="editor"]) > div {
+          width: 100% !important;
+          max-width: 100% !important;
+          padding-right: 0 !important;
+          margin-right: 0 !important;
+          box-sizing: border-box !important;
+        }
+
+        /* 12. 编辑器本体（CodeMirror 等）撑满父容器 */
+        .cm-editor,
+        [class*="cm-editor"],
+        [class*="editor"] {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-right: 0 !important;
+          box-sizing: border-box !important;
+          flex: 1 1 auto !important;
+        }
+
+        /* 13. 工具栏与输入区也填满，不留死角 */
+        .cm-toolbar,
+        [class*="toolbar"],
+        .cm-content,
+        [contenteditable="true"] {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-right: 0 !important;
+          box-sizing: border-box !important;
+        }
+
+        /* 14. 正文编辑器（Lexical）外层容器撑满并清除右侧多余边距 */
+        .sui .field[data-field-type="markdown"] > .field-wrapper,
+        .sui .field[data-field-type="markdown"] .svelte-duifo7,
+        .sui .text-editor {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-right: 0 !important;
+          padding-right: 0 !important;
+          box-sizing: border-box !important;
+        }
+
+        /* 15. 编辑器工具栏完全撑满 */
+        .sui .text-editor [class*="toolbar"] {
+          width: 100% !important;
+          max-width: 100% !important;
+          box-sizing: border-box !important;
+        }
+
+        /* 16. Lexical 文本输入区撑满，右侧留 16px 呼吸感但背景填满 */
+        .sui .text-editor .lexical-root {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-right: 0 !important;
+          box-sizing: border-box !important;
+          padding-right: 16px !important;
+          white-space: pre-wrap !important;
+          word-wrap: break-word !important;
+          word-break: break-all !important;
+        }
+
+        /* 17. 地毯式清零：markdown 字段下所有包裹层的左右 margin/padding 全部废掉 */
+        section[data-field-type="markdown"] .field-wrapper,
+        section[data-field-type="markdown"] .field-wrapper > div,
+        section[data-field-type="markdown"] .wrapper,
+        section[data-field-type="markdown"] .sui.text-editor {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+          box-sizing: border-box !important;
+          border: none !important;
+        }
+
+        /* 18. 输入区撑满，仅保留合理的内部文字留白 */
+        section[data-field-type="markdown"] .lexical-root,
+        section[data-field-type="markdown"] [contenteditable="true"] {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin: 0 !important;
+          padding: 16px !important;
+          box-sizing: border-box !important;
+          white-space: pre-wrap !important;
+          word-wrap: break-word !important;
+        }
+
+        /* 19. 工具栏完全撑满，不留死角 */
+        section[data-field-type="markdown"] [class*="toolbar"] {
+          width: 100% !important;
+          max-width: 100% !important;
+          padding-left: 8px !important;
+          padding-right: 8px !important;
+          box-sizing: border-box !important;
+        }
+
+        /* 20. 重置正文编辑器内部的工具栏布局 */
+        section[data-field-type="markdown"] [class*="toolbar"] {
+          padding: 4px 8px !important;
+          flex-wrap: wrap !important;
+          justify-content: flex-start !important;
+          row-gap: 8px !important;
+        }
+
+        /* 21. 修复内部包裹层，消除 1 号框的奇怪留白 */
+        section[data-field-type="markdown"] [class*="toolbar"] .inner {
+          display: flex !important;
+          flex-wrap: wrap !important;
+          align-items: center !important;
+          gap: 4px !important;
+          width: 100% !important;
+        }
+
+        /* 22. 隐藏多余的分割线和弹簧占位符 */
+        section[data-field-type="markdown"] [class*="toolbar"] [role="separator"] {
+          display: none !important;
+        }
+        section[data-field-type="markdown"] [class*="toolbar"] .sui.spacer {
+          display: none !important;
+        }
+
+        /* 23. 把 Markdown 切换按钮推到最右侧 */
+        section[data-field-type="markdown"] [class*="toolbar"] button[aria-label*="Markdown"],
+        section[data-field-type="markdown"] [class*="toolbar"] button:last-child {
+          margin-left: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script data-cfasync="false" src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script>
+      CMS.registerCustomPage({
+        id: 'comments-review',
+        label: '留言审核',
+        icon: 'comment',
+        url: '/admin/comments.html',
+      });
+
+      CMS.registerCustomPage({
+        id: 'file-assets',
+        label: '文件管理',
+        icon: 'folder',
+        url: 'https://fileassets.us.ci/dashboard',
+      });
+    </script>
+
+  </body>
+</html>
