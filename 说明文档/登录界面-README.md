@@ -40,8 +40,7 @@
 Flask版/
 ├── src/
 │   ├── __init__.py       # 空文件
-│   ├── app.py            # Flask 应用
-│   └── email_service.py  # 独立脚本：163 SMTP 发信
+│   └── app.py            # Flask 应用
 ├── templates/ (index.html, register.html, forget_password.html)
 └── static/ (card_form.js, general.css, index.css, register.css, forget_password.css, img/)
 ```
@@ -58,19 +57,7 @@ Flask版/
 
 **模板静态资源**：统一用 `{{ url_for('static', filename='...') }}`（与原版的相对路径写法不同，改动时注意区分）。
 
-**`email_service.py` 详情**（**模块级直接执行，`import` 即发信**，没有函数包裹）：
-
-| 常量 | 值 |
-|---|---|
-| `smtp_server` / `smtp_port` | `smtp.163.com` / `465`（`SMTP_SSL`） |
-| `sender_email` | `A7585483@163.com` |
-| `sender_password` | 163 授权码（**硬编码**） |
-| `receiver_email` | `1204894029@qq.com` |
-| `Subject` / `body` | `测试邮件AAA` / `这是一封测试邮件`（均为**测试用占位内容**，未接验证码逻辑） |
-
-> ⚠️ **安全提示**：`sender_password` 在 `email_service.py` 里出现两次（顶部第 8 行注释 + 实际赋值）。若要提交到公开仓库，应先改为环境变量读取并到 163 邮箱后台**撤销/重置**该授权码。
->
-> ⚠️ **与 `app.py` 没有任何关联**：`app.py` 里没有 `import email_service`，所以「获取验证码」按钮实际不会触发发信。要接上需自行在 `/register` 或新路由里调用（并先把它改成函数）。
+> ✅ **`email_service.py` 已移除（2026-12-10）**：原文件硬编码 163 授权码且 `import` 即发信，已在 163 后台重置授权码并删除该文件。若以后需要发信，改为函数包裹 + 环境变量读取（如 `os.environ.get("SMTP_PASSWORD")`），禁止写死。
 
 ## 3. 登录界面相关静态资源
 

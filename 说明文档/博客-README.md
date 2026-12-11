@@ -289,16 +289,18 @@ Sveltia CMS 的 Markdown/Lexical 编辑器在手机端会出现**横向溢出、
 |---|---|---|---|
 | `/api/comments` | GET | 公开 | 按 `?page=` 返回已审核留言（脱敏，不含 email / ip） |
 | `/api/comments` | POST | 公开 | 提交留言（蜜罐 + Turnstile + 限流，默认 `pending`） |
-| `/api/admin/comments` | GET | Access | 按 `?status=` 列留言（`pending/approved/spam/all`） |
-| `/api/admin/comments/:id/approve` | POST | Access | 通过 |
-| `/api/admin/comments/:id/spam` | POST | Access | 标垃圾 |
-| `/api/admin/comments/:id` | DELETE | Access | 删除 |
+| `/api/admin/comments` | GET | Access + 口令 | 按 `?status=` 列留言（`pending/approved/spam/all`） |
+| `/api/admin/comments/:id/approve` | POST | Access + 口令 | 通过 |
+| `/api/admin/comments/:id/spam` | POST | Access + 口令 | 标垃圾 |
+| `/api/admin/comments/:id` | DELETE | Access + 口令 | 删除 |
 | `/api/imgbed/list` | GET | 公开 | 图床文件列表代理（白名单目录） |
+
+> 🔒 后台 `/api/admin/*` 现为**双重保护**：Cloudflare Access（网络层，控制台配置）+ [admin/_middleware.js](file:///c:/programming/Python-Project/Project/前端开发/个人博客/functions/api/admin/_middleware.js) 口令校验（代码级，复用 `ADMIN_PASSWORD` 环境变量，与图床同款）。Access 漏配时，口令兜底仍会拦住未授权请求；前端在会话内暂存口令、401 时回到解锁界面。建议两层都启用。
 
 ### 10.2 留言提交链路（联系页留言板）
 
 1. `contact.html` 引入 Turnstile（`render=explicit`）；`page-contact.js` 轮询 `window.turnstile` 就绪后挂载验证组件
-2. 用户提交 → `POST /api/comments`，服务端独立校验 Turnstile（不信任前端）、蜜罐字段、D1 固定窗口限流（每 IP 每 60 秒最多 3 次）
+2. 用户提交 → `POST /api/comments`，服务端先做**写入侧净化**（`sanitizeText` 去除控制字符与 HTML 标签），再独立校验 Turnstile（不信任前端）、蜜罐字段、D1 固定窗口限流（每 IP 每 60 秒最多 3 次）
 3. 新留言 `status = pending`，等后台「留言审核」通过后才在联系页展示
 
 ### 10.3 图床代理（`api/imgbed/list.js`）
@@ -306,6 +308,30 @@ Sveltia CMS 的 Markdown/Lexical 编辑器在手机端会出现**横向溢出、
 - 携带服务端 `IMGBED_API_TOKEN` 拉取外部图床文件树，拼成同源直链 `https://fileassets.us.ci/file/<fullId>`
 - `?dir=` 白名单仅 `/album /avatar /icons /sponsor`，缺省回退 `/album`
 - 只读接口，供公开页面（相册等）使用
+
+### 10.4 D1 数据访问规则（最小 schema 与查询清单）
+
+`comments` / `rate_limits` 两张表的字段可读性与状态展示规则，**新增/修改路由必须逐条遵守**，不要靠「自觉」：
+
+| 字段 | 公开可读（`/api/comments`） | 后台可读（`/api/admin/comments`） | 说明 |
+|---|---|---|---|
+| `id` | ✅ | ✅ | 整数主键 |
+| `page_slug` | ❌ 仅作 WHERE，不回传 | ✅ | 白名单 `contact` |
+| `nickname` | ✅ | ✅ | ≤50 字，写入侧已净化 |
+| `email` | ❌ | ✅ | 仅后台展示 |
+| `website` | ✅ | ✅ | 仅 `http(s)://` 且不含空白 |
+| `content` | ✅ | ✅ | ≤1000 字，写入侧已净化 |
+| `status` | ❌ 只回 `approved` | ✅ | 仅 `pending / approved / spam` |
+| `ip_hash` | ❌ | ✅ | SHA-256，仅后台 |
+| `created_at` | ✅ | ✅ | ISO 时间 |
+
+**硬性规则**：
+
+1. 公开读路径**必须**硬编码 `WHERE status = 'approved'`，SELECT 列表**不得**包含 `email`、`ip_hash`。
+2. 所有查询**必须** `prepare(...).bind(...)` 传参，禁止字符串拼接用户输入。
+3. `status` 只有三种取值，写入默认 `pending`；后台按 `status` 筛选前必须过 `ALLOWED_STATUS` 白名单集合。
+4. `page_slug` 必须走 `ALLOWED_PAGES` 白名单，非法值统一归为 `contact`，禁止任意页面写入/读取。
+5. `rate_limits` 只由服务端原子 upsert 维护，前端不可直接读写。
 
 ## 11. 部署方式（GitHub 集成自动部署）
 
