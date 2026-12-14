@@ -12,4 +12,7 @@ Disallow: /data/
 Disallow: /games/*/js/
 Disallow: /games/*/css/
 
+# Cloudflare Pages 配置文件，不对外提供访问，无需抓取
+Disallow: /_headers
+
 Sitemap: https://games.ykdx.us.ci/sitemap.xml
