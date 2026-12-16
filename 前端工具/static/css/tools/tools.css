@@ -1,0 +1,2318 @@
+/* ========== 右侧按钮组：仅两个图标按钮，不再保留导航链接宽度 ========== */
+.nav-right-content {
+    /* 布局：两个按钮靠右紧排，不再撑开链接区宽度 */
+    justify-content: flex-end;
+
+    /* 大小 */
+    min-width: auto;
+
+    /* 间距 */
+    gap: var(--space-8);
+}
+
+/* ========== 导航图标按钮：搜索 / 菜单 ========== */
+.nav-icon-button {
+    /* 布局 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 大小 */
+    width: var(--space-40);
+    height: var(--space-40);
+    padding: 0;
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline-strong);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-text-soft);
+    cursor: pointer;
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.nav-icon-button:hover,
+.nav-icon-button[aria-expanded="true"] {
+    /* 装饰 */
+    border-color: var(--color-text-muted);
+    color: var(--color-text);
+}
+
+.nav-icon-button svg {
+    /* 大小 */
+    width: var(--space-20);
+    height: var(--space-20);
+}
+
+/* 菜单按钮：三条横杠由 flex 纵向排列 */
+.nav-menu-button {
+    /* 布局 */
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-6);
+}
+
+/* ========== 搜索面板 ========== */
+/* 默认收起，点搜索按钮后展开；与导航栏共用同一套面板语言 */
+.tool-search-panel {
+    /* 定位：紧贴导航栏下沿 */
+    top: var(--nav-height);
+    left: 0;
+    position: fixed;
+
+    /* 层级 */
+    z-index: 99;
+
+    /* 布局 */
+    display: flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-12);
+    padding: var(--space-12) var(--nav-padding);
+
+    /* 大小 */
+    width: 100%;
+
+    /* 装饰 */
+    border-bottom: var(--hairline) solid var(--color-hairline);
+    background-color: var(--color-surface);
+
+    /* 动画：收起时上移隐藏，展开时滑入 */
+    transform: translateY(-100%);
+    opacity: var(--opacity-hidden);
+    pointer-events: none;
+    transition: transform var(--duration-drawer) var(--ease),
+                opacity var(--duration-drawer) var(--ease);
+}
+
+.tool-search-panel.active {
+    /* 装饰 */
+    transform: translateY(0);
+    opacity: var(--opacity-full);
+    pointer-events: auto;
+}
+
+/* 下滑隐藏：随导航栏同步收起，覆盖展开态 */
+.tool-search-panel.is-scroll-hidden {
+    /* 装饰 */
+    transform: translateY(-100%);
+    opacity: var(--opacity-hidden);
+    pointer-events: none;
+}
+
+/* 提示符：等宽小字，与站点其它终端风格提示一致 */
+.tool-search-prompt {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+
+    /* 装饰 */
+    color: var(--color-signal);
+}
+
+.tool-search-prompt svg {
+    /* 布局 */
+    display: block;
+
+    /* 大小 */
+    width: var(--space-16);
+    height: var(--space-16);
+}
+
+.tool-search-input {
+    /* 布局 */
+    flex: 1;
+
+    /* 大小 */
+    min-width: 0;
+    padding: var(--space-8) 0;
+
+    /* 装饰 */
+    border: none;
+    outline: none;
+    background-color: transparent;
+    color: var(--color-text);
+
+    /* 文本 */
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+}
+
+.tool-search-input::placeholder {
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 去掉浏览器自带的搜索框清除按钮，保持视觉统一 */
+.tool-search-input::-webkit-search-cancel-button {
+    /* 装饰 */
+    appearance: none;
+}
+
+/* ========== 工具页返回入口 ========== */
+/* 首屏已移除，此处仅服务工具面板内的「返回工具列表」，样式与个人博客返回入口一致 */
+.tool-back {
+    /* 布局 */
+    display: inline-flex;
+    align-items: center;
+
+    /* 布局：父级为纵向 flex，默认 stretch 会把胶囊拉满整行，这里改为按内容收缩 */
+    align-self: flex-start;
+
+    /* 间距 */
+    gap: var(--space-8);
+
+    /* 边距：预留按钮内边距，并用负外边距抵消，文字仍与下方标签对齐 */
+    margin-bottom: var(--space-24);
+    margin-left: calc(-1 * var(--space-16));
+    padding: var(--space-8) var(--space-16);
+
+    /* 装饰：边框常驻但透明，悬停时只换颜色，避免出现尺寸跳动 */
+    border: var(--hairline) solid transparent;
+    border-radius: var(--radius-pill);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-muted);
+    text-decoration: none;
+
+    /* 动画 */
+    transition: color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.tool-back:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+    color: var(--color-signal);
+}
+
+.tool-back:focus-visible {
+    /* 装饰：键盘聚焦时与悬停保持一致的反馈 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+.tool-back-arrow {
+    /* 装饰 */
+    color: var(--color-text-dim);
+
+    /* 动画 */
+    transition: transform var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.tool-back:hover .tool-back-arrow {
+    /* 装饰 */
+    color: var(--color-signal);
+
+    /* 动画：箭头向左轻移，强化返回方向 */
+    transform: translateX(-3px);
+}
+
+/* ========== 内页首屏：标签 / 标题 / 引言 ========== */
+/* 与个人博客 page-common.css 完全一致：顶部避让固定导航，底部留白供正文衔接 */
+.page-hero {
+    /* 边距：顶部避让固定导航，与首页首屏共用同一份纵向留白；底部留白供正文衔接 */
+    padding: calc(var(--nav-height) + var(--hero-padding-y)) 0 var(--space-40);
+}
+
+/* 首屏返回入口：位于标签上方，点击回到博客作品页 */
+/* 首屏容器是普通块级，行内级按钮会与同为 inline-flex 的标签挤在同一行 */
+.page-hero-back {
+    /* 布局：改为块级独占一行；宽度按内容收缩，避免撑满整行 */
+    display: flex;
+    width: fit-content;
+}
+
+.page-hero-label {
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+.page-title {
+    /* 边距 */
+    margin-top: var(--space-24);
+
+    /* 文本：内页主视觉，比首页首屏小一档，仍随视口变化 */
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 400;
+    letter-spacing: var(--tracking-title);
+    line-height: var(--leading-title);
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+.page-lead {
+    /* 边距 */
+    margin-top: var(--space-32);
+
+    /* 大小：限制行宽，保持易读 */
+    max-width: 720px;
+
+    /* 文本 */
+    font-size: var(--text-lead);
+    font-weight: 400;
+    line-height: var(--leading-lead);
+
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+/* ========== 内页主体容器 ========== */
+/* 与个人博客 page-common.css 完全一致：底部留白交给页脚，避免双层间距 */
+/* 首屏已补回，纵向留白由 .page-hero 负责，主体不再重复避让导航 */
+.page-body {
+    /* 边距 */
+    padding-bottom: 0;
+}
+
+/* ========== 通用区块：仅发丝分隔，与作品页同一骨架 ========== */
+.page-block {
+    /* 布局 */
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: var(--space-40);
+
+    /* 边距 */
+    padding: var(--space-56) 0;
+
+    /* 装饰 */
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+/* 无侧栏区块：内容独占一行 */
+.page-block-single {
+    /* 布局 */
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* 工具列表视图：首屏与工具分类之间不再画分隔线，标题区与工具连成一片 */
+.tool-list-view .page-block {
+    /* 装饰：去掉骨架默认的上发丝线 */
+    border-top: none;
+}
+
+.block-body {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-20);
+
+    /* 大小：允许内部内容收缩，避免溢出 */
+    min-width: 0;
+}
+
+/* ========== 工具分类区块 ========== */
+/* 每个分类独占一块：标题在上，网格在下；区块之间只靠 gap 分隔，不额外画线 */
+.tool-categories {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距：比网格内部间距大一档，让分类边界清晰可辨 */
+    gap: var(--space-56);
+}
+
+/* 单个分类：标题与网格的间距比区块间距小一档，形成层级 */
+.tool-category {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-20);
+
+    /* 大小：允许内部网格收缩，避免溢出 */
+    min-width: 0;
+}
+
+/* 分类标题：等宽小号大写，与卡片类型标签同一套语言 */
+.tool-category-label {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-12);
+
+    /* 边距：底部补一条发丝线，把标题与卡片拉开层次 */
+    padding-bottom: var(--space-12);
+
+    /* 装饰 */
+    border-bottom: var(--hairline) solid var(--color-hairline);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 计数：右侧小字，随标题一起隐藏，不单独占位 */
+.tool-category-count {
+    /* 布局：靠右对齐，与标题文本拉开距离 */
+    margin-left: auto;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰：比标题再暗一档，避免抢走标题的视觉重量 */
+    color: var(--color-text-dim);
+}
+
+/* hidden 属性优先：分类是 flex 容器，不显式覆盖会被 flex 布局压回来 */
+.tool-category[hidden] {
+    /* 布局 */
+    display: none;
+}
+
+/* ========== 工具网格 ========== */
+/* 三列等宽、间距与作品网格同一档；区块本身已提供上下留白，故不再叠加外边距 */
+.tool-grid {
+    /* 布局 */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+
+    /* 间距 */
+    gap: var(--space-32);
+
+    /* 边距 */
+    margin-top: 0;
+}
+
+/* ========== 工具卡片 ========== */
+/* 取自作品卡片的圆角与悬停位移，仅把内边距收小一档，让卡片整体略矮一些 */
+.tool-card {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    /* 边距：比作品卡片小一档，压低卡片高度 */
+    padding: var(--space-24);
+
+    /* 装饰：描边常驻，悬停时只换颜色，避免出现 1px 抖动 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease),
+                transform var(--duration) var(--ease);
+}
+
+.tool-card:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+    background-color: var(--color-surface-lift);
+
+    /* 动画 */
+    transform: translateY(calc(-1 * var(--hairline) * 2));
+}
+
+/* 类型标签：等宽小号大写，与作品卡片的 .project-type 完全一致 */
+.tool-type {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 工具名称：字号与作品卡片的标题完全一致 */
+.tool-name {
+    /* 边距：比作品卡片收紧一档，压低卡片高度 */
+    margin-top: var(--space-20);
+
+    /* 文本 */
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+/* 说明文字：字号、行高与作品卡片的描述一致，仅收紧上方间距 */
+/* 描述文字行数各不相同，这里让它占据剩余空间，使下方元信息、技术栈与入口在各卡片中保持同一水平位置 */
+.tool-desc {
+    /* 布局：吸收卡片多出的高度，撑住下方区块 */
+    flex-grow: 1;
+
+    /* 边距：比作品卡片收紧一档 */
+    margin-top: var(--space-12);
+
+    /* 文本 */
+    font-size: var(--text-row);
+    font-weight: 400;
+    line-height: 1.9;
+
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+/* 元信息：与作品卡片的 .project-meta 完全一致 */
+.tool-meta {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-12);
+
+    /* 边距 */
+    margin-top: var(--space-12);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+.tool-status {
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+/* 已上线状态：比占位状态更亮一档，但不使用强调色，保持克制 */
+.tool-status-ready {
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+/* 技术栈容器：与作品卡片的 .project-stack 一致，与上方元信息留出更明确的空隙 */
+.tool-stack {
+    /* 布局 */
+    display: flex;
+    flex-wrap: wrap;
+
+    /* 间距 */
+    gap: var(--space-8);
+
+    /* 边距：整体下移一档，与上方 BROWSER 状态行拉开距离 */
+    margin-top: var(--space-20);
+}
+
+/* 技术栈标签：与作品卡片的 .stack-chip 完全一致 */
+.stack-chip {
+    /* 边距 */
+    padding: var(--space-6) var(--space-12);
+
+    /* 文本 */
+    font-size: var(--text-row);
+    font-weight: 400;
+    white-space: nowrap;
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-soft);
+}
+
+/* 入口按钮：左边框与卡片内容左边缘对齐，水平内边距收到一档，文字仍与上方 chip 对齐 */
+.tool-more {
+    /* 布局 */
+    display: inline-flex;
+    align-items: center;
+
+    /* 间距 */
+    gap: var(--space-8);
+
+    /* 边距：与上方技术栈留出一档空隙，按钮位置略微下移 */
+    margin-top: var(--space-16);
+    padding: var(--space-8) var(--space-12);
+
+    /* 装饰：边框常驻但透明，悬停时只换颜色，避免出现尺寸跳动 */
+    border: var(--hairline) solid transparent;
+    border-radius: var(--radius-pill);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text);
+    text-decoration: none;
+
+    /* 动画 */
+    transition: color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.tool-card:hover .tool-more {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+}
+
+.tool-card:hover .tool-more:hover {
+    /* 装饰 */
+    border-color: var(--color-signal);
+}
+
+.tool-more:hover {
+    /* 装饰 */
+    color: var(--color-signal);
+}
+
+.tool-more-arrow {
+    /* 装饰 */
+    color: var(--color-text-dim);
+
+    /* 动画 */
+    transition: transform var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.tool-more:hover .tool-more-arrow {
+    /* 装饰 */
+    color: var(--color-signal);
+
+    /* 动画 */
+    transform: translateX(var(--space-4));
+}
+
+/* 未上线的工具：入口不可点击，仅作占位 */
+.tool-more-idle {
+    /* 装饰 */
+    color: var(--color-text-dim);
+    cursor: default;
+}
+
+/* 占位入口不参与悬停反馈，避免看起来可点击 */
+.tool-card:hover .tool-more-idle,
+.tool-more-idle:hover {
+    /* 装饰 */
+    border-color: transparent;
+    color: var(--color-text-dim);
+}
+
+.tool-more-idle:hover .tool-more-arrow {
+    /* 装饰 */
+    color: var(--color-text-dim);
+
+    /* 动画 */
+    transform: none;
+}
+
+/* ========== 空结果提示 ========== */
+/* 仅在没有匹配项时出现，与卡片区保持同一份留白节奏 */
+.tool-empty {
+    /* 布局 */
+    display: none;
+
+    /* 边距 */
+    padding: var(--space-56) 0;
+
+    /* 文本 */
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.9;
+
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+.tool-empty.active {
+    /* 布局 */
+    display: block;
+}
+
+/* ========== 移动端抽屉 ========== */
+/* 面板、圆角、遮罩、头部（菜单 + X）、条目全部沿用个人博客 nav.css 的 .mobile-nav-drawer，
+   这里只覆盖宽度：博客按 42% 视口铺开，工具页只有五个短条目，宽屏下会拉出大片空白 */
+.mobile-nav-drawer {
+    /* 大小：宽屏封顶 320px，窄屏回到博客的 42% 视口比例，最小宽度由 nav.css 兜底 */
+    width: min(320px, 42%);
+}
+
+/* ========== 侧边栏分组菜单 ========== */
+/* 与卡片列表共用同一份分组数据，视觉上沿用终端风格：
+   分类标题是弱化的等宽小字，组内条目保持常规文本色，仅悬停与选中时点亮 */
+.sidebar-nav {
+    /* 布局：抽屉是 flex column，这里不让分组块被压缩，否则组间距会被吃掉 */
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    /* 间距：组与组之间留出明显空白，组内间距由各分类自行控制 */
+    gap: var(--space-24);
+}
+
+.sidebar-category {
+    /* 布局：同样禁止压缩，保证每组标题与链接都完整可见 */
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    /* 间距：标题与链接列表贴得更紧，形成从属关系 */
+    gap: var(--space-8);
+}
+
+/* 分类标题：不可点击，等宽小号大写，颜色压到最弱一档 */
+.sidebar-category-label {
+    /* 边距：与上方分组拉开距离，底部贴一条发丝线收口 */
+    padding-bottom: var(--space-8);
+
+    /* 装饰 */
+    border-bottom: var(--hairline) solid var(--color-hairline);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+.sidebar-menu-list {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距：组内条目保持紧凑 */
+    gap: var(--space-4);
+}
+
+/* 组内链接：特异性需高于 nav.css 的 .mobile-nav-drawer a，
+   否则内边距与字号会被那条通用规则覆盖 */
+.sidebar-nav .sidebar-menu-link {
+    /* 边距：比抽屉通用条目收窄一档，让分组后依然紧凑 */
+    padding: var(--space-8) var(--space-12);
+
+    /* 文本 */
+    font-size: var(--text-row);
+    font-weight: 400;
+
+    /* 装饰：左侧留一条透明发丝线，悬停时点亮，不产生 1px 抖动 */
+    border-left: var(--hairline) solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-soft);
+    text-decoration: none;
+
+    /* 动画：transform 一并过渡，悬停位移才不会瞬跳 */
+    transition: color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease),
+                transform var(--duration) var(--ease);
+}
+
+/* 悬停：左侧发丝线转为信号色，文本提亮，位移与抽屉通用条目保持一致 */
+.sidebar-nav .sidebar-menu-link:hover {
+    /* 装饰 */
+    border-left-color: var(--color-signal);
+    background-color: var(--color-surface-lift);
+    color: var(--color-text);
+
+    /* 动画 */
+    transform: translateX(calc(var(--hairline) * 4));
+}
+
+/* 选中：与悬停同一套语言，底色常驻，信号色发丝线保留 */
+.sidebar-nav .sidebar-menu-link[aria-current="page"] {
+    /* 装饰 */
+    border-left-color: var(--color-signal);
+    background-color: var(--color-surface-lift);
+    color: var(--color-signal);
+}
+
+/* 数据尚未到达时的占位：避免抽屉里只剩一个标题 */
+.sidebar-nav-empty {
+    /* 边距 */
+    padding: var(--space-12) var(--space-16);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* ========== 工具面板：卡片列表与单个工具的切换 ========== */
+/* 列表视图与面板视图互斥显示，同一页面内完成切换，不额外跳转 */
+.tool-panel-view {
+    /* 布局：默认收起，打开时由 JS 加上 .is-open */
+    display: none;
+}
+
+.tool-panel-view.is-open {
+    /* 布局 */
+    display: block;
+
+    /* 边距：首屏已隐藏，这里自行避让固定导航，避免内容被导航栏遮住 */
+    padding-top: var(--nav-height);
+}
+
+.tool-list-view.is-hidden {
+    /* 布局 */
+    display: none;
+}
+
+/* 返回入口：与首屏返回按钮同一套语言，仅把下边距收紧到区块间距内 */
+.tool-panel-back {
+    /* 边距 */
+    margin-bottom: 0;
+}
+
+/* ========== 单个工具容器 ========== */
+/* 所有工具共用纵向节奏：标题区 → 操作区 → 内容区 → 状态行 */
+.tool-panel {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-24);
+
+    /* 大小：允许内部文本框收缩 */
+    min-width: 0;
+}
+
+/* hidden 属性优先，避免被 flex 布局覆盖后仍然显示 */
+.tool-panel[hidden] {
+    /* 布局 */
+    display: none;
+}
+
+/* ========== 面板标题区 ========== */
+.panel-label {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+.panel-title {
+    /* 边距 */
+    margin-top: var(--space-8);
+
+    /* 文本：与工具卡片标题同一档字号 */
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+.panel-desc {
+    /* 边距 */
+    margin-top: var(--space-12);
+
+    /* 大小：限制行宽，保持易读 */
+    max-width: 720px;
+
+    /* 文本 */
+    font-size: var(--text-row);
+    font-weight: 400;
+    line-height: 1.9;
+
+    /* 装饰 */
+    color: var(--color-text-muted);
+}
+
+/* ========== 操作按钮组 ========== */
+.panel-toolbar {
+    /* 布局 */
+    display: flex;
+    flex-wrap: wrap;
+
+    /* 间距 */
+    gap: var(--space-8);
+}
+
+/* 按钮：等宽小号大写，描边常驻，悬停只换颜色 */
+.panel-button {
+    /* 布局 */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 边距 */
+    padding: var(--space-8) var(--space-16);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text-soft);
+    cursor: pointer;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.panel-button:hover {
+    /* 装饰：强调色仅出现在悬停态 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+.panel-button:focus-visible {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+    outline: none;
+}
+
+/* 不可用态：图片未上传时下载按钮保持沉默，且不响应悬停 */
+.panel-button:disabled {
+    /* 装饰 */
+    border-color: var(--color-hairline);
+    color: var(--color-text-dim);
+    cursor: default;
+}
+
+.panel-button:disabled:hover {
+    /* 装饰：禁用时不点亮强调色 */
+    border-color: var(--color-hairline);
+    color: var(--color-text-dim);
+}
+
+/* 次要按钮：清空这类破坏性较低的操作，默认更安静 */
+.panel-button-ghost {
+    /* 装饰 */
+    background-color: transparent;
+    color: var(--color-text-dim);
+}
+
+.panel-button-ghost:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+    color: var(--color-text);
+}
+
+/* ========== 输入 / 输出字段 ========== */
+.panel-field {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-8);
+
+    /* 大小：允许文本域随列宽收缩 */
+    min-width: 0;
+}
+
+.panel-field-label {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 文本域：画布底色与卡片表面形成层次，仅用发丝描边 */
+.panel-textarea {
+    /* 大小 */
+    width: 100%;
+    min-height: 220px;
+
+    /* 边距 */
+    padding: var(--space-16);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    outline: none;
+
+    /* 文本：代码内容统一等宽字体 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+    font-weight: 400;
+    line-height: 1.8;
+
+    /* 交互：仅允许纵向拉伸，避免撑破栅格 */
+    resize: vertical;
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease);
+}
+
+.panel-textarea::placeholder {
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+.panel-textarea:focus {
+    /* 装饰 */
+    border-color: var(--color-signal);
+}
+
+/* 只读输出：抬高一档表面色，与可编辑输入形成区分 */
+.panel-textarea[readonly] {
+    /* 装饰 */
+    background-color: var(--color-surface-lift);
+    color: var(--color-text-soft);
+}
+
+/* Token 输入框：单行高度即可 */
+.panel-textarea-token {
+    /* 大小 */
+    min-height: 96px;
+}
+
+/* 二维码内容输入框：两三行足够 */
+.panel-textarea-qr {
+    /* 大小 */
+    min-height: 96px;
+}
+
+/* 编辑器输入框：与预览区等高 */
+.panel-textarea-editor {
+    /* 大小 */
+    min-height: 420px;
+    resize: none;
+}
+
+/* ========== 左右分栏 ========== */
+.panel-split {
+    /* 布局：两列等宽 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    /* 间距 */
+    gap: var(--space-16);
+}
+
+/* 只读结果块：与文本域同一视觉语言，用于 JWT 等结构化输出 */
+.panel-pre {
+    /* 大小 */
+    width: 100%;
+    min-height: 220px;
+    max-height: 420px;
+
+    /* 边距 */
+    padding: var(--space-16);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-lift);
+    color: var(--color-text-soft);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+    font-weight: 400;
+    line-height: 1.8;
+
+    /* 交互 */
+    overflow: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* ========== 状态提示行 ========== */
+/* 常驻占位，避免出现提示时页面高度跳动 */
+.panel-message {
+    /* 大小 */
+    min-height: 18px;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    line-height: 1.6;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+.panel-message.is-error {
+    /* 装饰：错误用站点既有的橙色状态色，不引入新颜色 */
+    color: var(--color-status);
+}
+
+.panel-message.is-success {
+    /* 装饰：成功态只用正文色，强调色仍保留给悬停与焦点 */
+    color: var(--color-text-soft);
+}
+
+/* ========== Markdown 预览 ========== */
+/* 预览区沿用输出字段的视觉，内部排版单独定义，避免与站点正文冲突 */
+.panel-preview {
+    /* 大小 */
+    width: 100%;
+    min-height: 420px;
+    max-height: 620px;
+
+    /* 边距 */
+    padding: var(--space-24);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-lift);
+
+    /* 交互 */
+    overflow: auto;
+}
+
+.markdown-body {
+    /* 文本 */
+    font-family: var(--font-sans);
+    font-size: var(--text-row);
+    font-weight: 400;
+    line-height: 1.9;
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+
+    /* 换行 */
+    word-break: break-word;
+}
+
+.markdown-body > * + * {
+    /* 边距：相邻块之间统一留白 */
+    margin-top: var(--space-16);
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+    /* 文本 */
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+.markdown-body h1 {
+    /* 文本 */
+    font-size: 26px;
+}
+
+.markdown-body h2 {
+    /* 文本 */
+    font-size: 21px;
+}
+
+.markdown-body h3 {
+    /* 文本 */
+    font-size: 17px;
+}
+
+.markdown-body h4 {
+    /* 文本 */
+    font-size: var(--text-body);
+}
+
+.markdown-body a {
+    /* 装饰 */
+    color: var(--color-text);
+    text-decoration: none;
+
+    /* 下划线用发丝线，保持克制 */
+    border-bottom: var(--hairline) solid var(--color-hairline-strong);
+
+    /* 动画 */
+    transition: color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.markdown-body a:hover {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+    /* 边距：列表缩进与正文对齐 */
+    padding-left: var(--space-20);
+}
+
+.markdown-body li + li {
+    /* 边距 */
+    margin-top: var(--space-8);
+}
+
+.markdown-body code {
+    /* 边距 */
+    padding: var(--space-4) var(--space-6);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+}
+
+.markdown-body pre {
+    /* 边距 */
+    padding: var(--space-16);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+
+    /* 交互 */
+    overflow: auto;
+}
+
+.markdown-body pre code {
+    /* 装饰：代码块内部不再叠加描边与底色 */
+    padding: 0;
+    border: none;
+    background-color: transparent;
+
+    /* 文本 */
+    font-size: var(--text-row);
+    line-height: 1.8;
+}
+
+.markdown-body blockquote {
+    /* 边距 */
+    padding-left: var(--space-16);
+
+    /* 装饰：左侧强调线用发丝线，避免整块底色过重 */
+    border-left: var(--hairline) solid var(--color-hairline-strong);
+    color: var(--color-text-muted);
+}
+
+.markdown-body img {
+    /* 大小：不超过预览区宽度 */
+    max-width: 100%;
+    height: auto;
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+}
+
+.markdown-body table {
+    /* 大小 */
+    width: 100%;
+
+    /* 装饰 */
+    border-collapse: collapse;
+
+    /* 文本 */
+    font-size: var(--text-row);
+}
+
+.markdown-body th,
+.markdown-body td {
+    /* 边距 */
+    padding: var(--space-8) var(--space-12);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+
+    /* 文本 */
+    text-align: left;
+}
+
+.markdown-body th {
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+.markdown-body hr {
+    /* 装饰 */
+    border: none;
+    border-top: var(--hairline) solid var(--color-hairline);
+}
+
+/* ========== 二维码舞台 ========== */
+/* 二维码固定浅底深码，保证各类扫码器识别率，外框仍使用站点表面色 */
+.qr-stage {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 边距 */
+    padding: var(--space-32);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+}
+
+.qr-canvas-holder {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 文本：无内容时的占位提示 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* qrcode.js 生成的 canvas：限制最大宽度，避免小屏溢出 */
+.qr-canvas-holder canvas {
+    /* 大小 */
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+
+    /* 装饰 */
+    border-radius: var(--radius-sm);
+}
+
+/* 部分版本会输出 img 而非 canvas，这里给同样的尺寸约束 */
+.qr-canvas-holder img {
+    /* 大小 */
+    display: block;
+    max-width: 240px;
+    height: auto;
+
+    /* 装饰 */
+    border-radius: var(--radius-sm);
+}
+
+/* ========== 图片转换：拖拽上传区 ========== */
+/* 用 label 承载整块区域，点击任意位置都能唤起文件选择框，无需额外脚本 */
+.panel-drop {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* 间距 */
+    gap: var(--space-8);
+
+    /* 边距 */
+    padding: var(--space-40) var(--space-24);
+
+    /* 装饰：虚线发丝线区分"投放区"与普通输入框，不使用阴影 */
+    border: var(--hairline) dashed var(--color-hairline-strong);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    cursor: pointer;
+
+    /* 文本 */
+    text-align: center;
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.panel-drop:hover,
+.panel-drop.is-drag {
+    /* 装饰：拖拽悬停与悬停态统一，强调色只出现在边框 */
+    border-color: var(--color-signal);
+    background-color: var(--color-surface-lift);
+}
+
+.panel-drop-title {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+.panel-drop.is-drag .panel-drop-title {
+    /* 装饰：投放中提示文字跟随强调色 */
+    color: var(--color-signal);
+}
+
+.panel-drop-hint {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* ========== 图片转换：参数区 ========== */
+/* 格式与质量并排，两列等宽，窄屏时由末尾的响应式规则改为堆叠 */
+.panel-controls {
+    /* 布局 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    /* 间距 */
+    gap: var(--space-16);
+}
+
+/* 下拉框：原生 select 外观差异大，统一去掉默认箭头后自绘 */
+.panel-select-wrap {
+    /* 定位：为自绘箭头提供参照 */
+    position: relative;
+
+    /* 大小 */
+    width: 100%;
+}
+
+.panel-select {
+    /* 大小 */
+    width: 100%;
+
+    /* 边距：右侧留出箭头位置，避免文字压到箭头上 */
+    padding: var(--space-12) var(--space-40) var(--space-12) var(--space-16);
+
+    /* 装饰 */
+    appearance: none;
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    cursor: pointer;
+    outline: none;
+
+    /* 文本：下拉项属于"标签/按钮"一类，统一等宽字体 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease);
+}
+
+.panel-select:hover {
+    /* 装饰 */
+    border-color: var(--color-hairline-strong);
+}
+
+.panel-select:focus-visible {
+    /* 装饰 */
+    border-color: var(--color-signal);
+}
+
+/* 下拉选项列表跟随站点深色画布，避免弹出系统浅色面板 */
+.panel-select option {
+    /* 装饰 */
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+/* 自绘箭头：两条边旋转 45 度构成，不依赖额外图标资源 */
+.panel-select-wrap::after {
+    /* 定位：垂直居中、贴近右边缘 */
+    position: absolute;
+    top: 50%;
+    right: var(--space-16);
+
+    /* 大小 */
+    width: var(--space-8);
+    height: var(--space-8);
+
+    /* 装饰 */
+    border-right: var(--hairline) solid var(--color-text-muted);
+    border-bottom: var(--hairline) solid var(--color-text-muted);
+
+    /* 交互：不拦截点击，点击仍落在 select 上 */
+    pointer-events: none;
+
+    /* 变换 */
+    content: "";
+    transform: translateY(-70%) rotate(45deg);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease);
+}
+
+/* 悬停或聚焦时箭头跟随强调色；select 在包裹层内部，因此用包裹层的状态 */
+.panel-select-wrap:hover::after,
+.panel-select-wrap:focus-within::after {
+    /* 装饰 */
+    border-color: var(--color-signal);
+}
+
+/* ========== 图片转换：质量滑块 ========== */
+/* 数值与标签同一行两端对齐，滑块独占一行 */
+.panel-range-head {
+    /* 布局 */
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    /* 间距 */
+    gap: var(--space-8);
+}
+
+.panel-range-value {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+/* 滑块：轨道与滑块均需自绘，浏览器默认样式与站点语言冲突 */
+.panel-range {
+    /* 大小 */
+    width: 100%;
+    height: var(--space-20);
+
+    /* 装饰 */
+    appearance: none;
+    background-color: transparent;
+    cursor: pointer;
+    outline: none;
+}
+
+/* WebKit 轨道：画布底色 + 发丝描边，与输入框保持同一质感 */
+.panel-range::-webkit-slider-runnable-track {
+    /* 大小 */
+    height: var(--space-4);
+
+    /* 装饰：8px 圆角作用在 4px 高度上即为胶囊，仍只用 sm 一档 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+}
+
+.panel-range::-webkit-slider-thumb {
+    /* 大小 */
+    width: var(--space-16);
+    height: var(--space-16);
+
+    /* 边距：滑块垂直居中于 4px 轨道，避免偏上或偏下 */
+    margin-top: calc((var(--space-4) - var(--space-16)) / 2);
+
+    /* 装饰：16px 方块配 8px 圆角恰好是正圆，无需额外圆角档位 */
+    appearance: none;
+    border: var(--hairline) solid var(--color-hairline-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-lift);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.panel-range:hover::-webkit-slider-thumb,
+.panel-range:focus-visible::-webkit-slider-thumb {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    background-color: var(--color-signal);
+}
+
+/* Firefox 轨道与滑块 */
+.panel-range::-moz-range-track {
+    /* 大小 */
+    height: var(--space-4);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+}
+
+.panel-range::-moz-range-thumb {
+    /* 大小 */
+    width: var(--space-16);
+    height: var(--space-16);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-lift);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                background-color var(--duration) var(--ease);
+}
+
+.panel-range:hover::-moz-range-thumb,
+.panel-range:focus-visible::-moz-range-thumb {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    background-color: var(--color-signal);
+}
+
+/* 禁用态：PNG 为无损格式，质量参数无意义，滑块整体压暗表示不可调 */
+.panel-range:disabled {
+    /* 装饰 */
+    cursor: default;
+    opacity: var(--opacity-soft);
+}
+
+.panel-range:disabled::-webkit-slider-thumb {
+    /* 装饰：禁用时滑块不点亮强调色 */
+    border-color: var(--color-hairline);
+    background-color: var(--color-surface);
+}
+
+.panel-range:disabled::-moz-range-thumb {
+    /* 装饰 */
+    border-color: var(--color-hairline);
+    background-color: var(--color-surface);
+}
+
+/* ========== 图片转换：原图与结果对比 ========== */
+.panel-compare {
+    /* 布局 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    /* 间距 */
+    gap: var(--space-16);
+}
+
+.panel-thumb {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 间距 */
+    gap: var(--space-8);
+
+    /* 大小 */
+    min-width: 0;
+}
+
+/* 预览舞台：固定高度，避免上传前后页面高度跳动 */
+.panel-thumb-stage {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* 大小 */
+    width: 100%;
+    height: 220px;
+
+    /* 边距 */
+    padding: var(--space-12);
+
+    /* 装饰：棋盘格底纹用于暴露透明区域，仍保持深色基调 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+    background-image: linear-gradient(45deg, var(--color-surface) 25%, transparent 25%),
+                      linear-gradient(-45deg, var(--color-surface) 25%, transparent 25%),
+                      linear-gradient(45deg, transparent 75%, var(--color-surface) 75%),
+                      linear-gradient(-45deg, transparent 75%, var(--color-surface) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+
+    /* 交互 */
+    overflow: hidden;
+}
+
+.panel-thumb-empty {
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 预览图：等比缩放并完整显示，不裁切 */
+.panel-thumb-stage img {
+    /* 大小 */
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* 尺寸与体积信息：等宽小字，数值对齐更整齐 */
+.panel-thumb-meta {
+    /* 大小 */
+    min-height: 18px;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* ========== 哈希计算 ========== */
+/* 算法选择器不需要铺满整行，限宽避免下拉框在宽屏上拉得过长 */
+.panel-field-narrow {
+    /* 大小 */
+    max-width: 240px;
+}
+
+/* 哈希输入框：三行足够，重点在下方结果 */
+.panel-textarea-hash {
+    /* 大小 */
+    min-height: 96px;
+}
+
+/* 摘要结果：定高便于对比多次计算结果，长摘要自动折行 */
+.panel-pre-hash {
+    /* 大小 */
+    min-height: 96px;
+    max-height: 200px;
+
+    /* 文本：摘要不换行，保持一行完整 */
+    white-space: pre-wrap;
+    word-break: break-all;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+/* ========== 时间戳转换 ========== */
+/* 当前时间：等宽大号数字，每秒跳动时字宽一致不会抖动 */
+.time-now {
+    /* 边距 */
+    margin-top: var(--space-4);
+
+    /* 文本：与首屏标题同一档，形成页面的视觉锚点 */
+    font-family: var(--font-mono);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+.time-now-meta {
+    /* 边距 */
+    margin-top: var(--space-4);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 两个互转方向并排，窄屏时改为堆叠 */
+.time-grid {
+    /* 布局 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    /* 间距 */
+    gap: var(--space-16);
+}
+
+/* 单行输入框：与文本域同一视觉语言，仅高度收紧 */
+.panel-input {
+    /* 大小 */
+    width: 100%;
+
+    /* 边距 */
+    padding: var(--space-12) var(--space-16);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+    color: var(--color-text);
+    outline: none;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease);
+}
+
+.panel-input::placeholder {
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+.panel-input:focus {
+    /* 装饰 */
+    border-color: var(--color-signal);
+}
+
+/* 转换结果：常驻占位，避免出现结果时高度跳动 */
+.time-result {
+    /* 大小 */
+    min-height: 18px;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+    line-height: 1.6;
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+
+    /* 换行：结果里同时给出秒与毫秒，用换行分隔而非堆在一行 */
+    white-space: pre-line;
+    word-break: break-all;
+}
+
+/* ========== 文本差异对比 ========== */
+/* 对比输入框：左右各一块，与结果区上下呼应 */
+.panel-textarea-diff {
+    /* 大小 */
+    min-height: 200px;
+}
+
+/* 结果区：常驻描边容器，内部逐行渲染，不使用阴影 */
+.diff-view {
+    /* 大小 */
+    width: 100%;
+    min-height: 220px;
+    max-height: 460px;
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+
+    /* 交互 */
+    overflow: auto;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+    line-height: 1.8;
+}
+
+/* 空态：与其它工具的等待文案同一语气 */
+.diff-empty {
+    /* 边距 */
+    padding: var(--space-16);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 单行差异：行号与内容并排，长行折行而非横向滚动 */
+.diff-line {
+    /* 布局 */
+    display: flex;
+    align-items: flex-start;
+
+    /* 间距 */
+    gap: var(--space-12);
+
+    /* 边距：行内左右留白，行间不额外留缝以保持连续感 */
+    padding: var(--space-4) var(--space-12);
+
+    /* 文本 */
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* 行号：定宽右对齐，内容起始位置在多行之间保持齐平 */
+.diff-line-number {
+    /* 布局 */
+    flex: none;
+
+    /* 大小 */
+    min-width: var(--space-32);
+
+    /* 文本 */
+    text-align: right;
+    user-select: none;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 前缀符号：+ / - / 空格，等宽保证三态对齐 */
+.diff-line-sign {
+    /* 布局 */
+    flex: none;
+
+    /* 大小 */
+    width: var(--space-8);
+
+    /* 文本 */
+    text-align: center;
+    user-select: none;
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+.diff-line-text {
+    /* 布局 */
+    flex: 1;
+
+    /* 大小 */
+    min-width: 0;
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+/* 新增行：暗绿底 + 亮绿字，暗色背景下仍能区分层级 */
+.diff-line.is-added {
+    /* 装饰 */
+    background-color: rgba(46, 160, 67, 0.16);
+}
+
+.diff-line.is-added .diff-line-sign,
+.diff-line.is-added .diff-line-text {
+    /* 装饰 */
+    color: #7ee787;
+}
+
+/* 删除行：暗红底 + 亮红字 */
+.diff-line.is-removed {
+    /* 装饰 */
+    background-color: rgba(248, 81, 73, 0.16);
+}
+
+.diff-line.is-removed .diff-line-sign,
+.diff-line.is-removed .diff-line-text {
+    /* 装饰 */
+    color: #ff9c95;
+}
+
+/* 折叠提示：差异过大时省略中间未变行，避免渲染上万个节点 */
+.diff-line.is-fold {
+    /* 装饰 */
+    background-color: var(--color-surface-lift);
+}
+
+.diff-line.is-fold .diff-line-text {
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* ========== ZIP 压缩与解压 ========== */
+/* 标签切换：两个按钮并排，下划线指示当前态 */
+.panel-tabs {
+    /* 布局 */
+    display: flex;
+
+    /* 装饰 */
+    border-bottom: var(--hairline) solid var(--color-hairline);
+}
+
+.panel-tab {
+    /* 边距 */
+    padding: var(--space-12) var(--space-20);
+
+    /* 装饰 */
+    border: none;
+    border-bottom: var(--hairline) solid transparent;
+    background-color: transparent;
+    color: var(--color-text-dim);
+    cursor: pointer;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    font-weight: 400;
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+
+    /* 动画 */
+    transition: color var(--duration) var(--ease),
+                border-color var(--duration) var(--ease);
+}
+
+.panel-tab:hover {
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+/* 当前标签：强调色只作下划线，正文保持可读色 */
+.panel-tab.is-active {
+    /* 装饰 */
+    border-bottom-color: var(--color-signal);
+    color: var(--color-text);
+}
+
+.panel-tab:focus-visible {
+    /* 装饰 */
+    outline: none;
+    color: var(--color-signal);
+}
+
+/* 文件列表：定高滚动，避免文件多时把按钮挤到屏幕外 */
+.zip-list {
+    /* 布局 */
+    display: flex;
+    flex-direction: column;
+
+    /* 大小 */
+    max-height: 260px;
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-canvas);
+
+    /* 交互 */
+    overflow: auto;
+}
+
+/* 空态：与其它工具的等待文案同一语气 */
+.zip-empty {
+    /* 布局：不随列表收缩，保证文案始终完整 */
+    flex: none;
+
+    /* 边距 */
+    padding: var(--space-16);
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-row);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 单条文件：名称占主位，大小靠右，超出部分省略号收尾 */
+.zip-item {
+    /* 布局 */
+    display: flex;
+    align-items: center;
+
+    /* 大小：固定条目高度，超长列表交给外层滚动而不是压缩行高 */
+    flex: none;
+
+    /* 间距 */
+    gap: var(--space-12);
+
+    /* 边距 */
+    padding: var(--space-8) var(--space-12);
+
+    /* 装饰 */
+    border-bottom: var(--hairline) solid var(--color-hairline);
+
+    /* 动画 */
+    transition: background-color var(--duration) var(--ease);
+}
+
+.zip-item:last-child {
+    /* 装饰：末条不再重复分隔线 */
+    border-bottom: none;
+}
+
+.zip-item:hover {
+    /* 装饰 */
+    background-color: var(--color-surface-lift);
+}
+
+.zip-item-name {
+    /* 布局 */
+    flex: 1;
+
+    /* 大小 */
+    min-width: 0;
+
+    /* 文本：单行省略，长路径不撑破容器 */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* 装饰 */
+    color: var(--color-text-soft);
+}
+
+.zip-item-size {
+    /* 布局 */
+    flex: none;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 装饰 */
+    color: var(--color-text-dim);
+}
+
+/* 解压后的下载入口：与按钮同一视觉语言，但更小更轻 */
+.zip-item-download {
+    /* 布局 */
+    flex: none;
+
+    /* 边距 */
+    padding: var(--space-4) var(--space-8);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-text-soft);
+    cursor: pointer;
+    text-decoration: none;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.zip-item-download:hover {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+/* ========== Cron 解析 ========== */
+/* 描述结果：单段文字，不需要文本域那么高 */
+.panel-pre-cron {
+    /* 大小 */
+    min-height: 96px;
+    max-height: 200px;
+
+    /* 文本：中文描述允许自然折行 */
+    white-space: pre-wrap;
+    word-break: break-word;
+
+    /* 装饰 */
+    color: var(--color-text);
+}
+
+/* 示例表达式：点击即可填入，降低记忆成本 */
+.cron-samples {
+    /* 布局 */
+    display: flex;
+    flex-wrap: wrap;
+
+    /* 间距 */
+    gap: var(--space-8);
+}
+
+.cron-sample {
+    /* 边距 */
+    padding: var(--space-6) var(--space-12);
+
+    /* 装饰 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-text-dim);
+    cursor: pointer;
+
+    /* 文本 */
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+
+    /* 动画 */
+    transition: border-color var(--duration) var(--ease),
+                color var(--duration) var(--ease);
+}
+
+.cron-sample:hover {
+    /* 装饰 */
+    border-color: var(--color-signal);
+    color: var(--color-signal);
+}
+
+/* ========== 页脚 ========== */
+/* 结构与样式完全沿用个人博客：footer-inner / footer-meta 均在 base.css 中定义 */
+
+/* ========== 响应式 ========== */
+@media screen and (max-width: 1024px) {
+    /* 中等屏：区块改为上下堆叠，与个人博客 page-block 一致 */
+    .page-block {
+        /* 布局 */
+        grid-template-columns: minmax(0, 1fr);
+
+        /* 间距 */
+        gap: var(--space-20);
+    }
+
+    /* 中等屏：工具改为两列，末位自然落到下一行 */
+    .tool-grid {
+        /* 布局 */
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    /* 小屏：首屏收紧纵向留白，与个人博客同一断点 */
+    .page-hero {
+        /* 边距：小屏收紧纵向留白 */
+        padding: calc(var(--nav-height) + var(--space-56)) 0 0;
+    }
+
+    .page-lead {
+        /* 文本 */
+        font-size: var(--text-body);
+    }
+
+    /* 小屏：工具卡片单列排布，间距与作品网格同步收紧 */
+    .tool-grid {
+        /* 布局 */
+        grid-template-columns: 1fr;
+
+        /* 间距 */
+        gap: var(--space-16);
+    }
+
+    /* 小屏：分类区块间距同步收紧，避免分组之间出现过长的空白 */
+    .tool-categories {
+        /* 间距 */
+        gap: var(--space-32);
+    }
+
+    /* 小屏：分类标题与网格的间距也收紧一档 */
+    .tool-category {
+        /* 间距 */
+        gap: var(--space-12);
+    }
+
+    /* 小屏：搜索面板边距随导航收紧 */
+    .tool-search-panel {
+        /* 边距 */
+        padding: var(--space-8) var(--space-16);
+    }
+
+    /* 小屏：面板左右分栏改为上下堆叠，编辑区与预览区保持可读高度 */
+    .panel-split {
+        /* 布局 */
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel-textarea,
+    .panel-pre {
+        /* 大小 */
+        min-height: 160px;
+    }
+
+    .panel-textarea-editor,
+    .panel-preview {
+        /* 大小 */
+        min-height: 300px;
+    }
+
+    /* 小屏：二维码舞台收紧留白 */
+    .qr-stage {
+        /* 边距 */
+        padding: var(--space-20);
+    }
+
+    /* 小屏：图片参数、对比预览与时间互转改为单列，避免两列挤压成窄条 */
+    .panel-controls,
+    .panel-compare,
+    .time-grid {
+        /* 布局 */
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* 小屏：上传区收紧纵向留白 */
+    .panel-drop {
+        /* 边距 */
+        padding: var(--space-24) var(--space-16);
+    }
+
+    /* 小屏：预览舞台同步降低高度 */
+    .panel-thumb-stage {
+        /* 大小 */
+        height: 180px;
+    }
+
+    /* 小屏：对比结果与文件列表收紧最大高度，避免占据整屏 */
+    .diff-view,
+    .zip-list {
+        /* 大小 */
+        max-height: 320px;
+    }
+
+    /* 小屏：行号在窄屏下让出空间给正文 */
+    .diff-line-number {
+        /* 大小 */
+        min-width: var(--space-20);
+    }
+
+    /* 小屏：标签按钮均分宽度，点击区域更友好 */
+    .panel-tab {
+        /* 布局 */
+        flex: 1;
+
+        /* 边距 */
+        padding: var(--space-12) var(--space-8);
+    }
+}

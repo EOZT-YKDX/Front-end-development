@@ -1,0 +1,154 @@
+{
+    "tools": {
+        "label": "tool / 工具",
+        "title": "把复杂的东西，变简单",
+        "lead": "数据不上传，全在浏览器端处理。做这些的初衷，是为了解决日常遇到的真实需求。",
+        "categories": [
+            {
+                "id": "text-code",
+                "label": "01 / Text & Code",
+                "items": [
+                    {
+                        "id": "markdown",
+                        "type": "01 / Editor",
+                        "title": "Markdown 编辑器",
+                        "desc": "实时 Markdown 文本编辑器，支持 HTML 与图表同步预览。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["Markdown", "实时预览"],
+                        "panel": "markdown"
+                    },
+                    {
+                        "id": "json",
+                        "type": "02 / Format",
+                        "title": "JSON 格式化",
+                        "desc": "简洁高效的 JSON 数据格式化、校验与美化工具。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["JSON", "格式化"],
+                        "panel": "json"
+                    },
+                    {
+                        "id": "diff",
+                        "type": "03 / Compare",
+                        "title": "文本差异对比",
+                        "desc": "逐行比对两段文本，新增与删除内容分别以绿色、红色高亮。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["Diff", "本地计算"],
+                        "panel": "diff"
+                    }
+                ]
+            },
+            {
+                "id": "encode-security",
+                "label": "02 / Encode & Security",
+                "items": [
+                    {
+                        "id": "base64",
+                        "type": "01 / Encode",
+                        "title": "Base64 编解码",
+                        "desc": "快速进行 Base64 格式的编码与解码。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["Base64", "编解码"],
+                        "panel": "base64"
+                    },
+                    {
+                        "id": "jwt",
+                        "type": "02 / Token",
+                        "title": "JWT 解析",
+                        "desc": "安全地在本地解析并查看 JSON Web Tokens 内容。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["JWT", "本地解析"],
+                        "panel": "jwt"
+                    },
+                    {
+                        "id": "hash",
+                        "type": "03 / Crypto",
+                        "title": "哈希计算",
+                        "desc": "基于 Web Crypto 计算 SHA-1 / SHA-256 / SHA-512 摘要。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["SHA", "Web Crypto"],
+                        "panel": "hash"
+                    }
+                ]
+            },
+            {
+                "id": "image-file",
+                "label": "03 / Image & File",
+                "items": [
+                    {
+                        "id": "image",
+                        "type": "01 / Convert",
+                        "title": "图片格式转换",
+                        "desc": "在本地完成 PNG / JPEG / WebP 互转与质量压缩，透明底自动填白。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["Canvas", "压缩"],
+                        "panel": "image"
+                    },
+                    {
+                        "id": "qr",
+                        "type": "02 / Generate",
+                        "title": "二维码生成器",
+                        "desc": "支持网址、文本、Wi-Fi、电子名片、邮件等素材生成与导出。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["二维码", "导出"],
+                        "panel": "qr"
+                    },
+                    {
+                        "id": "zip",
+                        "type": "03 / Archive",
+                        "title": "ZIP 压缩与解压",
+                        "desc": "多文件打包为 ZIP，或将 ZIP 解开并逐个下载，全程不经过服务器。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["fflate", "压缩"],
+                        "panel": "zip"
+                    }
+                ]
+            },
+            {
+                "id": "utility",
+                "label": "04 / Utility",
+                "items": [
+                    {
+                        "id": "time",
+                        "type": "01 / Time",
+                        "title": "时间戳转换",
+                        "desc": "时间戳与日期互转，自动识别秒级与毫秒级时间戳。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["Date", "转换"],
+                        "panel": "time"
+                    },
+                    {
+                        "id": "cron",
+                        "type": "02 / Schedule",
+                        "title": "Cron 表达式解析",
+                        "desc": "把 Cron 表达式翻译成中文描述，快速确认定时任务的实际含义。",
+                        "source": "Browser",
+                        "status": "可用",
+                        "ready": true,
+                        "stack": ["cronstrue", "解析"],
+                        "panel": "cron"
+                    }
+                ]
+            }
+        ]
+    }
+}
