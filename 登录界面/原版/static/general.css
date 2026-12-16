@@ -1,0 +1,224 @@
+
+body {
+    /* 布局 */
+    margin: 0; /* 外边距 */
+    display: flex; /* 弹性布局 */
+    min-height: 100vh; /* 最低高度 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+
+    /* 装饰 */
+    background-size: cover; /* 背景图片覆盖 */
+    background-color: #202122; /* 默认背景颜色 */
+    background-position: center; /* 背景图片居中 */
+    background-repeat: no-repeat; /* 背景图片不重复 */
+    background-image: url("img/PC_Mountain.png"); /* PC端背景图片 */
+}
+
+#card_form {
+    /* 布局 */
+    width: 53vh; /* 宽度 */
+    padding: 25px; /* 内边距 */
+    text-align: center; /* 文本居中 */
+    position: relative; /* 相对定位 */
+
+    /* 装饰 */
+    border-radius: 16px; /* 圆角 */
+    backdrop-filter: blur(10px); /* 模糊效果 */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6); /* 阴影效果 */
+    border: 1px solid rgba(255, 255, 255, 0.08); /* 边框 */
+
+    /* 3D效果 */
+    transform-style: preserve-3d; /* 保留3D变换 */
+    transition: transform 0.1s ease-out, box-shadow 0.3s ease; /* 快速响应鼠标移动 */
+}
+
+#back_to_login {
+    /* 布局 */
+    top: 15px; /* 顶部偏移量 */
+    left: 10px; /* 左侧偏移量 */
+    width: 100px; /* 宽度 */
+    height: 30px; /* 高度 */
+    z-index: 1000; /* 顶级层级*/
+    position: absolute; /* 绝对定位 */
+}
+
+#back_to_login_link {
+    /* 布局 */
+    width: 100%; /* 宽度 */
+    height: 100%; /* 高度 */
+    align-items: center; /* 垂直居中 */
+    display: inline-flex; /* 弹性布局 */
+
+    /* 装饰 */
+    color: #C9A8E8; /* 字体颜色 */
+    text-decoration: none; /* 去除下划线 */
+    transition: color 0.3s; /* 过渡效果 */
+}
+
+#back_to_login_link:hover {
+    /* 装饰 */
+    color: #E0C8F5; /* 字体颜色 */
+    text-shadow: 0 0 8px rgba(201, 168, 232, 0.5); /* 阴影效果 */
+}
+
+#back_to_login_icon {
+    /* 布局 */
+    fill: none; /* 不填充 */
+    width: 30%; /* 宽度 */
+    height: 90%; /* 高度 */
+
+    /* 装饰 */
+    stroke-width: 2; /* 边框宽度 */
+    stroke: #E0C8F5; /* 字体颜色 */
+    stroke: currentColor; /* 边框颜色 */
+    stroke-linecap: round; /* 边框圆角 */
+    stroke-linejoin: round; /* 边框圆角 */
+}
+
+#back_to_login_text {
+    /* 布局 */
+    margin: 0; /* 外边距 */
+    line-height: 30px; /* 行高 */
+    text-align: center; /* 文本居中 */
+}
+
+.get_user_info {
+    /* 布局 */
+    gap: 10px; /* 间距 */
+    width: 85%; /* 宽度 */
+    margin: auto; /* 居中对齐 */
+    display: flex; /* 弹性布局 */
+    margin-top: 5px; /* 上外边距 */
+    flex-direction: column; /* 垂直方向 */
+    align-items: flex-start; /* 左对齐 */
+}
+
+.user_input {
+    /* 布局 */
+    width: 100%; /* 宽度 */
+    height: 35px; /* 高度 */
+    box-sizing: border-box; /* 内边距和边框包含在宽度内 */
+
+    /* 装饰 */
+    border: none; /* 边框 */
+    outline: none; /* 轮廓线 */
+    font-size: 16px; /* 字体大小 */
+    color: #F5F0FF; /* 字体颜色 */
+    background: transparent; /* 背景透明 */
+    border-bottom: 1px solid rgba(200, 180, 220, 0.5); /* 下边框 */
+}
+
+.user_input:focus {
+    /* 装饰 */
+    border-bottom: 2px solid #C9A8E8; /* 下边框 */
+}
+
+.user_input::placeholder {
+    /* 装饰 */
+    font-style: italic; /* 斜体 */
+    color: rgba(200, 180, 220, 0.6); /* 字体颜色 */
+}
+
+#verification_code_container {
+    /* 布局 */
+    width: 100%; /* 宽度 */
+    display: flex; /* 弹性布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+}
+
+#get_code_button {
+    /* 布局 */
+    width: 140px; /* 宽度 */
+    height: 35px; /* 高度 */
+    margin: auto; /* 居中对齐 */
+    display: flex; /* 弹性布局 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+
+     /* 装饰 */
+    border: none; /* 边框 */
+    font-size: 16px; /* 字体大小 */
+    color: #F5F0FF; /* 字体颜色 */
+    font-weight: 600; /* 字体加粗 */
+    border-radius: 6px; /* 圆角 */
+    transition: all 0.3s ease; /* 过渡效果 */
+    box-shadow: 0 4px 12px rgba(123, 104, 174, 0.4); /* 阴影效果 */
+    background: linear-gradient(135deg, #7B68AE 0%, #5B4A8A 100%); /* 渐变背景 */
+}
+
+#get_code_button:hover {
+    /* 装饰 */
+    color: #FFFFFF; /* 字体颜色 */
+    transform: translateY(-1px); /* 上浮效果 */
+    box-shadow: 0 6px 16px rgba(123, 104, 174, 0.6); /* 阴影效果 */
+    background: linear-gradient(135deg, #8B78BE 0%, #6B5A9A 100%); /* 渐变背景 */
+}
+
+#get_code_button:focus {
+    /* 装饰 */
+    outline: none; /* 轮廓线 */
+}
+
+.user_input_label {
+    /* 装饰 */
+    color: #E8E0F0; /* 字体颜色 */
+}
+
+#submit_button_container {
+    /* 布局 */
+    width: 85%; /* 宽度 */
+    height: 35px; /* 高度 */
+    margin: auto; /* 居中对齐 */
+    display: flex; /* 弹性布局 */
+    margin-top: 16px; /* 上外边距 */
+    margin-bottom: 20px; /* 下外边距 */
+    align-items: center; /* 垂直居中 */
+    justify-content: center; /* 水平居中 */
+}
+
+#submit_button {
+    /* 布局 */
+    width: 100%; /* 宽度 */
+    height: 100%; /* 高度 */
+
+    /* 装饰 */
+    border: none; /* 边框 */
+    font-size: 16px; /* 字体大小 */
+    color: #F5F0FF; /* 字体颜色 */
+    font-weight: 600; /* 字体加粗 */
+    border-radius: 16px; /* 圆角 */
+    transition: all 0.3s ease; /* 过渡效果 */
+    box-shadow: 0 4px 12px rgba(123, 104, 174, 0.4); /* 阴影效果 */
+    background: linear-gradient(135deg, #7B68AE 0%, #5B4A8A 100%); /* 渐变背景 */
+}
+
+#submit_button:hover {
+    /* 装饰 */
+    color: #FFFFFF; /* 字体颜色 */
+    transform: translateY(-1px); /* 上浮效果 */
+    box-shadow: 0 6px 16px rgba(123, 104, 174, 0.6); /* 阴影效果 */
+    background: linear-gradient(135deg, #8B78BE 0%, #6B5A9A 100%); /* 渐变背景 */
+}
+
+#submit_button:focus {
+    /* 装饰 */
+    outline: none; /* 轮廓线 */
+}
+
+/* 移动端样式 */
+@media screen and (pointer: coarse) and (hover: none) {
+    body {
+        background-image: url("img/PE_Mountain.png"); /* 移动端背景图片 */
+    }
+
+    .user_input {
+        border-bottom: 1px solid rgb(136, 111, 158); /* 下边框 */
+    }
+
+    #card_form {
+        width: clamp(300px, 90vw, 500px); /* 宽度 */
+        background: rgba(255, 255, 255, 0.01); 
+    }
+}
