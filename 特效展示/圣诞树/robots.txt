@@ -1,0 +1,14 @@
+# 夜の星 · 圣诞树
+# 站点：https://christmas.ykdx.us.ci
+
+# 全站静态页面允许抓取
+User-agent: *
+Allow: /
+
+# 源码目录只服务于运行，不作为页面索引
+Disallow: /static/
+
+# Cloudflare Pages 配置文件，不对外提供访问，无需抓取
+Disallow: /_headers
+
+Sitemap: https://christmas.ykdx.us.ci/sitemap.xml

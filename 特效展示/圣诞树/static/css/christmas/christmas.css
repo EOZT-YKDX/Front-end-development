@@ -1,0 +1,295 @@
+/* ========== 祝福语 ========== */
+.greeting {
+    /* 定位 */
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+
+    /* 层级 */
+    z-index: 2; /* 背景/文字/树同层级，雪花层（10）覆盖其上 */
+
+    /* 文本 */
+    text-align: center;
+
+    /* 交互 */
+    pointer-events: none;
+    user-select: none;
+}
+
+.greeting .en {
+    /* 文本 */
+    font-family: var(--font-script);
+    font-size: clamp(2rem, 8vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+
+    /* 流光渐变文字 */
+    background: linear-gradient(to right,
+        #ffffff 20%,
+        #ffd9e8 40%,
+        #fff3f7 60%,
+        #ffffff 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+
+    /* 霓虹泛光（text-shadow 绘制在渐变文字之后、只露出外侧，比 filter 更省 GPU/CPU） */
+    text-shadow: 0 0 10px rgba(255, 255, 255, .55),
+                 0 0 26px rgba(180, 210, 255, .45),
+                 0 0 46px rgba(255, 170, 210, .4);
+
+    /* 动画 */
+    animation: textFlow 6s linear infinite;
+}
+
+.greeting .cn {
+    /* 边距 */
+    margin-top: 10px;
+
+    /* 文本 */
+    font-size: clamp(.85rem, 3.4vw, 1.15rem);
+    font-weight: 300;
+    letter-spacing: .45em;
+    text-indent: .45em;
+    white-space: nowrap;
+
+    /* 装饰 */
+    color: rgba(255, 255, 255, .82);
+    text-shadow: 0 0 10px rgba(255, 255, 255, .5);
+}
+
+@keyframes textFlow {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* ========== 圣诞树（图片 + CSS 定位） ========== */
+.tree-layer {
+    /* 定位 */
+    position: absolute;
+    inset: 0;
+    z-index: 2; /* 与文字同层级，雪花层（10）覆盖其上 */
+
+    /* 交互 */
+    pointer-events: none;
+}
+
+/* 雪花画布：透明背景，置于树与文字之上，飘雪不被圣诞树遮挡 */
+.snow-layer {
+    /* 定位 */
+    position: absolute;
+    inset: 0;
+
+    /* 层级 */
+    z-index: 10;
+
+    /* 交互 */
+    pointer-events: none;
+}
+
+.tree-slot {
+    /* 定位 */
+    position: absolute;
+
+    /* 交互 */
+    pointer-events: none;
+}
+
+/* PC 端（≥768px）：两棵树向外侧拉开与中间文字的距离，并整体向下移动 */
+@media (min-width: 768px) {
+    /* 左树（远景 .tree-slot--far）向左外移，右树（近景）向右外移；二者统一下移 25~50px，避免树顶过高 */
+    .tree-slot--far {
+        transform: translate(-6vw, clamp(25px, 3.5vh, 50px));
+    }
+    .tree-slot:not(.tree-slot--far) {
+        transform: translate(6vw, clamp(25px, 3.5vh, 50px));
+    }
+}
+
+.tree-art {
+    /* 定位：相对定位作为子元素绝对定位的参照；宽高比固定 512:800，高度由宽度自动撑开 */
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    aspect-ratio: 512 / 800;
+    isolation: isolate; /* 建立独立层叠上下文，让光晕始终位于本棵树身后 */
+
+    /* 交互 */
+    pointer-events: none;
+    user-select: none;
+}
+
+.tree-art__glow {
+    /* 底部光晕：以 .tree-art 为基准，水平居中托在树干正下方，位于树身后方 */
+    position: absolute;
+    left: 50%;
+    bottom: -2%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 19%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center,
+        rgba(255, 224, 160, 0.50) 0%,
+        rgba(255, 196, 110, 0.20) 45%,
+        rgba(255, 196, 110, 0) 75%);
+    filter: blur(16px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tree-art__tree {
+    /* 填满容器：绝对定位铺满 .tree-art，图片按比例 contain 不拉伸 */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+
+.tree-art__topper {
+    /* 定位（left / top / width 由 JS 内联样式给出） */
+    position: absolute;
+    z-index: 2;
+
+    /* 交互 */
+    pointer-events: none;
+    user-select: none;
+}
+
+.tree-art__ornament {
+    /* 定位与大小 */
+    position: absolute;
+    width: 20%;
+    transform-origin: 50% 8%; /* 挂点（近顶部中心），保证从挂点向下摇摆 */
+    z-index: 2;
+
+    /* 摇摆动画（duration / phase / angle 由 JS 内联自定义属性给出） */
+    animation: tree-breeze var(--breeze-duration) ease-in-out var(--breeze-phase) infinite alternate;
+
+    /* 交互 */
+    pointer-events: none;
+    user-select: none;
+}
+
+.tree-art__ornament img {
+    display: block;
+    width: 100%;
+
+    /* 交互 */
+    pointer-events: none;
+    user-select: none;
+}
+
+@keyframes tree-breeze {
+    0%   { transform: rotate(calc(var(--breeze-angle) * -1)); }
+    50%  { transform: rotate(var(--breeze-angle)); }
+    100% { transform: rotate(calc(var(--breeze-angle) * -1)); }
+}
+
+/* ========== 底部提示 ========== */
+.tip {
+    /* 定位 */
+    position: absolute;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+
+    /* 层级 */
+    z-index: 2; /* 雪花层（10）覆盖其上 */
+
+    /* 文本 */
+    font-size: 12px;
+    letter-spacing: .25em;
+
+    /* 装饰 */
+    color: rgba(255, 255, 255, .78);
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, .55),
+        0 0 18px rgba(255, 200, 230, .35);
+
+    /* 交互 */
+    pointer-events: none;
+    user-select: none;
+}
+
+.tip .spark {
+    /* 布局 */
+    display: inline-block;
+
+    /* 文本 */
+    font-size: 9px;
+    vertical-align: 1px;
+
+    /* 动画 */
+    animation: spark 2.6s ease-in-out infinite;
+}
+
+.tip .spark:last-child {
+    animation-delay: 1.3s;
+}
+
+@keyframes spark {
+    0%, 100% {
+        opacity: .45;
+        transform: scale(.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ========== 移动端适配 ========== */
+@media (max-width: 767px) {
+    /* 主标题上移，与树形成上中下层次 */
+    .greeting {
+        top: 24%;
+    }
+
+    /* 缩小字号、降低文字发光消耗（text-shadow 比 filter 更省） */
+    .greeting .en {
+        font-size: clamp(1.7rem, 9vw, 2.4rem);
+        text-shadow: 0 0 8px rgba(255, 255, 255, .5);
+    }
+
+    .greeting .cn {
+        font-size: clamp(.8rem, 3.8vw, 1rem);
+        letter-spacing: .3em;
+        text-indent: .3em;
+        text-shadow: 0 0 6px rgba(255, 255, 255, .35);
+    }
+
+    .tip {
+        font-size: 11px;
+        text-shadow: 0 0 6px rgba(255, 255, 255, .4);
+    }
+}
+
+/* ========== 图片预加载遮罩 ========== */
+.loading-mask {
+    /* 定位：全屏纯黑遮罩，图片加载完成前挡住半成品界面 */
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    /* 视觉 */
+    background: #000;
+
+    /* 过渡：加载完成后淡出 */
+    opacity: 1;
+    transition: opacity .6s ease;
+
+    /* 交互：加载期间挡住点击 */
+    pointer-events: auto;
+}
+
+body:not(.is-loading) .loading-mask {
+    opacity: 0;
+    pointer-events: none;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="心曲盛宴 · 满屏爱心弹窗粒子特效">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#000000">
+        <meta name="color-scheme" content="dark">
+
+        <link rel="stylesheet" href="./static/css/common/init.css">
+        <link rel="stylesheet" href="./static/css/heart/heart.css">
+
+        <link rel="icon" href="https://fileassets.us.ci/file/avatar/avatar.png" type="image/png">
+        <title>心曲盛宴</title>
+    </head>
+    <body>
+        <!-- 斜向流星光束背景：纯 CSS 稳定实现（无需 Canvas/JS） -->
+        <div class="meteor-bg" aria-hidden="true">
+            <!-- 斜放容器：固定旋转 -35deg，把内部水平光束转成斜向，光束从左下角向右上滑出视口 -->
+            <div class="meteor-track">
+                <span class="meteor-beam" style="--top: 30%; --left: 3%;  --delay: 0ms;    --cycle: 5600ms;"></span>
+                <span class="meteor-beam" style="--top: 44%; --left: 8%;  --delay: 550ms;  --cycle: 12000ms;"></span>
+                <span class="meteor-beam" style="--top: 58%; --left: 13%; --delay: 1150ms; --cycle: 8000ms;"></span>
+                <span class="meteor-beam" style="--top: 72%; --left: 18%; --delay: 1750ms; --cycle: 5200ms;"></span>
+                <span class="meteor-beam" style="--top: 86%; --left: 23%; --delay: 2350ms; --cycle: 11000ms;"></span>
+                <span class="meteor-beam" style="--top: 98%; --left: 28%; --delay: 2950ms; --cycle: 7600ms;"></span>
+                <span class="meteor-beam" style="--top: 40%; --left: 5%;  --delay: 3600ms; --cycle: 13500ms;"></span>
+                <span class="meteor-beam" style="--top: 54%; --left: 11%; --delay: 4200ms; --cycle: 6000ms;"></span>
+                <span class="meteor-beam" style="--top: 68%; --left: 16%; --delay: 4800ms; --cycle: 8400ms;"></span>
+                <span class="meteor-beam" style="--top: 82%; --left: 21%; --delay: 5400ms; --cycle: 13000ms;"></span>
+                <span class="meteor-beam" style="--top: 94%; --left: 26%; --delay: 6000ms; --cycle: 7000ms;"></span>
+                <span class="meteor-beam" style="--top: 62%; --left: 32%; --delay: 6600ms; --cycle: 5200ms;"></span>
+                <span class="meteor-beam" style="--top: 46%; --left: 20%; --delay: 7200ms; --cycle: 9000ms;"></span>
+                <span class="meteor-beam" style="--top: 34%; --left: 15%; --delay: 7750ms; --cycle: 12800ms;"></span>
+                <span class="meteor-beam" style="--top: 22%; --left: 9%;  --delay: 8300ms; --cycle: 6400ms;"></span>
+            </div>
+        </div>
+
+        <!-- 开始界面 -->
+        <div class="start-screen" id="startScreen">
+            <!-- 中心星环 + 柔和光晕装饰（置于内容后方，不拦截点击） -->
+            <div class="start-halo" aria-hidden="true">
+                <div class="start-halo-ring"></div>
+                <div class="start-halo-glow"></div>
+            </div>
+
+            <div class="start-inner">
+                <div class="start-badge">✦ 心曲盛宴 ✦</div>
+                <h1 class="start-text">准备好了吗？</h1>
+                <p class="start-sub">星光已就位，赴一场心意之约</p>
+                <button class="start-btn" id="startBtn">开始吧</button>
+            </div>
+        </div>
+
+        <!-- 结束后的重播按钮 -->
+        <button class="replay-btn" id="replayBtn">再来一遍</button>
+
+        <script src="./static/js/heart/heart.js"></script>
+    </body>
+</html>

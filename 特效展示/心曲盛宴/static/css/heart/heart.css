@@ -1,0 +1,441 @@
+/* ========== 弹窗尺寸变量（移动端由 JS 动态覆写） ========== */
+:root {
+    --popup-w: 140px;
+    --popup-h: 50px;
+    --popup-font-size: 14px;
+}
+
+/* ========== 弹窗基础样式 ========== */
+.popup {
+    /* 布局 */
+    position: fixed;
+    width: var(--popup-w);
+    height: var(--popup-h);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    padding: 0 4px;
+    white-space: nowrap; /* 保持单行，避免换行溢出 */
+    overflow: hidden;    /* 兜底：任何情况都不让文字溢出卡片 */
+
+    /* 彻底移除 box-shadow，防止重叠产生虚影 */
+    box-shadow: none;
+
+    /* 文本：按底色匹配深色高对比（默认深紫黑），字重 600，浅色投影提升清晰度 */
+    color: var(--card-text, #1f1a2e);
+    font-size: var(--popup-font-size);
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+
+    /* 层级 */
+    z-index: 1000;
+
+    /* 硬件加速：强制 GPU 渲染，避免大量弹窗掉帧拖影 */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: opacity;
+
+    /* 用 CSS 关键帧动画替代 JS setTimeout 触发淡入，渲染更流畅 */
+    opacity: 1;
+    animation: fadeIn 0.2s;
+    transition: opacity 0.3s ease-in-out;
+
+    /* 交互：允许悬停/聚焦以提升到最上层 */
+    pointer-events: auto;
+}
+
+/* ========== 淡入关键帧动画 ========== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* 中心「我喜欢你」卡片：最醒目，不透明粉彩，字重最高，层级最高 */
+.popup-hero {
+    background-color: #ffc0cb;
+    color: #831843;
+    font-weight: 700;
+    z-index: 1500;
+}
+
+/* 悬停/聚焦：提升到最上层（仍低于中心卡片 1500），恢复满透明，保持高对比 */
+.popup:hover,
+.popup:focus-visible {
+    z-index: 1400;
+    opacity: 1 !important;
+}
+
+/* ========== 开始界面 ========== */
+.start-screen {
+    /* 布局 */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 层级 */
+    z-index: 2000;
+
+    /* 装饰：隐藏溢出，避免光环超出屏幕产生滚动条 */
+    overflow: hidden;
+
+    /* 动画 */
+    transition: opacity 0.3s ease;
+}
+
+/* 中心内容栈：垂直居中，层次分明，留白舒适不铺满整屏 */
+.start-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    text-align: center;
+}
+
+/* 中心星环 + 柔和光晕：绝对定位在内容后方，不拦截点击 */
+.start-halo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(82vmin, 540px);
+    height: min(82vmin, 540px);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+    animation: halo-breathe 7s ease-in-out infinite alternate;
+}
+
+/* 圆形细环：青绿 → 冰蓝 → 紫罗兰 → 粉紫，缓慢旋转 */
+.start-halo-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #2dd4bf, #38bdf8, #8b5cf6, #e879f9, #2dd4bf);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+    animation: halo-spin 30s linear infinite;
+}
+
+/* 柔和径向光晕 */
+.start-halo-glow {
+    position: absolute;
+    inset: 20%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.45), rgba(139, 92, 246, 0.18) 45%, transparent 70%);
+    filter: blur(12px);
+}
+
+/* 顶部小徽章：淡青 → 粉紫 渐变，字距加宽 */
+.start-badge {
+    color: #a5d8ff; /* 兜底，防止渐变裁剪异常时文字消失 */
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(90deg, #7dd3fc, #a78bfa, #f0abfc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: clamp(12px, 3.4vw, 14px);
+    letter-spacing: 0.5em;
+    text-indent: 0.5em;
+    white-space: nowrap;
+}
+
+/* 主标题：白 → 淡冰蓝 → 淡粉 柔和渐变 + 轻微辉光 */
+.start-text {
+    color: #ffffff; /* 兜底 */
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(180deg, #ffffff 0%, #cdefff 48%, #f9d3ec 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: clamp(30px, 9vw, 46px);
+    letter-spacing: 6px;
+    text-indent: 6px;
+    filter: drop-shadow(0 0 16px rgba(150, 215, 255, 0.5));
+}
+
+/* 副标题：低透明度灰蓝，字距略宽 */
+.start-sub {
+    color: rgba(148, 163, 184, 0.55);
+    font-size: clamp(12px, 3.4vw, 14px);
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+    white-space: nowrap;
+}
+
+/* 中心星环：呼吸 / 旋转关键帧 */
+@keyframes halo-breathe {
+    from { opacity: 0.15; }
+    to   { opacity: 0.25; }
+}
+
+@keyframes halo-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+.start-btn {
+    /* 布局 */
+    position: relative;
+    overflow: hidden;
+    margin-top: 16px;
+    padding: 12px 48px;
+
+    /* 文本 */
+    font-size: clamp(16px, 5vw, 18px);
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-indent: 6px;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+
+    /* 玻璃拟态：半透明深色 → 淡紫渐变背景 + 背景模糊 */
+    background: linear-gradient(135deg, rgba(30, 27, 60, 0.55), rgba(88, 28, 135, 0.42));
+    border: none;
+    border-radius: 999px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    /* 柔和外发光：默认克制 */
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.22);
+
+    /* 交互 */
+    cursor: pointer;
+
+    /* 动画 */
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+/* 1px 极光渐变描边：青蓝 → 紫 → 粉 */
+.start-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(90deg, #2dd4bf, #38bdf8, #8b5cf6, #e879f9);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* 扫光条：默认隐藏，hover 时扫过 */
+.start-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.5) 50%, transparent);
+    transform: translateX(-160%) skewX(-20deg);
+    pointer-events: none;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 26px rgba(139, 92, 246, 0.45), 0 0 42px rgba(232, 121, 249, 0.25);
+}
+
+.start-btn:hover::after {
+    animation: btn-sweep 1s ease-in-out forwards;
+}
+
+.start-btn:active {
+    transform: translateY(-1px) scale(0.98);
+    transition-duration: 0.08s;
+}
+
+/* 扫光关键帧 */
+@keyframes btn-sweep {
+    to { transform: translateX(240%) skewX(-20deg); }
+}
+
+/* 减少动态效果：关闭上浮/扫光/呼吸旋转动画 */
+@media (prefers-reduced-motion: reduce) {
+    .start-btn {
+        transition: none;
+    }
+
+    .start-btn::after {
+        display: none;
+    }
+
+    .start-btn:hover,
+    .start-btn:active {
+        transform: none;
+    }
+
+    .start-halo,
+    .start-halo-ring {
+        animation: none;
+    }
+}
+
+/* ========== 重播按钮 ========== */
+.replay-btn {
+    /* 定位 */
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    /* 层级 */
+    z-index: 2000;
+
+    /* 布局：inline-flex 居中 + 强制单行 + 内容自适应宽度 */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+    width: max-content;
+    max-width: 80vw;
+    padding: 12px 36px;
+
+    /* 文本 */
+    font-size: clamp(16px, 5vw, 18px);
+    letter-spacing: 6px;
+    color: #ffffff;
+
+    /* 装饰 */
+    background: rgba(255, 192, 203, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+
+    /* 交互：默认隐藏，由 .show 控制显隐 */
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+
+    /* 动画 */
+    transition: opacity 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.replay-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.replay-btn:hover {
+    background: rgba(255, 192, 203, 0.35);
+    box-shadow: 0 0 20px rgba(255, 192, 203, 0.5);
+}
+
+/* ========== 斜向流星光束背景：纯 CSS（关键帧仅驱动 transform/opacity） ========== */
+.meteor-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* 斜放容器：固定旋转 -35deg，把内部水平光束转成斜向；放大覆盖旋转后的四角 */
+.meteor-track {
+    position: absolute;
+    left: -20%;
+    top: -20%;
+    width: 140%;
+    height: 140%;
+    transform: rotate(-35deg);
+    transform-origin: 50% 50%;
+}
+
+/* 单条光束：细窄渐变核心 + 光晕拖尾 + 头部亮点，仅由关键帧驱动 translate 与 opacity 两个合成层属性 */
+.meteor-beam {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: var(--w, 220px);
+    height: var(--h, 2px);
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        var(--c, rgba(147, 197, 253, 0.85)) 48%,
+        rgba(255, 255, 255, 0.85) 82%,
+        #ffffff 96%);
+    opacity: 0;
+    transform: translateX(0);
+    animation: meteor-slide var(--cycle, 8000ms) linear infinite;
+    animation-delay: var(--delay, 0ms);
+    animation-fill-mode: backwards;
+    will-change: transform, opacity;
+}
+
+/* 光晕拖尾：更宽更柔的一层色光，让光束有体积感（模糊为静态，随父级一起合成移动） */
+.meteor-beam::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: calc(var(--h, 2px) * 9);
+    transform: translateY(-50%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent 0%, var(--c, rgba(147, 197, 253, 0.85)) 55%, rgba(255, 255, 255, 0.9) 96%);
+    opacity: 0.22;
+    filter: blur(calc(var(--h, 2px) * 1.5));
+}
+
+/* 头部亮点：中心白核 + 色晕，并叠加轻微闪烁脉冲 */
+.meteor-beam::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    width: calc(var(--h, 2px) * 10);
+    height: calc(var(--h, 2px) * 10);
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, var(--c, rgba(147, 197, 253, 0.85)) 45%, transparent 72%);
+    animation: meteor-head-pulse 300ms ease-in-out infinite alternate;
+}
+
+/* 头部光点闪烁：只动 opacity，配合父级淡入淡出形成流星“闪闪”质感 */
+@keyframes meteor-head-pulse {
+    from { opacity: 0.6; }
+    to   { opacity: 1; }
+}
+
+/* 关键帧：仅 translate + opacity。0%→40% 从左下角滑出视口（到达 --dist），40%→100% 保持视口外并不可见（等效“自动删除”） */
+@keyframes meteor-slide {
+    0%   { transform: translateX(0);               opacity: 0; }
+    6%   { opacity: var(--peak, 0.9); }
+    40%  { transform: translateX(var(--dist, 140vw)); opacity: 0; }
+    100% { transform: translateX(var(--dist, 140vw)); opacity: 0; }
+}
+
+/* 各光束在长度 / 粗细 / 颜色 / 滑行距离 / 亮度上错开，避免过于单一 */
+.meteor-beam:nth-child(1) { --w: 260px; --h: 2px; --c: rgba(147, 197, 253, 0.90); --dist: 150vw; --peak: 0.95; }
+.meteor-beam:nth-child(2) { --w: 170px; --h: 1px; --c: rgba(103, 232, 249, 0.85); --dist: 128vw; --peak: 0.80; }
+.meteor-beam:nth-child(3) { --w: 320px; --h: 3px; --c: rgba(167, 139, 250, 0.85); --dist: 165vw; --peak: 0.90; }
+.meteor-beam:nth-child(4) { --w: 200px; --h: 2px; --c: rgba(96, 165, 250, 0.90);  --dist: 140vw; --peak: 0.85; }
+.meteor-beam:nth-child(5) { --w: 240px; --h: 1px; --c: rgba(45, 212, 191, 0.80); --dist: 135vw; --peak: 0.75; }
+.meteor-beam:nth-child(6) { --w: 290px; --h: 2px; --c: rgba(224, 242, 254, 0.95); --dist: 155vw; --peak: 1.00; }
+.meteor-beam:nth-child(7) { --w: 180px; --h: 2px; --c: rgba(129, 140, 248, 0.85); --dist: 125vw; --peak: 0.80; }
+.meteor-beam:nth-child(8) { --w: 340px; --h: 3px; --c: rgba(125, 211, 252, 0.90); --dist: 170vw; --peak: 0.90; }
+.meteor-beam:nth-child(9)  { --w: 210px; --h: 1px; --c: rgba(196, 181, 253, 0.85); --dist: 145vw; --peak: 0.85; }
+.meteor-beam:nth-child(10) { --w: 230px; --h: 2px; --c: rgba(186, 230, 253, 0.90); --dist: 148vw; --peak: 0.90; }
+.meteor-beam:nth-child(11) { --w: 160px; --h: 1px; --c: rgba(45, 212, 191, 0.80);  --dist: 122vw; --peak: 0.75; }
+.meteor-beam:nth-child(12) { --w: 300px; --h: 2px; --c: rgba(167, 139, 250, 0.85); --dist: 162vw; --peak: 0.90; }
+.meteor-beam:nth-child(13) { --w: 190px; --h: 1px; --c: rgba(125, 211, 252, 0.90); --dist: 132vw; --peak: 0.85; }
+.meteor-beam:nth-child(14) { --w: 270px; --h: 3px; --c: rgba(103, 232, 249, 0.85); --dist: 152vw; --peak: 0.85; }
+.meteor-beam:nth-child(15) { --w: 150px; --h: 1px; --c: rgba(224, 242, 254, 0.95); --dist: 118vw; --peak: 0.95; }
+
+/* 系统开启「减少动态」：取消动画，直接显示微弱的静态光迹 */
+@media (prefers-reduced-motion: reduce) {
+    .meteor-beam {
+        animation: none;
+        opacity: 0.30;
+        transform: translateX(0);
+    }
+    .meteor-beam::after {
+        animation: none;
+    }
+}
