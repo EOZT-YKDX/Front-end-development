@@ -1,0 +1,76 @@
+{
+    "games": {
+        "label": "game / 小游戏",
+        "title": "一点空闲，一点乐趣",
+        "lead": "全部在浏览器端运行，无需安装，点开即玩。成绩只存在本地，关掉页面也不会丢。",
+        "categories": [
+            {
+                "id": "merge-puzzle",
+                "label": "01 / Merge & Puzzle",
+                "items": [
+                    {
+                        "id": "mambo",
+                        "type": "01 / Merge",
+                        "title": "合成曼波",
+                        "desc": "把相同的曼波叠在一起，一路合成到超级曼波。物理引擎驱动的休闲小游戏。",
+                        "source": "Browser",
+                        "status": "可玩",
+                        "ready": true,
+                        "stack": ["Matter.js", "物理合成"],
+                        "href": "./games/mambo/index.html"
+                    },
+                    {
+                        "id": "2048",
+                        "type": "02 / Numbers",
+                        "title": "2048",
+                        "desc": "上下左右滑动合并相同数字，从 2 一路叠到 2048。",
+                        "source": "Browser",
+                        "status": "可玩",
+                        "ready": true,
+                        "stack": ["网格", "数字合并"],
+                        "href": "./games/2048/index.html"
+                    }
+                ]
+            },
+            {
+                "id": "arcade",
+                "label": "02 / Arcade",
+                "items": [
+                    {
+                        "id": "snake",
+                        "type": "01 / Snake",
+                        "title": "贪吃蛇",
+                        "desc": "吃掉果子变长，撞墙或咬到自己即结束，越往后越考验走位。",
+                        "source": "Browser",
+                        "status": "可玩",
+                        "ready": true,
+                        "stack": ["实时移动"],
+                        "href": "./games/snake/index.html"
+                    },
+                    {
+                        "id": "breakout",
+                        "type": "02 / Breakout",
+                        "title": "打砖块",
+                        "desc": "用挡板弹起小球，逐层敲掉砖块，连击越快得分越高。",
+                        "source": "Browser",
+                        "status": "可玩",
+                        "ready": true,
+                        "stack": ["Canvas", "碰撞"],
+                        "href": "./games/breakout/index.html"
+                    },
+                    {
+                        "id": "endless-run",
+                        "type": "03 / Endless Run",
+                        "title": "无尽跑酷",
+                        "desc": "三条跑道上左右换道，穿过运算门扩大队伍，顺手捡金币、绕开陷阱。赛道没有终点，越跑越快、障碍越密。",
+                        "source": "Browser",
+                        "status": "可玩",
+                        "ready": true,
+                        "stack": ["Three.js", "3D 跑酷"],
+                        "href": "./games/endless-run/index.html"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- 首页：游戏集入口 -->
+  <url>
+    <loc>https://games.ykdx.us.ci/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 合成曼波：物理引擎驱动的合成玩法 -->
+  <url>
+    <loc>https://games.ykdx.us.ci/games/mambo/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 2048：数字合并 -->
+  <url>
+    <loc>https://games.ykdx.us.ci/games/2048/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 贪吃蛇：实时移动 -->
+  <url>
+    <loc>https://games.ykdx.us.ci/games/snake/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 打砖块：Canvas 碰撞 -->
+  <url>
+    <loc>https://games.ykdx.us.ci/games/breakout/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- 无尽跑酷：Three.js 3D 跑酷 -->
+  <url>
+    <loc>https://games.ykdx.us.ci/games/endless-run/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

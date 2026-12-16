@@ -1,0 +1,420 @@
+:root {
+  --bg-deep: #0b0d10;
+  --bg-panel: #12161b;
+  --bg-stage: #0e1216;
+  --line: #232a33;
+  --text-main: #e6ebf2;
+  --text-dim: #6b7480;
+  --accent: #7ee787;
+  --coin: #ffd54a;
+  --stage-width: 960px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding: 12px 16px;
+  overflow: hidden;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-weight: 400;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 容器只保留宽度上限，高度完全交给外层 iframe：
+   外层窗口变高时，这里的可用高度跟着变高，舞台同步撑满 */
+#game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(var(--stage-width), 100%);
+  height: 100%;
+  min-height: 0;
+}
+
+/* 顶部条改成三列网格：左右两列等宽，标题固定在中间列，
+   这样右侧放了重新开始按钮后，标题依旧落在整条的正中。
+   两侧用 minmax(0, 1fr) 而不是 1fr：1fr 的自动最小尺寸会被内容撑开，
+   窄屏下右侧会比左侧宽，标题就偏了；允许收到 0 才能保证两列严格等宽 */
+#hud {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-panel);
+}
+
+.hud-title {
+  grid-column: 2;
+  justify-self: center;
+  max-width: 100%;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 6px;
+  font-weight: 500;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 顶部按钮沿用 2048 / 贪吃蛇的细边框风格：字距拉开、悬停变强调色 */
+.hud-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.hud-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #161b21;
+}
+
+.hud-button:active {
+  background: #1b2129;
+}
+
+.hud-button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 舞台按 16:9 作为「最小」比例，并允许纵向继续撑高：
+   外层窗口变高时，这里的剩余高度被它吃掉，画布区跟着一起变高，
+   两层窗口的高度始终同步；窄屏宽度不够时再退回 16:9 等比缩放 */
+#stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--bg-stage);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background-color: var(--bg-deep);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 悬浮 UI 容器：铺在 canvas 上层，默认不吃指针事件，交互元素按需开启 */
+#ui {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.ui-top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.ui-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(13, 17, 22, 0.86);
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+
+.stat-value {
+  font-family: 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+  font-size: 15px;
+  line-height: 1.1;
+  font-weight: 500;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-chip-coin .stat-value {
+  color: var(--coin);
+}
+
+.stat-chip-distance .stat-value {
+  color: var(--accent);
+}
+
+/* 弹窗结构、配色、按钮与 2048 / 贪吃蛇保持一致 */
+.overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  /* 移动端不再使用 backdrop-filter：遮罩铺满整个画布区，
+     模糊背景会强制 GPU 额外开一条合成通道，是间歇性掉帧的主要来源。
+     改用足够不透明的纯色背景，视觉上几乎等价，合成开销为零 */
+  background: rgba(9, 11, 14, 0.94);
+  pointer-events: auto;
+}
+
+.overlay.is-visible {
+  display: flex;
+}
+
+/* 开始遮罩：居中浮一张卡片，背后的人群与赛道照常可见，
+   只有按钮可点，避免全屏蒙层把刚排好的人群完全盖住 */
+.overlay-start {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  gap: 8px;
+  padding: 28px 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(9, 11, 14, 0.86);
+  pointer-events: auto;
+}
+
+/* 暂停遮罩：只在画面中央浮一块提示卡，顶部数据条照常可见，也不拦截触摸 */
+.overlay-pause {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  gap: 6px;
+  padding: 20px 32px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(9, 11, 14, 0.72);
+  pointer-events: none;
+}
+
+.overlay-label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--text-dim);
+}
+
+.overlay-title {
+  font-size: 24px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.overlay-score {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* 暂停卡片里的键盘提示由 main.js 按设备类型设置 hidden，
+   这里显式兜底，避免后续给 .overlay-score 加 display 时把 hidden 覆盖掉 */
+.pause-hint[hidden] {
+  display: none;
+}
+
+.overlay-score b {
+  margin-left: 4px;
+  font-family: 'Consolas', 'SFMono-Regular', ui-monospace, monospace;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--coin);
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.overlay-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 28px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.overlay-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #161b21;
+}
+
+.overlay-button:active {
+  background: #1b2129;
+}
+
+.overlay-button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.overlay-button-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-dim);
+}
+
+.overlay-button-ghost:hover {
+  border-color: var(--line);
+  background: transparent;
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 10px 10px;
+  }
+
+  #game-container {
+    gap: 10px;
+  }
+
+  #hud {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .hud-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .hud-button {
+    padding: 7px 10px;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .ui-top {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .stat-chip {
+    padding: 3px 8px;
+    gap: 6px;
+  }
+
+  /* 三块数据在窄屏下允许换行，避免挤成一条 */
+  .ui-stats {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .stat-value {
+    font-size: 13px;
+  }
+
+  /* 开始卡片是绝对定位 + left:50%，未声明宽度时只能收缩到舞台的一半，
+     窄屏下文字被挤成多行、卡片又窄又高。这里给出明确宽度上限，
+     并收紧纵向留白，让卡片变宽变矮，宽高比接近桌面版 */
+  .overlay-start {
+    width: min(88%, 400px);
+    gap: 6px;
+    padding: 18px 22px;
+  }
+
+  .overlay-start .overlay-actions {
+    margin-top: 4px;
+  }
+
+  .overlay-title {
+    font-size: 20px;
+    letter-spacing: 3px;
+  }
+
+  .overlay-button {
+    padding: 9px 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+}
