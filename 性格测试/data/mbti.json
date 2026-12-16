@@ -1,0 +1,661 @@
+{
+  "label": "MBTI / 测试",
+  "title": "测试你的 MBTI 人格",
+  "lead": "从题库中随机抽题，测出你的 16 型人格。全程本地计算，结果只留在你自己的浏览器里。",
+  "intro": {
+    "title": "四个维度，测出你的 16 型人格",
+    "desc": "随机抽取情境题，安全私密。",
+    "descSub": "E/I、S/N、T/F、J/P，探索你的真实性格类型。",
+    "descs": {
+      "20": "随机抽取 20 道情境题，安全私密。",
+      "40": "随机抽取 40 道情境题，安全私密。",
+      "60": "随机抽取 60 道情境题，安全私密。"
+    }
+  },
+  "axes": [
+    {
+      "id": "EI",
+      "name": "E / I",
+      "poles": [
+        {
+          "id": "E",
+          "name": "外向"
+        },
+        {
+          "id": "I",
+          "name": "内向"
+        }
+      ]
+    },
+    {
+      "id": "SN",
+      "name": "S / N",
+      "poles": [
+        {
+          "id": "S",
+          "name": "实感"
+        },
+        {
+          "id": "N",
+          "name": "直觉"
+        }
+      ]
+    },
+    {
+      "id": "TF",
+      "name": "T / F",
+      "poles": [
+        {
+          "id": "T",
+          "name": "思考"
+        },
+        {
+          "id": "F",
+          "name": "情感"
+        }
+      ]
+    },
+    {
+      "id": "JP",
+      "name": "J / P",
+      "poles": [
+        {
+          "id": "J",
+          "name": "判断"
+        },
+        {
+          "id": "P",
+          "name": "知觉"
+        }
+      ]
+    }
+  ],
+  "personalities": {
+    "INTJ": {
+      "name": "建筑师",
+      "tagline": "独立而有远见的战略家",
+      "desc": "你是天生的战略家，习惯用理性搭建长远蓝图，做事讲求效率与逻辑。你不喜欢无意义的社交，更愿把精力留给真正有价值的目标。你对自己和世界都要求极高，冷静外表下藏着对少数人的忠诚与温柔。"
+    },
+    "INTP": {
+      "name": "逻辑学家",
+      "tagline": "冷静思辨的思考者",
+      "desc": "你的大脑永远在运转，对世界充满好奇，喜欢拆解问题直到找到本质。你不轻易接受现成答案，享受在抽象概念里自由驰骋。看似随和，其实内心有套严谨的逻辑体系，只是懒得向所有人解释。"
+    },
+    "ENTJ": {
+      "name": "指挥官",
+      "tagline": "雷厉风行的领导者",
+      "desc": "你天生具备领导力，目标感极强，总能迅速看清全局并制定策略。你不怕承担责任，习惯推动事情向前走，讨厌低效与拖延。你的果断和魄力让人信赖，但也别忘了偶尔停下来听听身边人的感受。"
+    },
+    "ENTP": {
+      "name": "辩论家",
+      "tagline": "机敏善辩的创新者",
+      "desc": "你思维敏捷，点子层出不穷，总能在别人想不到的地方找到突破口。你享受头脑交锋，喜欢挑战权威和传统。你的活力与创意极具感染力，只是有时需要把天马行空的想法真正落地。"
+    },
+    "INFJ": {
+      "name": "提倡者",
+      "tagline": "理想主义的引路人",
+      "desc": "你安静而深刻，内心怀揣着改变世界的理想。你极富洞察力，能敏锐感知他人的情绪，却习惯把自己的柔软藏起来。你对少数人极度真诚，渴望找到志同道合的伙伴，一起实现心中的价值。"
+    },
+    "INFP": {
+      "name": "调停者",
+      "tagline": "温柔坚定的理想家",
+      "desc": "你内心柔软又充满理想，追求意义与真实，讨厌虚伪和功利。你有着丰富的内心世界，常常沉浸在自己的想象里。虽然外表安静，但对待认定的价值，你会展现出惊人的坚持与勇气。"
+    },
+    "ENFJ": {
+      "name": "主人公",
+      "tagline": "温暖有力的鼓舞者",
+      "desc": "你天生富有感染力，真诚关心他人，总能带动身边的人一起成长。你擅长发现别人的潜力，并愿意付出时间去帮助他们。你的温暖和责任感让团队充满凝聚力，是大家信赖的主心骨。"
+    },
+    "ENFP": {
+      "name": "竞选者",
+      "tagline": "热情洋溢的追梦人",
+      "desc": "你充满热情与想象力，对人和世界永远抱有真诚的好奇。你讨厌一成不变，喜欢探索新的可能性，也乐于鼓励他人做自己。你的快乐很有感染力，只是偶尔需要给热情加上一点坚持。"
+    },
+    "ISTJ": {
+      "name": "物流师",
+      "tagline": "务实可靠的执行者",
+      "desc": "你踏实稳重，做事有条不紊，是大家最放心的依靠。你重承诺、守规矩，习惯用事实和经验说话。你不爱张扬，却用一次次可靠的交付赢得信任。你的认真和坚持，是最难得的长久品质。"
+    },
+    "ISFJ": {
+      "name": "守卫者",
+      "tagline": "细心体贴的守护者",
+      "desc": "你温柔细腻，总能在别人之前察觉到需求，并默默把事情做好。你重视承诺与责任，习惯用行动关心所爱之人。你不善表达，却把深情藏进了每一件小事里，是真正值得托付的人。"
+    },
+    "ESTJ": {
+      "name": "总经理",
+      "tagline": "高效有序的管理者",
+      "desc": "你务实果断，讲究秩序与效率，天生适合统筹全局。你相信规则和努力的力量，习惯把复杂的事情拆解得井井有条。你说话直接、办事靠谱，是团队里不可或缺的定盘星。"
+    },
+    "ESFJ": {
+      "name": "执政官",
+      "tagline": "热心周到的组织者",
+      "desc": "你热情周到，天生善于照顾人和维护关系。你喜欢和谐的氛围，愿意为集体付出，把大家凝聚在一起。你的真诚和体贴让身边的人感到被重视，是朋友圈里最温暖的存在。"
+    },
+    "ISTP": {
+      "name": "鉴赏家",
+      "tagline": "冷静动手的实干家",
+      "desc": "你冷静务实，动手能力强，喜欢研究事物到底怎么运转。你不爱空谈，更愿意亲手解决问题。你崇尚自由与独立，享受独处的自在，但对真正感兴趣的事会投入惊人的专注。"
+    },
+    "ISFP": {
+      "name": "探险家",
+      "tagline": "细腻随性的艺术家",
+      "desc": "你敏感而富有审美，用独特的方式感受世界，不喜欢被条条框框束缚。你温柔随和，习惯用行动而非语言表达情感。你活在当下，珍惜真实而美好的体验，身上有股安静又迷人的魅力。"
+    },
+    "ESTP": {
+      "name": "企业家",
+      "tagline": "敢想敢干的行动派",
+      "desc": "你精力充沛，反应迅速，天生喜欢刺激与挑战。你不怕冒险，习惯先行动再调整，在瞬息万变的环境里如鱼得水。你的果敢和感染力让人忍不住跟着你一起冲。"
+    },
+    "ESFP": {
+      "name": "表演者",
+      "tagline": "活力四射的开心果",
+      "desc": "你是人群里的快乐源泉，热情开朗，走到哪里都能点亮气氛。你热爱生活，喜欢新鲜有趣的体验，也乐于把快乐分享给身边的人。你的真诚和活力，让每一天都变得生动起来。"
+    }
+  },
+  "scale": [
+  {
+    "text": "非常不同意",
+    "value": -2
+  },
+  {
+    "text": "不同意",
+    "value": -1
+  },
+  {
+    "text": "不确定",
+    "value": 0
+  },
+  {
+    "text": "同意",
+    "value": 1
+  },
+  {
+    "text": "非常同意",
+    "value": 2
+  }
+],
+  "questions": [
+  {
+    "id": "m1",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": false,
+    "text": "在聚会上，我更愿意主动去认识新朋友，而不是待在熟悉的人身边。"
+  },
+  {
+    "id": "m2",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": false,
+    "text": "和一群人待在一起，我会越来越兴奋、有精神。"
+  },
+  {
+    "id": "m3",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": true,
+    "text": "热闹的场合待久了，我只想早点离开去独处。"
+  },
+  {
+    "id": "m4",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": false,
+    "text": "我喜欢成为人群中的焦点，被大家注意。"
+  },
+  {
+    "id": "m5",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": true,
+    "text": "比起出门聚会，一个人待着更让我感到自在。"
+  },
+  {
+    "id": "m6",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": false,
+    "text": "遇到开心的事，我第一反应是分享给别人。"
+  },
+  {
+    "id": "m7",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": true,
+    "text": "我更愿意和一两个熟人深聊，而不是到处结识新朋友。"
+  },
+  {
+    "id": "m8",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": false,
+    "text": "和新认识的人聊天，我很容易打开话匣子。"
+  },
+  {
+    "id": "m9",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": true,
+    "text": "社交活动对我来说很消耗精力。"
+  },
+  {
+    "id": "m10",
+    "axis": "EI",
+    "pole": "E",
+    "reverse": true,
+    "text": "独处比参加聚会更让我放松。"
+  },
+  {
+    "id": "m11",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": false,
+    "text": "我更相信亲身体验和看得见的事实。"
+  },
+  {
+    "id": "m12",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": false,
+    "text": "做事情时，我喜欢按具体步骤一步步来。"
+  },
+  {
+    "id": "m13",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": true,
+    "text": "比起具体细节，我更在意事情背后的含义和可能性。"
+  },
+  {
+    "id": "m14",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": false,
+    "text": "描述事情时，我习惯还原具体的时间、地点和经过。"
+  },
+  {
+    "id": "m15",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": true,
+    "text": "我常常走神，去想未来的各种画面和可能。"
+  },
+  {
+    "id": "m16",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": false,
+    "text": "学新东西时，有具体的例子我才记得牢。"
+  },
+  {
+    "id": "m17",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": true,
+    "text": "我更喜欢抽象的概念和天马行空的联想。"
+  },
+  {
+    "id": "m18",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": false,
+    "text": "做决定时，我更依赖过去的经验教训。"
+  },
+  {
+    "id": "m19",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": true,
+    "text": "我更关注一件事可能变成什么样，而不是它现在是什么样。"
+  },
+  {
+    "id": "m20",
+    "axis": "SN",
+    "pole": "S",
+    "reverse": true,
+    "text": "我常常靠突然冒出来的灵感和直觉做判断。"
+  },
+  {
+    "id": "m21",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": false,
+    "text": "朋友向我诉苦时，我的第一反应是帮 TA 分析问题、找解决办法。"
+  },
+  {
+    "id": "m22",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": false,
+    "text": "做决定时，我更看重逻辑和利弊分析。"
+  },
+  {
+    "id": "m23",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": true,
+    "text": "做决定时，我更在意自己的感受和他人的感受。"
+  },
+  {
+    "id": "m24",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": false,
+    "text": "指出别人的错误时，我习惯直接了当地说出来。"
+  },
+  {
+    "id": "m25",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": true,
+    "text": "我很容易被感人的故事打动。"
+  },
+  {
+    "id": "m26",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": false,
+    "text": "团队里意见冲突时，我倾向就事论事，谁有理听谁的。"
+  },
+  {
+    "id": "m27",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": true,
+    "text": "为了照顾别人的情绪，我常常把真实想法放在心里。"
+  },
+  {
+    "id": "m28",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": false,
+    "text": "我更看重一个人的能力和原则。"
+  },
+  {
+    "id": "m29",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": true,
+    "text": "安慰朋友时，我更倾向于认真倾听和陪伴，而不是给建议。"
+  },
+  {
+    "id": "m30",
+    "axis": "TF",
+    "pole": "T",
+    "reverse": true,
+    "text": "我更在意大家开不开心、氛围是否和谐。"
+  },
+  {
+    "id": "m31",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": false,
+    "text": "我喜欢提前做好计划，然后按计划执行。"
+  },
+  {
+    "id": "m32",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": false,
+    "text": "面对截止日期，我会早早完成，留出缓冲。"
+  },
+  {
+    "id": "m33",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": true,
+    "text": "比起把事情定下来，我更喜欢保留各种可能性。"
+  },
+  {
+    "id": "m34",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": false,
+    "text": "我喜欢列清单，把任务一个个打勾完成。"
+  },
+  {
+    "id": "m35",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": true,
+    "text": "旅行时，我更喜欢到了再说、随遇而安。"
+  },
+  {
+    "id": "m36",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": false,
+    "text": "我更喜欢规律、稳定、可控的生活节奏。"
+  },
+  {
+    "id": "m37",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": true,
+    "text": "未完成的事我会先放着，想做的时候再做。"
+  },
+  {
+    "id": "m38",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": false,
+    "text": "一旦做了决定，我就不轻易改变。"
+  },
+  {
+    "id": "m39",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": true,
+    "text": "计划赶不上变化，我习惯走一步看一步。"
+  },
+  {
+    "id": "m40",
+    "axis": "JP",
+    "pole": "J",
+    "reverse": true,
+    "text": "比起明确的目标，我更喜欢开放灵活的任务。"
+  }
+],
+  "exploreQuestions": [
+    { "id": 1, "question": "参加聚会时，你更喜欢主动认识新人，还是和熟人待在一起？", "dimension": "E/I", "type": "二选一", "scene": "社交关系", "usage": "测评" },
+    { "id": 2, "question": "忙碌一天后，你靠独处还是社交恢复精力？", "dimension": "E/I", "type": "二选一", "scene": "日常习惯", "usage": "测评" },
+    { "id": 3, "question": "思考问题时，你习惯边说边想，还是想好再说？", "dimension": "E/I", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 4, "question": "你更依赖和别人讨论来完善想法吗？", "dimension": "E/I", "type": "程度题", "scene": "工作学习", "usage": "互动" },
+    { "id": 5, "question": "在热闹的场合待久了，你会越来越兴奋吗？", "dimension": "E/I", "type": "程度题", "scene": "社交关系", "usage": "互动" },
+    { "id": 6, "question": "遇到开心的事，你的第一反应是分享给朋友吗？", "dimension": "E/I", "type": "行为频率题", "scene": "社交关系", "usage": "分享" },
+    { "id": 7, "question": "你更享受群聊的热闹，还是一对一私聊的深入？", "dimension": "E/I", "type": "二选一", "scene": "社交关系", "usage": "内容" },
+    { "id": 8, "question": "独处一整天不跟人说话，你会觉得自在吗？", "dimension": "E/I", "type": "程度题", "scene": "日常习惯", "usage": "测评" },
+    { "id": 9, "question": "开会时，你通常是先开口表达观点的人吗？", "dimension": "E/I", "type": "行为频率题", "scene": "团队合作", "usage": "互动" },
+    { "id": 10, "question": "出门旅行，你更想结伴同行，还是独自上路？", "dimension": "E/I", "type": "二选一", "scene": "旅行安排", "usage": "内容" },
+    { "id": 11, "question": "进入新环境，你会主动和人搭话，还是先观察？", "dimension": "E/I", "type": "二选一", "scene": "社交关系", "usage": "测评" },
+    { "id": 12, "question": "你觉得跟陌生人聊天是件轻松的事吗？", "dimension": "E/I", "type": "程度题", "scene": "社交关系", "usage": "分享" },
+    { "id": 13, "question": "你更喜欢打电话直接聊，还是发文字慢慢说？", "dimension": "E/I", "type": "二选一", "scene": "日常习惯", "usage": "互动" },
+    { "id": 14, "question": "在聚会上，你愿意成为话题的中心吗？", "dimension": "E/I", "type": "程度题", "scene": "社交关系", "usage": "分享" },
+    { "id": 15, "question": "压力大时，你更想找人聊，还是一个人待着？", "dimension": "E/I", "type": "情境题", "scene": "压力反应", "usage": "测评" },
+    { "id": 16, "question": "你的朋友大多数量多而广，还是少而深？", "dimension": "E/I", "type": "二选一", "scene": "社交关系", "usage": "内容" },
+    { "id": 17, "question": "小组讨论里，你更常提出想法，还是倾听记录？", "dimension": "E/I", "type": "二选一", "scene": "团队合作", "usage": "测评" },
+    { "id": 18, "question": "你更喜欢需要频繁沟通的工作，还是可以沉浸独处的工作？", "dimension": "E/I", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 19, "question": "被别人当面提问时，你能立刻接上话吗？", "dimension": "E/I", "type": "程度题", "scene": "社交关系", "usage": "测评" },
+    { "id": 20, "question": "到一个新团队，你会很快和同事熟络吗？", "dimension": "E/I", "type": "程度题", "scene": "工作学习", "usage": "测评" },
+    { "id": 21, "question": "你更喜欢热闹开放的办公区，还是安静独立的空间？", "dimension": "E/I", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 22, "question": "聊到感兴趣的话题，你会越说越起劲吗？", "dimension": "E/I", "type": "行为频率题", "scene": "社交关系", "usage": "分享" },
+    { "id": 23, "question": "你更倾向于先行动再思考，还是先思考再行动？", "dimension": "E/I", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 24, "question": "周五晚上，你更想约朋友聚餐，还是早点回家休息？", "dimension": "E/I", "type": "情境题", "scene": "日常习惯", "usage": "内容" },
+    { "id": 25, "question": "被很多人关注时，你会感到自在还是紧张？", "dimension": "E/I", "type": "程度题", "scene": "社交关系", "usage": "分享" },
+    { "id": 26, "question": "你的好点子通常是在交流中碰撞出来的吗？", "dimension": "E/I", "type": "程度题", "scene": "团队合作", "usage": "互动" },
+    { "id": 27, "question": "通勤路上，你喜欢和同行的人聊天吗？", "dimension": "E/I", "type": "行为频率题", "scene": "日常习惯", "usage": "测评" },
+    { "id": 28, "question": "你更喜欢大家围坐畅聊，还是三两好友小聚？", "dimension": "E/I", "type": "二选一", "scene": "社交关系", "usage": "内容" },
+    { "id": 29, "question": "面对新任务，你更想先找人讨论，还是自己理清？", "dimension": "E/I", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 30, "question": "你觉得自己是外放热情的人吗？", "dimension": "E/I", "type": "程度题", "scene": "社交关系", "usage": "测评" },
+    { "id": 31, "question": "假期里，你更喜欢排满聚会，还是留白独处？", "dimension": "E/I", "type": "二选一", "scene": "日常习惯", "usage": "分享" },
+    { "id": 32, "question": "群里聊天，你更常主动发言，还是默默围观？", "dimension": "E/I", "type": "行为频率题", "scene": "社交关系", "usage": "互动" },
+    { "id": 33, "question": "你更喜欢现场活动的氛围，还是线上的安静交流？", "dimension": "E/I", "type": "二选一", "scene": "兴趣娱乐", "usage": "内容" },
+    { "id": 34, "question": "需要做决定时，你会找很多人商量吗？", "dimension": "E/I", "type": "情境题", "scene": "冲突沟通", "usage": "测评" },
+    { "id": 35, "question": "你更喜欢边做边说，还是做完再说？", "dimension": "E/I", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 36, "question": "和话少的人相处，你会主动找话题吗？", "dimension": "E/I", "type": "行为频率题", "scene": "社交关系", "usage": "互动" },
+    { "id": 37, "question": "你更喜欢开放的公共工位，还是独立的小房间？", "dimension": "E/I", "type": "二选一", "scene": "工作学习", "usage": "分享" },
+    { "id": 38, "question": "情绪低落时，出门走走能让你好起来吗？", "dimension": "E/I", "type": "情境题", "scene": "压力反应", "usage": "内容" },
+    { "id": 39, "question": "你更愿意课堂上举手发言，还是课后单独请教？", "dimension": "E/I", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 40, "question": "你常是朋友聚会里的组织者吗？", "dimension": "E/I", "type": "行为频率题", "scene": "社交关系", "usage": "分享" },
+    { "id": 41, "question": "你更容易记住事情的整体印象，还是具体细节？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 42, "question": "看到一朵云，你会联想到它的形状吗？", "dimension": "S/N", "type": "程度题", "scene": "日常习惯", "usage": "互动" },
+    { "id": 43, "question": "你更关注眼前的事实，还是背后的可能性？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 44, "question": "阅读时，你更喜欢贴近现实的纪实，还是天马行空的想象？", "dimension": "S/N", "type": "二选一", "scene": "兴趣娱乐", "usage": "内容" },
+    { "id": 45, "question": "你更相信亲身体验，还是理论推测？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 46, "question": "描述一件事时，你更常讲细节过程，还是整体感觉？", "dimension": "S/N", "type": "二选一", "scene": "冲突沟通", "usage": "互动" },
+    { "id": 47, "question": "你常常走神想到未来的画面吗？", "dimension": "S/N", "type": "行为频率题", "scene": "未来规划", "usage": "测评" },
+    { "id": 48, "question": "学新东西时，你更喜欢按步骤实操，还是先弄懂原理？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 49, "question": "你更关注眼前这一步，还是几年后的方向？", "dimension": "S/N", "type": "二选一", "scene": "未来规划", "usage": "内容" },
+    { "id": 50, "question": "面对一个抽象概念，你能很快理解吗？", "dimension": "S/N", "type": "程度题", "scene": "工作学习", "usage": "测评" },
+    { "id": 51, "question": "你更喜欢记录真实的瞬间，还是构思创意画面？", "dimension": "S/N", "type": "二选一", "scene": "兴趣娱乐", "usage": "分享" },
+    { "id": 52, "question": "你更愿意相信看得见的数据，还是看不见的趋势？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 53, "question": "布置房间时，你更注重实用，还是氛围感？", "dimension": "S/N", "type": "二选一", "scene": "日常习惯", "usage": "内容" },
+    { "id": 54, "question": "你会因为一个灵感立刻停下手头的事吗？", "dimension": "S/N", "type": "行为频率题", "scene": "兴趣娱乐", "usage": "互动" },
+    { "id": 55, "question": "听别人说话，你更关注字面意思，还是话外之音？", "dimension": "S/N", "type": "二选一", "scene": "社交关系", "usage": "测评" },
+    { "id": 56, "question": "你更喜欢具体的操作指南，还是开放式的启发？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 57, "question": "你常常注意到别人忽略的小细节吗？", "dimension": "S/N", "type": "行为频率题", "scene": "日常习惯", "usage": "分享" },
+    { "id": 58, "question": "你更愿意尝试确定可行的方案，还是大胆创新的点子？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 59, "question": "回忆过去，你更多想起画面细节，还是情绪感受？", "dimension": "S/N", "type": "二选一", "scene": "压力反应", "usage": "内容" },
+    { "id": 60, "question": "分析问题时，你喜欢先拆零件，还是先看全貌？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 61, "question": "你更愿意买实用耐用的东西，还是新奇有趣的东西？", "dimension": "S/N", "type": "二选一", "scene": "消费选择", "usage": "分享" },
+    { "id": 62, "question": "你经常做生动清晰的梦吗？", "dimension": "S/N", "type": "行为频率题", "scene": "日常习惯", "usage": "互动" },
+    { "id": 63, "question": "你更关注事情如何运作，还是它可能变成什么样？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 64, "question": "面对信息，你更倾向逐条核对，还是快速抓重点？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 65, "question": "你更喜欢按已有经验做事，还是探索没走过的路？", "dimension": "S/N", "type": "二选一", "scene": "日常习惯", "usage": "内容" },
+    { "id": 66, "question": "一个想法冒出来时，你会立刻想象它的落地画面吗？", "dimension": "S/N", "type": "情境题", "scene": "未来规划", "usage": "测评" },
+    { "id": 67, "question": "你更相信眼见为实吗？", "dimension": "S/N", "type": "程度题", "scene": "工作学习", "usage": "测评" },
+    { "id": 68, "question": "阅读时，你会不自觉地跳读抓主线吗？", "dimension": "S/N", "type": "行为频率题", "scene": "工作学习", "usage": "互动" },
+    { "id": 69, "question": "你更喜欢可衡量的目标，还是难以量化的愿景？", "dimension": "S/N", "type": "二选一", "scene": "未来规划", "usage": "测评" },
+    { "id": 70, "question": "你更愿意研究已经存在的事物，还是发明不存在的概念？", "dimension": "S/N", "type": "二选一", "scene": "兴趣娱乐", "usage": "分享" },
+    { "id": 71, "question": "做饭时，你更愿意照着菜谱，还是自由发挥？", "dimension": "S/N", "type": "二选一", "scene": "日常习惯", "usage": "内容" },
+    { "id": 72, "question": "你更容易被具体数字说服，还是被生动的故事打动？", "dimension": "S/N", "type": "二选一", "scene": "冲突沟通", "usage": "测评" },
+    { "id": 73, "question": "面对新项目，你先想它怎么落地，还是先畅想可能？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 74, "question": "你更关注当下流行，还是更看重经典耐看？", "dimension": "S/N", "type": "二选一", "scene": "消费选择", "usage": "分享" },
+    { "id": 75, "question": "你更喜欢观察现状，还是预测趋势？", "dimension": "S/N", "type": "二选一", "scene": "未来规划", "usage": "测评" },
+    { "id": 76, "question": "解释事情时，你喜欢举具体例子吗？", "dimension": "S/N", "type": "行为频率题", "scene": "团队合作", "usage": "互动" },
+    { "id": 77, "question": "你更愿意遵守规则，还是探寻规则背后的原理？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "内容" },
+    { "id": 78, "question": "你会因为一句歌词在脑海里演完一段故事吗？", "dimension": "S/N", "type": "行为频率题", "scene": "兴趣娱乐", "usage": "分享" },
+    { "id": 79, "question": "你更偏好直白的说明，还是含蓄的隐喻？", "dimension": "S/N", "type": "二选一", "scene": "社交关系", "usage": "测评" },
+    { "id": 80, "question": "做事时，你更关注效率，还是过程中的灵感？", "dimension": "S/N", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 81, "question": "做决定时，你更看重逻辑分析，还是内心感受？", "dimension": "T/F", "type": "二选一", "scene": "冲突沟通", "usage": "测评" },
+    { "id": 82, "question": "朋友诉苦时，你更想帮ta分析，还是先安慰ta？", "dimension": "T/F", "type": "二选一", "scene": "社交关系", "usage": "测评" },
+    { "id": 83, "question": "面对争执，你更在意谁对谁错，还是大家是否开心？", "dimension": "T/F", "type": "二选一", "scene": "冲突沟通", "usage": "互动" },
+    { "id": 84, "question": "你容易被感人的故事打动吗？", "dimension": "T/F", "type": "程度题", "scene": "兴趣娱乐", "usage": "分享" },
+    { "id": 85, "question": "你更愿意指出问题，还是照顾对方感受？", "dimension": "T/F", "type": "二选一", "scene": "团队合作", "usage": "测评" },
+    { "id": 86, "question": "做选择时，你会列出利弊清单吗？", "dimension": "T/F", "type": "行为频率题", "scene": "消费选择", "usage": "测评" },
+    { "id": 87, "question": "你觉得公平比和谐更重要吗？", "dimension": "T/F", "type": "程度题", "scene": "团队合作", "usage": "内容" },
+    { "id": 88, "question": "朋友做错事，你会直接指出，还是委婉提醒？", "dimension": "T/F", "type": "二选一", "scene": "冲突沟通", "usage": "互动" },
+    { "id": 89, "question": "你更相信数据结论，还是当事人的感受？", "dimension": "T/F", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 90, "question": "看到别人落泪，你也会跟着难过吗？", "dimension": "T/F", "type": "程度题", "scene": "社交关系", "usage": "分享" },
+    { "id": 91, "question": "做决定时，你会先考虑对大家的影响吗？", "dimension": "T/F", "type": "行为频率题", "scene": "团队合作", "usage": "测评" },
+    { "id": 92, "question": "你更欣赏理性冷静的人，还是温暖共情的人？", "dimension": "T/F", "type": "二选一", "scene": "社交关系", "usage": "内容" },
+    { "id": 93, "question": "遇到分歧，你更想讲道理，还是先安抚情绪？", "dimension": "T/F", "type": "二选一", "scene": "冲突沟通", "usage": "测评" },
+    { "id": 94, "question": "你会为了照顾感受而隐瞒真实想法吗？", "dimension": "T/F", "type": "行为频率题", "scene": "社交关系", "usage": "互动" },
+    { "id": 95, "question": "你更愿意做公平的裁判，还是贴心的朋友？", "dimension": "T/F", "type": "二选一", "scene": "社交关系", "usage": "分享" },
+    { "id": 96, "question": "面对选择，你更怕选错，还是更怕让人失望？", "dimension": "T/F", "type": "二选一", "scene": "压力反应", "usage": "测评" },
+    { "id": 97, "question": "你更喜欢客观的评价，还是温暖的鼓励？", "dimension": "T/F", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 98, "question": "处理问题时，你先分析原因，还是先处理情绪？", "dimension": "T/F", "type": "二选一", "scene": "压力反应", "usage": "测评" },
+    { "id": 99, "question": "你会因为一部电影哭出来吗？", "dimension": "T/F", "type": "行为频率题", "scene": "兴趣娱乐", "usage": "分享" },
+    { "id": 100, "question": "你更看重一个人的能力，还是他的品行？", "dimension": "T/F", "type": "二选一", "scene": "社交关系", "usage": "内容" },
+    { "id": 101, "question": "争论时，你会坚持己见，还是容易心软让步？", "dimension": "T/F", "type": "二选一", "scene": "冲突沟通", "usage": "测评" },
+    { "id": 102, "question": "你更愿意指出方案漏洞，还是保护团队士气？", "dimension": "T/F", "type": "二选一", "scene": "团队合作", "usage": "互动" },
+    { "id": 103, "question": "做决定时，你更相信自己的判断，还是朋友的建议？", "dimension": "T/F", "type": "二选一", "scene": "日常习惯", "usage": "测评" },
+    { "id": 104, "question": "你容易察觉别人情绪的细微变化吗？", "dimension": "T/F", "type": "程度题", "scene": "社交关系", "usage": "分享" },
+    { "id": 105, "question": "你更愿意给人讲清道理，还是陪他一起扛？", "dimension": "T/F", "type": "二选一", "scene": "社交关系", "usage": "内容" },
+    { "id": 106, "question": "你倾向用规则解决冲突，还是用人情化解矛盾？", "dimension": "T/F", "type": "二选一", "scene": "冲突沟通", "usage": "测评" },
+    { "id": 107, "question": "你会因为怕伤人而说不出拒绝的话吗？", "dimension": "T/F", "type": "行为频率题", "scene": "社交关系", "usage": "互动" },
+    { "id": 108, "question": "你更欣赏一针见血的点评，还是委婉体面的表达？", "dimension": "T/F", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 109, "question": "面对困难，你更相信理性的坚持，还是内心的热情？", "dimension": "T/F", "type": "二选一", "scene": "压力反应", "usage": "内容" },
+    { "id": 110, "question": "做决定时，你会反复权衡利弊吗？", "dimension": "T/F", "type": "行为频率题", "scene": "消费选择", "usage": "测评" },
+    { "id": 111, "question": "你更愿意表扬别人的努力，还是指出改进空间？", "dimension": "T/F", "type": "二选一", "scene": "团队合作", "usage": "互动" },
+    { "id": 112, "question": "你更看重事情的结果，还是过程中的感受？", "dimension": "T/F", "type": "二选一", "scene": "日常习惯", "usage": "测评" },
+    { "id": 113, "question": "朋友难过时，你能自然说出安慰的话吗？", "dimension": "T/F", "type": "程度题", "scene": "社交关系", "usage": "分享" },
+    { "id": 114, "question": "你更愿意相信客观数据，还是自己的第六感？", "dimension": "T/F", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 115, "question": "团队里，你更像冷静的分析者，还是温暖的黏合剂？", "dimension": "T/F", "type": "二选一", "scene": "团队合作", "usage": "内容" },
+    { "id": 116, "question": "你会为了大局而牺牲个人感受吗？", "dimension": "T/F", "type": "程度题", "scene": "团队合作", "usage": "测评" },
+    { "id": 117, "question": "你更容易被道理说服，还是被诚意打动？", "dimension": "T/F", "type": "二选一", "scene": "冲突沟通", "usage": "互动" },
+    { "id": 118, "question": "你更愿意坦诚表达，还是委婉试探？", "dimension": "T/F", "type": "二选一", "scene": "社交关系", "usage": "测评" },
+    { "id": 119, "question": "做判断时，你更相信逻辑推演，还是过往经验？", "dimension": "T/F", "type": "二选一", "scene": "工作学习", "usage": "内容" },
+    { "id": 120, "question": "你更倾向就事论事，还是顾及人情？", "dimension": "T/F", "type": "二选一", "scene": "冲突沟通", "usage": "分享" },
+    { "id": 121, "question": "你更喜欢提前做好计划，还是随走随定？", "dimension": "J/P", "type": "二选一", "scene": "旅行安排", "usage": "测评" },
+    { "id": 122, "question": "任务截止前，你会提前完成，还是拖到最后冲刺？", "dimension": "J/P", "type": "行为频率题", "scene": "工作学习", "usage": "测评" },
+    { "id": 123, "question": "你的桌面和房间更常保持整洁吗？", "dimension": "J/P", "type": "行为频率题", "scene": "日常习惯", "usage": "互动" },
+    { "id": 124, "question": "面对突如其来的变化，你会烦躁还是兴奋？", "dimension": "J/P", "type": "二选一", "scene": "压力反应", "usage": "测评" },
+    { "id": 125, "question": "你更喜欢把日程排满，还是留出弹性？", "dimension": "J/P", "type": "二选一", "scene": "日常习惯", "usage": "内容" },
+    { "id": 126, "question": "你习惯用清单管理事情吗？", "dimension": "J/P", "type": "行为频率题", "scene": "日常习惯", "usage": "测评" },
+    { "id": 127, "question": "做决定时，你喜欢尽快敲定，还是留到最后一刻？", "dimension": "J/P", "type": "二选一", "scene": "消费选择", "usage": "测评" },
+    { "id": 128, "question": "你更喜欢按计划执行，还是边走边调整？", "dimension": "J/P", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 129, "question": "未完成的任务会一直挂在你心上吗？", "dimension": "J/P", "type": "程度题", "scene": "工作学习", "usage": "测评" },
+    { "id": 130, "question": "你更喜欢稳定的节奏，还是灵活的安排？", "dimension": "J/P", "type": "二选一", "scene": "日常习惯", "usage": "内容" },
+    { "id": 131, "question": "旅行时，你会订好所有行程，还是到当地再看？", "dimension": "J/P", "type": "二选一", "scene": "旅行安排", "usage": "分享" },
+    { "id": 132, "question": "你更愿意提前做决定，还是保留更多选项？", "dimension": "J/P", "type": "二选一", "scene": "消费选择", "usage": "测评" },
+    { "id": 133, "question": "计划被打乱时，你能很快调整过来吗？", "dimension": "J/P", "type": "情境题", "scene": "压力反应", "usage": "互动" },
+    { "id": 134, "question": "你更喜欢明确的规则，还是宽松的边界？", "dimension": "J/P", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 135, "question": "你习惯提前到，还是常常卡点？", "dimension": "J/P", "type": "行为频率题", "scene": "日常习惯", "usage": "内容" },
+    { "id": 136, "question": "面对多任务，你会排优先级，还是想到哪做哪？", "dimension": "J/P", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 137, "question": "你更喜欢把事情做完再休息，还是随时停下？", "dimension": "J/P", "type": "二选一", "scene": "工作学习", "usage": "互动" },
+    { "id": 138, "question": "你更愿意确定一个答案，还是保留多种可能？", "dimension": "J/P", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 139, "question": "你的日程表会精确到小时吗？", "dimension": "J/P", "type": "行为频率题", "scene": "日常习惯", "usage": "分享" },
+    { "id": 140, "question": "你更喜欢有明确截止日期的任务吗？", "dimension": "J/P", "type": "程度题", "scene": "工作学习", "usage": "测评" },
+    { "id": 141, "question": "面对选择，你会快速决定，还是纠结很久？", "dimension": "J/P", "type": "二选一", "scene": "消费选择", "usage": "互动" },
+    { "id": 142, "question": "你更愿意先规划再行动，还是先行动再修正？", "dimension": "J/P", "type": "二选一", "scene": "工作学习", "usage": "内容" },
+    { "id": 143, "question": "东西你会固定放回原位吗？", "dimension": "J/P", "type": "行为频率题", "scene": "日常习惯", "usage": "测评" },
+    { "id": 144, "question": "你更喜欢有明确答案的问题，还是开放性的问题？", "dimension": "J/P", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 145, "question": "临时约你出门，你会爽快答应吗？", "dimension": "J/P", "type": "程度题", "scene": "社交关系", "usage": "互动" },
+    { "id": 146, "question": "你愿意把大目标拆成小步骤吗？", "dimension": "J/P", "type": "行为频率题", "scene": "未来规划", "usage": "测评" },
+    { "id": 147, "question": "你更喜欢规律的生活作息，还是随性的作息？", "dimension": "J/P", "type": "二选一", "scene": "日常习惯", "usage": "内容" },
+    { "id": 148, "question": "计划赶不上变化时，你会焦虑吗？", "dimension": "J/P", "type": "情境题", "scene": "压力反应", "usage": "测评" },
+    { "id": 149, "question": "你更愿意定下明确期限，还是顺其自然？", "dimension": "J/P", "type": "二选一", "scene": "未来规划", "usage": "分享" },
+    { "id": 150, "question": "你会提前一周就收拾好行李吗？", "dimension": "J/P", "type": "行为频率题", "scene": "旅行安排", "usage": "互动" },
+    { "id": 151, "question": "你更喜欢按惯例做事，还是每次换新花样？", "dimension": "J/P", "type": "二选一", "scene": "日常习惯", "usage": "测评" },
+    { "id": 152, "question": "面对空白时间，你会主动安排，还是享受放空？", "dimension": "J/P", "type": "二选一", "scene": "日常习惯", "usage": "内容" },
+    { "id": 153, "question": "你更愿意先确定目标，还是先探索方向？", "dimension": "J/P", "type": "二选一", "scene": "未来规划", "usage": "测评" },
+    { "id": 154, "question": "别人迟到了，你通常会感到介意吗？", "dimension": "J/P", "type": "程度题", "scene": "社交关系", "usage": "互动" },
+    { "id": 155, "question": "你更喜欢有条理的工作方式，还是边干边改？", "dimension": "J/P", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 156, "question": "你会为明天提前列好待办吗？", "dimension": "J/P", "type": "行为频率题", "scene": "工作学习", "usage": "分享" },
+    { "id": 157, "question": "你更愿意锁定长期计划，还是边走边看？", "dimension": "J/P", "type": "二选一", "scene": "未来规划", "usage": "测评" },
+    { "id": 158, "question": "面对突发状况，你的第一反应是找方案吗？", "dimension": "J/P", "type": "情境题", "scene": "压力反应", "usage": "内容" },
+    { "id": 159, "question": "你更愿意提前锁定结果，还是享受过程的不确定？", "dimension": "J/P", "type": "二选一", "scene": "消费选择", "usage": "测评" },
+    { "id": 160, "question": "你的日常安排更倾向固定，还是随性？", "dimension": "J/P", "type": "二选一", "scene": "日常习惯", "usage": "分享" },
+    { "id": 161, "question": "回顾一天，你更在意做成了什么，还是经历了什么？", "dimension": "综合", "type": "二选一", "scene": "日常习惯", "usage": "内容" },
+    { "id": 162, "question": "你理想中的一天是怎样度过的？", "dimension": "综合", "type": "开放题", "scene": "未来规划", "usage": "分享" },
+    { "id": 163, "question": "什么情况下你会感到最有能量？", "dimension": "综合", "type": "开放题", "scene": "压力反应", "usage": "测评" },
+    { "id": 164, "question": "你更享受过程，还是更看重结果？", "dimension": "综合", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 165, "question": "最近一次让你兴奋的事情是什么？", "dimension": "综合", "type": "开放题", "scene": "兴趣娱乐", "usage": "互动" },
+    { "id": 166, "question": "你更愿意被人懂，还是被人夸？", "dimension": "综合", "type": "二选一", "scene": "社交关系", "usage": "分享" },
+    { "id": 167, "question": "面对重大选择，你通常会怎么决定？", "dimension": "综合", "type": "开放题", "scene": "未来规划", "usage": "测评" },
+    { "id": 168, "question": "你觉得什么样的人最容易和你合拍？", "dimension": "综合", "type": "开放题", "scene": "社交关系", "usage": "内容" },
+    { "id": 169, "question": "你更愿意改变自己，还是改变环境？", "dimension": "综合", "type": "二选一", "scene": "压力反应", "usage": "测评" },
+    { "id": 170, "question": "什么样的工作会让你感到满足？", "dimension": "综合", "type": "开放题", "scene": "工作学习", "usage": "互动" },
+    { "id": 171, "question": "你更愿意被评价为有趣，还是可靠？", "dimension": "综合", "type": "二选一", "scene": "社交关系", "usage": "分享" },
+    { "id": 172, "question": "压力来临时，你最先想到的是什么？", "dimension": "综合", "type": "开放题", "scene": "压力反应", "usage": "测评" },
+    { "id": 173, "question": "你更愿意过确定安稳的生活，还是充满变数的生活？", "dimension": "综合", "type": "二选一", "scene": "未来规划", "usage": "内容" },
+    { "id": 174, "question": "你最喜欢用什么方式学习新东西？", "dimension": "综合", "type": "开放题", "scene": "工作学习", "usage": "测评" },
+    { "id": 175, "question": "一段关系里，你最看重什么？", "dimension": "综合", "type": "开放题", "scene": "社交关系", "usage": "互动" },
+    { "id": 176, "question": "你更愿意领先一步，还是稳扎稳打？", "dimension": "综合", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 177, "question": "假期你会优先考虑休息，还是体验新鲜事物？", "dimension": "综合", "type": "二选一", "scene": "旅行安排", "usage": "分享" },
+    { "id": 178, "question": "你更愿意成为团队里的点子王，还是执行者？", "dimension": "综合", "type": "二选一", "scene": "团队合作", "usage": "内容" },
+    { "id": 179, "question": "什么话最能让你感到被理解？", "dimension": "综合", "type": "开放题", "scene": "社交关系", "usage": "测评" },
+    { "id": 180, "question": "你更愿意为热爱冒险，还是为稳妥让步？", "dimension": "综合", "type": "二选一", "scene": "未来规划", "usage": "互动" },
+    { "id": 181, "question": "你通常靠什么方式给自己充电？", "dimension": "综合", "type": "开放题", "scene": "日常习惯", "usage": "分享" },
+    { "id": 182, "question": "你更愿意被规则保护，还是被自由吸引？", "dimension": "综合", "type": "二选一", "scene": "工作学习", "usage": "测评" },
+    { "id": 183, "question": "回顾过去，你更常想起成就，还是遗憾？", "dimension": "综合", "type": "二选一", "scene": "压力反应", "usage": "内容" },
+    { "id": 184, "question": "你理想中的朋友关系是怎样的？", "dimension": "综合", "type": "开放题", "scene": "社交关系", "usage": "测评" },
+    { "id": 185, "question": "面对新事物，你更愿意先尝试，还是先观望？", "dimension": "综合", "type": "二选一", "scene": "消费选择", "usage": "互动" },
+    { "id": 186, "question": "你更愿意被需要，还是被尊重？", "dimension": "综合", "type": "二选一", "scene": "团队合作", "usage": "分享" },
+    { "id": 187, "question": "什么样的小事能让你一整天心情变好？", "dimension": "综合", "type": "开放题", "scene": "日常习惯", "usage": "内容" },
+    { "id": 188, "question": "你更愿意表达自己，还是倾听他人？", "dimension": "综合", "type": "二选一", "scene": "社交关系", "usage": "测评" },
+    { "id": 189, "question": "你觉得人生更像是选择题，还是问答题？", "dimension": "综合", "type": "开放题", "scene": "未来规划", "usage": "互动" },
+    { "id": 190, "question": "你更愿意保留个性，还是融入集体？", "dimension": "综合", "type": "二选一", "scene": "团队合作", "usage": "测评" },
+    { "id": 191, "question": "什么环境最能让你集中注意力？", "dimension": "综合", "type": "开放题", "scene": "工作学习", "usage": "测评" },
+    { "id": 192, "question": "你更愿意被惊喜，还是被提前告知？", "dimension": "综合", "type": "二选一", "scene": "日常习惯", "usage": "分享" },
+    { "id": 193, "question": "你更愿意追求极致，还是追求平衡？", "dimension": "综合", "type": "二选一", "scene": "工作学习", "usage": "内容" },
+    { "id": 194, "question": "一段难忘的旅行让你印象最深的是什么？", "dimension": "综合", "type": "开放题", "scene": "旅行安排", "usage": "互动" },
+    { "id": 195, "question": "你更愿意接受挑战，还是保持现状？", "dimension": "综合", "type": "二选一", "scene": "未来规划", "usage": "测评" },
+    { "id": 196, "question": "你更喜欢热闹的节日氛围，还是安静的仪式感？", "dimension": "综合", "type": "二选一", "scene": "兴趣娱乐", "usage": "分享" },
+    { "id": 197, "question": "你最想提升自己的哪项能力？", "dimension": "综合", "type": "开放题", "scene": "工作学习", "usage": "内容" },
+    { "id": 198, "question": "你更愿意先解决情绪，还是先解决问题？", "dimension": "综合", "type": "二选一", "scene": "压力反应", "usage": "测评" },
+    { "id": 199, "question": "你更愿意把时间花在拓展广度，还是深挖一处？", "dimension": "综合", "type": "二选一", "scene": "兴趣娱乐", "usage": "测评" },
+    { "id": 200, "question": "如果完全不受约束，你会选择怎样生活？", "dimension": "综合", "type": "开放题", "scene": "未来规划", "usage": "分享" }
+  ]
+}
