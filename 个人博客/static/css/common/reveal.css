@@ -1,0 +1,36 @@
+/* ========== 全站唯一 Reveal 控制器（错峰淡入上移 / 双向显隐） ==========
+   统一标记：
+     .reveal-item                        —— 参与淡入上移的元素（由 reveal.js 施加）
+     data-reveal-state="hidden|visible"  —— 状态源（由 reveal.js 施加）
+     .is-reveal-visible                  —— visible 时的语义类
+     --reveal-delay                      —— 进场错峰延迟（由 reveal.js 写入）
+   渐进增强：隐藏态只由 reveal.js 施加；脚本未执行或出错时元素没有
+   .reveal-item，内容始终保持可见。 */
+
+/* 参与淡入上移的元素：默认隐藏态，上移 24px。
+   选择器带 [data-reveal-state]（优先级 0,2,0），压过后加载的卡片自身
+   transition（.album-card/.project-card 等的 border/background/transform），
+   确保淡入/退场的 opacity 与 translateY 过渡不被静默覆盖。 */
+.reveal-item[data-reveal-state] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .45s ease, transform .45s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+/* 可见态：两种选择器等价，任一命中即显示 */
+.reveal-item[data-reveal-state="visible"],
+.reveal-item.is-reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 系统开启"减少动态"：直接显示、无位移、无过渡 */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-item[data-reveal-state] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
