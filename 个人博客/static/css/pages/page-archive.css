@@ -1,0 +1,488 @@
+/* ========== 归档页：全局时间线（左右交替） ========== */
+
+/* 时间线容器：纵向排列年份节点与卡片，::before 为贯穿中央的轴线 */
+#archive-timeline {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    /* 圆点与横向虚线共用的垂直坐标（与卡片头部「日期行」中心对齐）：
+       卡片 padding-top 24px + 日期行半高约 8px ≈ 32px，两者 top 必须始终一致 */
+    --timeline-node-top: 32px;
+}
+
+/* 贯穿中轴线：绝对定位在正中间，宽度 2px，上下贯穿整个容器 */
+#archive-timeline::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+
+    width: 2px;
+    transform: translateX(-50%);
+
+    background-color: var(--color-hairline-strong);
+
+    /* 置于内容之下，年份药丸与卡片的不透明背景会将其遮挡 */
+    z-index: 0;
+}
+
+/* ---------- 年份节点 ---------- */
+.timeline-year-wrap {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+
+    /* 上/下留白，替代容器 gap：上文与年份、年份与首篇文章之间的间距 */
+    margin: var(--space-32) 0 var(--space-24);
+}
+
+/* 最顶部年份节点：不留上边距，避免中轴线在顶部裸露一截 */
+.timeline-year-wrap:first-child {
+    margin-top: 0;
+}
+
+.timeline-year {
+    /* 药丸形状 */
+    padding: var(--space-6) var(--space-16);
+
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+
+    /* 不透明背景遮挡背后的中轴线，形成「串珠」效果 */
+    background-color: var(--color-canvas);
+
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+    color: var(--color-text-soft);
+
+    /* 极微弱阴影 */
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* 记录节点：直接挂在时间线容器下，相对定位供虚线与圆点绝对定位 */
+.timeline-item {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- 卡片 ---------- */
+.timeline-card {
+    display: flex;
+    flex-direction: column;
+
+    /* 卡片占半宽，内侧再预留 40px 给横向虚线与中轴圆点留位 */
+    width: calc(50% - 40px);
+
+    padding: 24px 30px;
+
+    /* 细边框 + 圆角 */
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+
+    /* 基础阴影 */
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+    /* 不再是 <a>，用指针提示可点击 */
+    cursor: pointer;
+
+    /* 平滑过渡：悬浮位移、阴影与边框；背景色沿用抽屉展开时长保持一致 */
+    transition:
+        background-color var(--duration-drawer) var(--ease),
+        transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* 左卡靠外（靠左），右卡靠外（靠右），内侧 40px 留给虚线与圆点 */
+.timeline-item.left .timeline-card {
+    margin-right: auto;
+}
+
+.timeline-item.right .timeline-card {
+    margin-left: auto;
+}
+
+/* 悬停：轻微上浮 + 提亮背景/边框 + 阴影加深，提示可点击 */
+.timeline-card:hover {
+    background-color: var(--color-surface-lift);
+    border-color: var(--color-hairline-strong);
+
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 展开态：提亮背景 + 明显边框 + 阴影，从布局中凸出；
+   取消悬浮上浮（translateY(0)），避免展开卡片悬在半空 */
+.timeline-card.expanded {
+    background-color: var(--color-surface-lift);
+    border-color: var(--color-hairline-strong);
+
+    transform: translateY(0);
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- 横向虚线：连接卡片边缘与中轴圆点 ---------- */
+.timeline-connector {
+    position: absolute;
+    top: var(--timeline-node-top); /* 与圆点 top 完全一致 */
+
+    height: 0;
+    border-top: var(--hairline) dashed var(--color-hairline-strong);
+
+    z-index: 1;
+}
+
+/* 左卡：虚线右端压在中轴，向左延伸 40px 到卡片右缘 */
+.timeline-item.left .timeline-connector {
+    right: 50%;
+    width: 40px;
+}
+
+/* 右卡：虚线左端压在中轴，向右延伸 40px 到卡片左缘 */
+.timeline-item.right .timeline-connector {
+    left: 50%;
+    width: 40px;
+}
+
+/* ---------- 中轴圆点：精确压在中轴线上，带呼吸光效 ---------- */
+.timeline-dot {
+    position: absolute;
+    top: var(--timeline-node-top);
+    left: 50%;
+    /* -50% Y 让 top 指向圆心，使圆心与虚线（height:0 的 border-top）精确重合；
+       注意：pulse-dot 关键帧里保留了同样的 translate，避免缩放时圆心偏移 */
+    transform: translate(-50%, -50%);
+
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    /* 主题强调色（亮黄），作为时间线的视觉焦点 */
+    background-color: var(--color-signal);
+
+    /* 第一层：背景色描边，干净地打断背后的轴线；
+       第二层：微弱常驻光晕（颜色为 --color-signal #edff66 的 RGB） */
+    box-shadow:
+        0 0 0 3px var(--color-canvas),
+        0 0 8px 2px rgba(237, 255, 102, 0.25);
+
+    z-index: 2;
+
+    /* 呼吸光效：约 2s 无限循环，缓入缓出 */
+    animation: pulse-dot 2s var(--ease-pulse) infinite;
+}
+
+/* 呼吸光效：scale 轻微放大 + 光晕向外扩散至消失。
+   关键帧必须保留 translate(-50%, -50%)，否则会覆盖掉定位用的 transform */
+@keyframes pulse-dot {
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow:
+            0 0 0 3px var(--color-canvas),
+            0 0 0 0 rgba(237, 255, 102, 0.4);
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow:
+            0 0 0 3px var(--color-canvas),
+            0 0 0 6px rgba(237, 255, 102, 0);
+    }
+}
+
+/* 悬停联动：鼠标悬停在对应卡片上时，停止呼吸并让圆点常亮、略微放大。
+   用 animation: none 而非 animation-play-state: paused，因为暂停中的动画
+   仍会覆盖 transform/box-shadow 的普通声明，无法切换到常亮状态 */
+.timeline-card:hover ~ .timeline-dot {
+    animation: none;
+
+    transform: translate(-50%, -50%) scale(1.15);
+
+    box-shadow:
+        0 0 0 3px var(--color-canvas),
+        0 0 10px 3px rgba(237, 255, 102, 0.6);
+}
+
+/* 尊重系统减弱动效偏好：关闭呼吸动画，圆点保持静态常亮 */
+@media (prefers-reduced-motion: reduce) {
+    .timeline-dot {
+        animation: none;
+    }
+}
+
+/* ---------- 卡片头部 ---------- */
+.card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+.timeline-date {
+    font-family: var(--font-mono);
+    font-size: var(--text-window);
+    letter-spacing: var(--tracking-caption);
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+}
+
+.timeline-title {
+    font-size: var(--text-body);
+    font-weight: 400;
+    color: var(--color-text);
+}
+
+.timeline-desc {
+    font-size: var(--text-row);
+    line-height: 1.9;
+    color: var(--color-text-muted);
+}
+
+/* ---------- 卡片正文：grid 折叠动画 ---------- */
+/* 用 grid-template-rows 0fr -> 1fr 过渡实现无 JS 计算的平滑展开/收起 */
+.card-body-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+
+    transition: grid-template-rows var(--duration-drawer) var(--ease);
+}
+
+/* 内容层：既是折叠容器（overflow 裁剪），也是正文载体 */
+.card-body-content {
+    overflow: hidden;
+
+    font-size: var(--text-body);
+    line-height: 1.9;
+    color: var(--color-text-muted);
+
+    opacity: 0;
+    transition: opacity var(--duration-drawer) var(--ease);
+}
+
+/* 顶部横向虚线分隔：用块级伪元素在正文上方画线（上下各留 16px） */
+.card-body-content::before {
+    content: "";
+
+    display: block;
+
+    margin-top: var(--space-16);
+    margin-bottom: var(--space-16);
+
+    border-top: var(--hairline) dashed var(--color-hairline);
+}
+
+.timeline-card.expanded .card-body-wrapper {
+    grid-template-rows: 1fr;
+}
+
+.timeline-card.expanded .card-body-content {
+    opacity: 1;
+}
+
+/* 正文段落之间的间距（正文由多个 <p> 组成） */
+.card-body-content p + p {
+    margin-top: var(--space-12);
+}
+
+/* 正文图片：限制在容器宽度内（避免撑破卡片），块级居中并圆角 */
+.card-body-content img {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+
+    margin: var(--space-16) auto;
+
+    border-radius: var(--radius-sm);
+
+    /* 图片可点击放大，鼠标悬浮时给出可交互提示 */
+    cursor: zoom-in;
+}
+
+/* 图文混排容器：整体居中，覆盖浏览器默认的 1em 40px 外边距 */
+.card-body-content figure {
+    margin: var(--space-16) 0;
+
+    text-align: center;
+}
+
+/* 图注：弱化字号与颜色，紧贴图片下方 */
+.card-body-content figcaption {
+    margin-top: var(--space-8);
+
+    font-size: 0.85em;
+    color: var(--color-text-dim);
+}
+
+/* 收起按钮容器：居中，并与上方正文拉开距离 */
+.collapse-btn-wrap {
+    margin-top: var(--space-24);
+    margin-bottom: var(--space-12);
+
+    text-align: center;
+}
+
+/* 收起按钮：极简描边按钮，悬停时提亮 */
+.btn-collapse {
+    font-family: inherit;
+    font-size: var(--text-row);
+    line-height: 1.6;
+
+    padding: var(--space-6) var(--space-16);
+
+    background: transparent;
+    border: var(--hairline) solid var(--color-hairline);
+    border-radius: 4px;
+
+    color: var(--color-text-dim);
+
+    cursor: pointer;
+
+    transition:
+        color var(--duration) var(--ease),
+        border-color var(--duration) var(--ease);
+}
+
+.btn-collapse:hover {
+    color: var(--color-text-soft);
+    border-color: var(--color-hairline-strong);
+}
+
+/* 键盘焦点：沿用站点 focus-visible 描边规范 */
+.btn-collapse:focus-visible {
+    outline: var(--hairline) solid var(--color-signal);
+    outline-offset: var(--space-4);
+}
+
+/* 无正文时的占位提示 */
+.empty-tip {
+    padding: var(--space-16) 0;
+
+    text-align: center;
+    font-style: italic;
+    color: var(--color-text-dim);
+}
+
+/* 加载中提示：非斜体，弱化显示，避免与正文混淆 */
+.loading-tip {
+    padding: var(--space-16) 0;
+
+    text-align: center;
+    color: var(--color-text-dim);
+}
+
+/* 加载失败提示：用状态色引起注意 */
+.error-tip {
+    padding: var(--space-16) 0;
+
+    text-align: center;
+    color: var(--color-status);
+}
+
+/* ---------- 空状态 ---------- */
+.archive-empty {
+    padding: var(--space-32) 0;
+
+    text-align: center;
+    font-size: var(--text-body);
+    color: var(--color-text-dim);
+}
+
+/* ========== 归档页：图片全屏预览（灯箱） ========== */
+/* 全屏遮罩：固定定位铺满视口，黑色半透明 + 背景模糊，图片 Flex 居中 */
+.image-lightbox {
+    /* 定位 */
+    position: fixed;
+    inset: 0;
+
+    /* 层级：压过导航栏与抽屉，确保预览始终在最上层 */
+    z-index: 9999;
+
+    /* 布局 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 装饰：黑色半透明遮罩 + 背景模糊，突出图片本身 */
+    background: rgba(0, 0, 0, 0.85);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+
+    /* 默认隐藏：透明且不拦截鼠标事件 */
+    opacity: 0;
+    pointer-events: none;
+
+    /* 动画 */
+    transition: opacity 0.3s ease;
+}
+
+/* 激活态：淡入并恢复交互 */
+.image-lightbox.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* 预览图片：限制在视口 90% 内等比缩放，圆角 + 阴影 */
+.image-lightbox-image {
+    /* 大小 */
+    max-width: 90vw;
+    max-height: 90vh;
+
+    /* 填充方式：保持原始比例，完整展示 */
+    object-fit: contain;
+
+    /* 装饰 */
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+
+    /* 交互：鼠标悬停提示可点击关闭 */
+    cursor: zoom-out;
+}
+
+/* ---------- 响应式：移动端 ---------- */
+@media screen and (max-width: 768px) {
+    /* 轴线移到左侧，所有卡片靠右，形成单列时间线 */
+    #archive-timeline::before {
+        left: 20px;
+    }
+
+    /* 年份药丸对齐到左轴线 */
+    .timeline-year-wrap {
+        justify-content: flex-start;
+    }
+
+    .timeline-year {
+        transform: translateX(calc(-50% + 20px));
+    }
+
+    /* 所有卡片靠右，左侧留出轴线 + 虚线 + 圆点区域 */
+    .timeline-item.left .timeline-card,
+    .timeline-item.right .timeline-card {
+        margin-left: 40px;
+        margin-right: 0;
+        width: calc(100% - 40px);
+    }
+
+    /* 虚线从圆点向右延伸到卡片左缘 */
+    .timeline-item.left .timeline-connector,
+    .timeline-item.right .timeline-connector {
+        right: auto;
+        left: 20px;
+        width: 20px;
+    }
+
+    /* 圆点统一压到左轴线上 */
+    .timeline-dot {
+        left: 20px;
+    }
+}
