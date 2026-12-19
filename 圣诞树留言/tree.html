@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="朋友把祝福挂在你的圣诞树上。写祝福、送挂件，在 12月25日 一起开启。">
+  <title>我的圣诞树 · 夜の星</title>
+  <link rel="icon" href="https://fileassets.us.ci/file/christmas/toppers/topper-star.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=content_copy,share,menu,visibility_off,flag,qr_code_2,expand_more,expand_less&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/common/base.css">
+  <link rel="stylesheet" href="static/css/pages/page-tree.css">
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="tree-scene" id="tree-scene" aria-hidden="true"></div>
+  <div class="tree-veil" id="tree-veil" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="logo" id="logo">
+      <img class="logo-icon" src="https://fileassets.us.ci/file/christmas/trees/tree-forest.webp" alt="" aria-hidden="true">
+      <span>独属于你的圣诞树</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-link" id="btn-manage" type="button" hidden>管理</button>
+      <a class="btn-exit" id="btn-exit" href="https://christmas-message.ykdx.us.ci" aria-label="退出" title="退出">
+        <svg class="btn-exit__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="tree-page" id="tree-page">
+    <h1 class="title" id="tree-title">加载中…</h1>
+    <p class="subtitle" id="tree-subtitle">写下想说的话，把这份祝福轻轻挂在树上。</p>
+
+    <div class="tree-layout">
+      <div class="tree-column">
+        <div class="tree-stage" id="tree-stage">
+          <div class="tree-frame" id="tree-frame">
+            <img class="tree" id="tree-img" src="https://fileassets.us.ci/file/christmas/trees/tree-forest.webp" alt="圣诞树" width="512" height="800">
+            <img class="tree-topper" id="tree-topper" src="https://fileassets.us.ci/file/christmas/toppers/topper-star.webp" alt="" aria-hidden="true">
+            <div class="ornament-layer" id="ornament-layer" aria-hidden="true"></div>
+            <div class="ghost" id="ghost" aria-hidden="true"></div>
+          </div>
+        </div>
+        <nav class="tree-selector" id="tree-selector" role="tablist" aria-label="选择第几棵圣诞树"></nav>
+      </div>
+
+      <section class="composer" id="composer" aria-label="挂祝福">
+        <div class="ornament-picker" id="ornament-picker" role="radiogroup" aria-label="选择挂件类型"></div>
+
+        <label class="field" for="nickname">昵称</label>
+        <input class="input" id="nickname" name="nickname" type="text" maxlength="20"
+               placeholder="你的名字（1-20 字）" autocomplete="nickname">
+
+        <label class="field" for="message">祝福语</label>
+        <textarea class="input" id="message" name="message" rows="3" maxlength="200"
+                  placeholder="写下祝福（1-200 字）"></textarea>
+
+        <p class="position-hint" id="position-hint">点击圣诞树上的位置，挂上你的祝福</p>
+
+        <button class="btn-primary" id="btn-submit" type="button">挂上祝福</button>
+      </section>
+    </div>
+
+    <p class="owner-hint" id="owner-hint" hidden>你是这棵树的主人，去右上角管理它，或把链接分享给朋友吧。</p>
+
+    <section class="wall" id="wall" aria-label="祝福墙">
+      <h2 class="wall-title" id="wall-count">祝福墙</h2>
+      <ul class="wall-list" id="wall-list"></ul>
+      <button class="wall-toggle" id="wall-toggle" type="button" hidden aria-label="展开全部" aria-expanded="false"></button>
+    </section>
+
+    <section class="share-card" id="share-card" aria-label="分享贺卡">
+      <div class="share-card__inner">
+        <span class="share-card__badge">🎄 邀请好友</span>
+        <h2 class="share-card__title" id="share-title">我把圣诞树种好了</h2>
+        <p class="share-card__desc">把这份祝福分享出去，让朋友来树上挂上他们的心意吧。</p>
+        <div class="share-card__row">
+          <span class="share-card__link" id="share-link">加载中…</span>
+          <button class="share-card__btn" id="btn-copy-link" type="button">复制链接</button>
+        </div>
+        <div class="share-card__row">
+          <p class="share-card__text" id="share-text">加载中…</p>
+          <button class="share-card__btn" id="btn-copy-text" type="button">复制文案</button>
+        </div>
+        <div class="share-card__qr">
+          <div class="share-card__qr-code" id="qr-code" aria-label="二维码"></div>
+          <p class="share-card__qr-hint">扫码直接打开，把祝福挂上来</p>
+          <button class="share-card__btn share-card__download" id="btn-download-card" type="button">下载贺卡</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="owner-panel" id="owner-panel" hidden>
+    <div class="owner-panel__backdrop" id="owner-panel-backdrop"></div>
+    <div class="owner-panel__card" role="dialog" aria-modal="true" aria-label="管理我的圣诞树">
+      <div class="owner-panel__head">
+        <h2 class="owner-panel__title">管理我的圣诞树</h2>
+        <button class="owner-panel__close" id="owner-panel-close" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="owner-panel__body">
+        <section class="owner-section">
+          <h3 class="owner-section__title">祝福管理</h3>
+          <p class="owner-section__hint">隐藏后访客看不到；删除后不可恢复。</p>
+          <ul class="owner-orn-list" id="owner-orn-list"></ul>
+        </section>
+
+        <section class="owner-section">
+          <h3 class="owner-section__title">树样式</h3>
+          <label class="field">树名（创建后不可修改）</label>
+          <p class="owner-title-static" id="owner-title"></p>
+
+          <label class="field" for="owner-tree-type">圣诞树样式</label>
+          <select class="input" id="owner-tree-type"></select>
+
+          <label class="field" for="owner-topper-type">树顶装饰</label>
+          <select class="input" id="owner-topper-type"></select>
+
+          <label class="field" for="owner-bg-type">场景背景</label>
+          <select class="input" id="owner-bg-type"></select>
+
+          <label class="field" for="owner-privacy">谁能看</label>
+          <select class="input" id="owner-privacy">
+            <option value="0">公开可见（访客能看到祝福）</option>
+            <option value="1">仅自己可见（祝福只对树主可见）</option>
+          </select>
+
+          <button class="btn-primary" id="owner-save" type="button">保存修改</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="static/js/common/snow.js"></script>
+  <script src="static/js/common/christmas-assets.js"></script>
+  <script src="static/js/common/tree-config.js"></script>
+  <script src="static/js/common/tree-renderer.js"></script>
+  <script src="static/js/common/qrcode.js"></script>
+  <script src="static/js/vendor/html2canvas.min.js"></script>
+  <script src="static/js/pages/page-tree.js"></script>
+</body>
+</html>
